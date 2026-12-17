@@ -1,0 +1,422 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { defaults, type Clip, type Snapshot, type Task } from './model'
+import App from './App'
+import * as api from './api'
+
+vi.mock('./api', () => ({
+  desktop: true,
+  call: vi.fn(),
+  chooseFiles: vi.fn(),
+  chooseCookies: vi.fn(),
+  chooseFolder: vi.fn(),
+  clipboardText: vi.fn(),
+  copyText: vi.fn(),
+  fileDrop: () => () => {},
+}))
+const mock = vi.mocked(api.call)
+const url = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'
+const clip: Clip = {
+  platform: 'youtube',
+  title: 'Big Buck Bunny',
+  url,
+  author: 'Blender',
+  thumbnail: '',
+  duration: 634,
+  qualities: [2160, 720],
+}
+let store: Snapshot
+const task = (data: Partial<Task> = {}): Task => ({
+  ...defaults,
+  ...clip,
+  id: 'job1',
+  progress: 5,
+  eta: 42,
+  speed: 150000,
+  downloaded: 42,
+  total: 1000,
+  stage: '正在下载',
+  status: 'running',
+  createdAt: 1700000000,
+  updatedAt: 1700000000,
+  error: '',
+  path: '',
+  ...data,
+})
+const submit = async (op: string, payload?: object) => {
+  if (op === 'state') return structuredClone(store)
+  if (op === 'links') return [url]
+  if (op === 'inspect') return [clip]
+  if (op === 'add') return { added: ['a'], duplicates: [] }
+  if (op === 'configure') {
+    Object.assign(store.settings, payload)
+    return store.settings
+  }
+  if (op === 'exists') return true
+  if (op === 'models') return ['qwen3:8b', 'local:latest']
+  if (op === 'check') return { ...store.versions, available: false, latest: '1' }
+  return null
+}
+function setup() {
+  const user = userEvent.setup()
+  render(<App />)
+  return user
+}
+beforeAll(() => {
+  window.scrollTo = vi.fn()
+  HTMLElement.prototype.scrollIntoView = vi.fn()
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false
+  }
+})
+beforeEach(() => {
+  vi.resetAllMocks()
+  localStorage.clear()
+  store = {
+    engine: '1',
+    versions: { current: '1', bundled: '1', external: false, ejs: '2' },
+    items: [],
+    settings: { ...defaults, directory: 'C:\\下载' },
+  }
+  mock.mockImplementation(submit)
+})
+afterEach(cleanup)
+
+describe('Desktop interactions', () => {
+  it('keeps a link draft across page changes, restores the input and ignores shortcuts inside a dialog', async () => {
+    const user = setup()
+    const draft = 'BV1xx411c7mD'
+    await user.type(screen.getByLabelText('视频链接'), draft)
+    await user.keyboard('{Control>}2{/Control}')
+    expect(screen.getByRole('heading', { name: '格式转换' })).toBeTruthy()
+    await user.keyboard('{Control>}l{/Control}')
+    const input = (await screen.findByLabelText('视频链接')) as HTMLTextAreaElement
+    await waitFor(() => expect(document.activeElement).toBe(input))
+    expect(input.value).toBe(draft)
+    await user.keyboard('{F1}')
+    expect(await screen.findByRole('dialog', { name: '键盘快捷键' })).toBeTruthy()
+    await user.keyboard('{Control>}5{/Control}')
+    expect(screen.getByRole('heading', { name: '视频下载' })).toBeTruthy()
+    expect(mock.mock.calls.every(([method]) => method === 'state' || method === 'bootstrap')).toBe(true)
+  })
+
+  it('can switch layouts without losing text, then restores the layout and sidebar on reopen', async () => {
+    const user = setup()
+    await user.type(screen.getByLabelText('视频链接'), 'test')
+    expect(screen.getByRole('button', { name: '左右布局', pressed: true })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: '上下布局' }))
+    expect((screen.getByLabelText('视频链接') as HTMLTextAreaElement).value).toBe('test')
+    await user.keyboard('{Control>}b{/Control}')
+    expect(screen.getByRole('button', { name: '展开侧栏' })).toBeTruthy()
+    cleanup()
+    const reopened = setup()
+    expect(screen.getByRole('button', { name: '上下布局', pressed: true })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '展开侧栏' })).toBeTruthy()
+    await reopened.click(screen.getByRole('button', { name: '左右布局' }))
+    expect(screen.getByRole('button', { name: '左右布局', pressed: true })).toBeTruthy()
+    expect((screen.getByLabelText('视频链接') as HTMLTextAreaElement).value).toBe('')
+  })
+
+  it('keeps the two queue filters independent and shows new jobs after submitting a preview', async () => {
+    store.items = [
+      task(),
+      task({ id: 'done', title: '已完成的测试任务', status: 'completed', progress: 100 }),
+    ]
+    const user = setup()
+    await screen.findByText('已完成的测试任务')
+    await user.click(screen.getByRole('button', { name: '未完成' }))
+    expect(screen.queryByText('已完成的测试任务')).toBeNull()
+    await user.click(screen.getByRole('button', { name: '格式转换' }))
+    expect(screen.getByRole('button', { name: '全部', pressed: true })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: '视频下载' }))
+    expect(screen.getByRole('button', { name: '未完成', pressed: true })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: '异常' }))
+    expect(screen.getByText('没有匹配的任务')).toBeTruthy()
+    await user.type(screen.getByLabelText('视频链接'), url)
+    await user.click(screen.getByRole('button', { name: '解析链接' }))
+    await user.click(await screen.findByRole('button', { name: '开始下载' }))
+    expect(await screen.findByRole('button', { name: '全部', pressed: true })).toBeTruthy()
+    expect(screen.getByText('已完成的测试任务')).toBeTruthy()
+  })
+
+  it('keeps invalid input visible and focuses the source field', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: '解析链接' }))
+    expect(screen.getByRole('alert').textContent).toContain('请先粘贴')
+    expect(document.activeElement).toBe(screen.getByLabelText('视频链接'))
+    expect(mock.mock.calls.some(([method]) => method === 'inspect')).toBe(false)
+  })
+  it('accepts clipboard text, changes quality with the keyboard and submits the preview', async () => {
+    vi.mocked(api.clipboardText).mockResolvedValue('分享 ' + url)
+    const user = setup()
+    await user.click(screen.getByText('粘贴链接'))
+    await user.keyboard('{Control>}{Enter}{/Control}')
+    await screen.findByText(clip.title)
+    await user.click(screen.getByRole('button', { name: '720p' }))
+    expect(screen.getByRole('combobox', { name: '视频画质' }).textContent).toContain('720p')
+    await user.click(screen.getByRole('combobox', { name: '视频画质' }))
+    await user.keyboard('{End}{Enter}')
+    await user.click(screen.getByLabelText('保存封面'))
+    await user.click(screen.getByRole('button', { name: '开始下载' }))
+    expect(mock).toHaveBeenCalledWith('add', {
+      items: [expect.objectContaining({ url, quality: '360', cover: true, directory: 'C:\\下载' })],
+    })
+    expect((screen.getByLabelText('视频链接') as HTMLTextAreaElement).value).toBe('')
+    expect(screen.getByText('已添加 1 个下载任务')).toBeTruthy()
+  })
+  it('leaves failed links in the text box after submitting the successful part of a batch', async () => {
+    const failed = 'https://x.com/i/status/22222'
+    mock.mockImplementation(async (op, payload) => {
+      if (op === 'links') return [url, failed]
+      if (op === 'inspect' && (payload as Clip).url === failed) throw Error('未找到视频')
+      return submit(op, payload)
+    })
+    const user = setup()
+    await user.type(screen.getByLabelText('视频链接'), '批量文案')
+    await user.click(screen.getByText('解析链接'))
+    await screen.findByText('未找到视频')
+    await user.click(screen.getByRole('button', { name: '开始下载' }))
+    expect((screen.getByLabelText('视频链接') as HTMLTextAreaElement).value).toBe(failed)
+    expect(screen.getByRole('alert').textContent).toContain('已保留 1 条')
+  })
+  it('ignores a stale inspection reply when editing a link cancels it', async () => {
+    let release!: (value: Clip[]) => void
+    const reply = new Promise<Clip[]>((r) => (release = r))
+    mock.mockImplementation(async (op, payload) => (op === 'inspect' ? reply : submit(op, payload)))
+    const user = setup()
+    const input = screen.getByLabelText('视频链接')
+    await user.type(input, '文案')
+    await user.click(screen.getByText('解析链接'))
+    await screen.findByText('正在解析链接…')
+    await user.clear(input)
+    expect(mock).toHaveBeenCalledWith('stop', expect.objectContaining({ key: expect.any(String) }))
+    await act(async () => release([clip]))
+    expect(screen.queryByText(clip.title)).toBeNull()
+    expect(screen.getByText('还没有下载任务')).toBeTruthy()
+  })
+  it('keeps media from the same X post distinct while filtering a duplicate entry', async () => {
+    const entry = { ...clip, platform: 'x', url: 'https://x.com/i/status/1234' }
+    mock.mockImplementation(async (op, payload) =>
+      op === 'inspect'
+        ? [
+            { ...entry, index: 1 },
+            { ...entry, index: 1 },
+            { ...entry, index: 2, title: '片段二' },
+          ]
+        : submit(op, payload),
+    )
+    const user = setup()
+    await user.click(screen.getByLabelText('展开合集 / 分 P'))
+    await user.type(screen.getByLabelText('视频链接'), '两个视频')
+    await user.click(screen.getByText('解析链接'))
+    await screen.findByText('已选 2 项')
+    await user.click(screen.getByLabelText('选择 片段二'))
+    await user.click(screen.getByRole('button', { name: '开始下载' }))
+    expect(mock).toHaveBeenCalledWith('add', { items: [expect.objectContaining({ index: 1 })] })
+  })
+  it('limits output to available local formats and sends the chosen file only', async () => {
+    const path = 'C:\\素材\\音乐.flac'
+    vi.mocked(api.chooseFiles).mockResolvedValue([path])
+    mock.mockImplementation(async (op, payload) =>
+      op === 'inspect'
+        ? [{ ...clip, title: '音乐', url: path, platform: 'local', availableFormats: ['mp3'] }]
+        : submit(op, payload),
+    )
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: '格式转换' }))
+    await user.click(screen.getByText('选择本地文件'))
+    await screen.findByText('音乐')
+    expect(screen.getByRole('combobox', { name: '转换为' }).textContent).toContain('MP3')
+    await user.click(screen.getByRole('button', { name: '开始转换' }))
+    expect(mock).toHaveBeenCalledWith('add', {
+      items: [expect.objectContaining({ url: path, format: 'mp3', platform: 'local' })],
+    })
+  })
+  it('applies a local translation only to subtitle tasks', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('combobox', { name: '保存格式' }))
+    await user.click(screen.getByRole('option', { name: 'SRT 字幕' }))
+    await user.click(screen.getByLabelText('使用本机 Ollama 翻译字幕'))
+    await user.click(await screen.findByLabelText('同时显示原文'))
+    await user.type(screen.getByLabelText('视频链接'), '字幕链接')
+    await user.click(screen.getByText('解析链接'))
+    await user.click(await screen.findByRole('button', { name: '开始下载' }))
+    expect(mock).toHaveBeenCalledWith('add', {
+      items: [
+        expect.objectContaining({
+          format: 'srt',
+          translation: { model: 'qwen3:8b', language: 'zh-Hans', bilingual: true },
+        }),
+      ],
+    })
+  })
+  it('previews only the two available themes, rolls back and persists local font choices', async () => {
+    const user = setup()
+    const root = document.documentElement
+    const button = (name: string) => screen.getByRole('button', { name })
+    const customize = async () => {
+      await user.click(button('下载设置'))
+      await user.click(button('外观'))
+    }
+    expect(root.dataset).toMatchObject({
+      theme: 'mist',
+      typeface: 'rounded',
+      latin: 'nunito',
+      fontSize: '14',
+    })
+    await customize()
+    const themes = within(screen.getByRole('group', { name: '主题' })).getAllByRole('button')
+    expect(themes.map((t) => t.textContent)).toEqual(['雾蓝', '深色石墨'])
+    await user.click(button('深色石墨'))
+    await user.click(button('增大字号'))
+    expect(root.dataset).toMatchObject({ theme: 'graphite', fontSize: '15' })
+    expect(localStorage.getItem('reelink.appearance')).toBeNull()
+    await user.click(button('取消'))
+    expect(root.dataset).toMatchObject({ theme: 'mist', fontSize: '14' })
+    await customize()
+    await user.click(button('深色石墨'))
+    await user.click(screen.getByRole('combobox', { name: '中文字体' }))
+    await user.click(screen.getByRole('option', { name: /经典宋体/ }))
+    await user.click(screen.getByRole('combobox', { name: '英文字体' }))
+    await user.click(screen.getByRole('option', { name: 'Geist' }))
+    await user.click(button('增大字号'))
+    await user.click(button('增大字号'))
+    expect(root.dataset).toMatchObject({
+      theme: 'graphite',
+      typeface: 'classic',
+      latin: 'geist',
+      fontSize: '16',
+    })
+    await user.click(button('保存设置'))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(JSON.parse(localStorage.getItem('reelink.appearance')!)).toEqual({
+      theme: 'graphite',
+      typeface: 'classic',
+      latin: 'geist',
+      size: 16,
+    })
+    expect(mock.mock.calls.some(([method]) => method === 'configure')).toBe(false)
+    cleanup()
+    const next = setup()
+    expect(root.dataset).toMatchObject({
+      theme: 'graphite',
+      typeface: 'classic',
+      latin: 'geist',
+      fontSize: '16',
+    })
+    await next.click(button('下载设置'))
+    await next.click(button('外观'))
+    await next.click(button('恢复默认外观'))
+    expect(root.dataset).toMatchObject({
+      theme: 'mist',
+      typeface: 'rounded',
+      latin: 'nunito',
+      fontSize: '14',
+    })
+    await next.click(button('取消'))
+    expect(root.dataset.typeface).toBe('classic')
+  })
+  it('ignores invalid appearance values, supports the slider and enforces both font-size limits', async () => {
+    localStorage.setItem(
+      'reelink.appearance',
+      JSON.stringify({ theme: 'unknown', typeface: 'not-a-font', latin: 1, size: 99 }),
+    )
+    const user = setup()
+    const root = document.documentElement
+    const button = (name: string) => screen.getByRole('button', { name })
+    expect(root.dataset).toMatchObject({
+      theme: 'mist',
+      typeface: 'rounded',
+      latin: 'nunito',
+      fontSize: '14',
+    })
+    await user.click(button('下载设置'))
+    await user.click(button('外观'))
+    const slider = screen.getByRole('slider', { name: '界面字号' })
+    fireEvent.change(slider, { target: { value: '15' } })
+    expect(root.dataset.fontSize).toBe('15')
+    for (let i = 0; i < 4; i++) await user.click(button('增大字号'))
+    expect(root.dataset.fontSize).toBe('18')
+    expect(button('增大字号').hasAttribute('disabled')).toBe(true)
+    for (let i = 0; i < 7; i++) await user.click(button('减小字号'))
+    expect(root.dataset.fontSize).toBe('12')
+    expect(button('减小字号').hasAttribute('disabled')).toBe(true)
+    await user.click(button('取消'))
+    expect(root.dataset.fontSize).toBe('14')
+  })
+  it('closes the dropdown before the settings dialog and saves preferences explicitly', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: '下载设置' }))
+    const dialog = within(screen.getByRole('dialog'))
+    await user.click(dialog.getByRole('combobox', { name: '视频画质' }))
+    await user.keyboard('{Escape}')
+    expect(dialog.queryByRole('listbox')).toBeNull()
+    await user.click(dialog.getByText('检查更新'))
+    await dialog.findByText('已是最新稳定版。')
+    await user.click(dialog.getByRole('combobox', { name: '同时下载任务数' }))
+    await user.click(dialog.getByRole('option', { name: '3 个任务' }))
+    await user.click(dialog.getByText('保存设置'))
+    expect(mock).toHaveBeenCalledWith(
+      'configure',
+      expect.objectContaining({ concurrency: 3, clipboard: false }),
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+  it('supports pause and resume without discarding the original task id', async () => {
+    const job = task()
+    store.items = [job]
+    mock.mockImplementation(async (op, payload) => {
+      if (op === 'action') job.status = (payload as { op: string }).op === 'pause' ? 'paused' : 'queued'
+      return submit(op, payload)
+    })
+    const user = setup()
+    await user.click(await screen.findByRole('button', { name: '暂停任务' }))
+    await user.click(await screen.findByRole('button', { name: '继续任务' }))
+    expect(mock).toHaveBeenCalledWith('action', { id: job.id, op: 'pause' })
+    expect(mock).toHaveBeenCalledWith('action', { id: job.id, op: 'resume' })
+  })
+  it('only offers a new download for a missing completed output and never deletes the source', async () => {
+    store.items = [task({ status: 'completed', path: 'C:\\a.mp4' })]
+    mock.mockImplementation(async (op, payload) => (op === 'exists' ? false : submit(op, payload)))
+    const user = setup()
+    await user.click(await screen.findByRole('button', { name: '任务详情' }))
+    const dialog = within(screen.getByRole('dialog'))
+    expect(await dialog.findByText('重新下载')).toBeTruthy()
+    expect(dialog.queryByRole('button', { name: '打开文件' })).toBeNull()
+    await user.click(dialog.getByText('重新下载'))
+    expect(mock).toHaveBeenCalledWith('action', { id: 'job1', op: 'retry' })
+  })
+  it('samples only the selected export and switches between frames without another RPC', async () => {
+    store.items = [task({ status: 'completed', path: 'C:\\video.mp4' })]
+    mock.mockImplementation(async (op, payload) =>
+      op === 'frames'
+        ? [10, 50, 90].map((seconds) => ({ seconds, image: 'data:image/jpeg;base64,/9j/' }))
+        : submit(op, payload),
+    )
+    const user = setup()
+    await user.click(await screen.findByRole('button', { name: '任务详情' }))
+    await user.click(screen.getByRole('button', { name: '抽查画面' }))
+    await user.click(await screen.findByRole('button', { name: '00:50' }))
+    expect(screen.getByRole('img', { name: '视频画面 00:50' })).toBeTruthy()
+    expect(mock.mock.calls.filter(([op]) => op === 'frames')).toEqual([['frames', { id: 'job1' }]])
+    await user.click(screen.getByText('返回详情'))
+    expect(screen.getByRole('dialog', { name: '任务详情' })).toBeTruthy()
+  })
+  it('filters the history and requires confirmation for clearing it', async () => {
+    store.items = [task({ status: 'completed', path: 'C:\\a.mp4' }), task({ id: 'job2', title: 'running' })]
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: '历史记录' }))
+    await user.type(screen.getByRole('searchbox'), 'missing')
+    expect(screen.getByText('没有匹配的任务')).toBeTruthy()
+    await user.click(screen.getByText('重置筛选'))
+    await user.click(screen.getByRole('button', { name: '清空历史' }))
+    expect(mock.mock.calls.some(([method]) => method === 'clear')).toBe(false)
+    await user.click(within(screen.getByRole('dialog')).getByText('清空历史'))
+    expect(mock).toHaveBeenCalledWith('clear')
+  })
+})

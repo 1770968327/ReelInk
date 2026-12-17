@@ -1,0 +1,62 @@
+[
+  {
+    "version": "1.2",
+    "window_ms": 61,
+    "status_ms": 1111
+  },
+  {
+    "version": "2.0",
+    "window_ms": 37,
+    "status_ms": 739
+  },
+  {
+    "version": "2.0",
+    "window_ms": 43,
+    "status_ms": 712
+  },
+  {
+    "version": "1.2",
+    "window_ms": 36,
+    "status_ms": 1092
+  },
+  {
+    "version": "1.2",
+    "window_ms": 46,
+    "status_ms": 1133
+  },
+  {
+    "version": "2.0",
+    "window_ms": 44,
+    "status_ms": 656
+  },
+  {
+    "version": "2.0",
+    "window_ms": 47,
+    "status_ms": 701
+  },
+  {
+    "version": "1.2",
+    "window_ms": 33,
+    "status_ms": 1238
+  },
+  {
+    "version": "1.2",
+    "window_ms": 48,
+    "status_ms": 1153
+  },
+  {
+    "version": "2.0",
+    "window_ms": 45,
+    "status_ms": 715
+  },
+  {
+    "version": "2.0",
+    "window_ms": 45,
+    "status_ms": 718
+  },
+  {
+    "version": "1.2",
+    "window_ms": 44,
+    "status_ms": 1223
+  }
+]

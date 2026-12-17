@@ -1,0 +1,70 @@
+/* Discrete SC outlines preserve the softly rounded stroke ends at small sizes. */
+@font-face {
+  font-family: 'ReelInk Round';
+  src: url('/fonts/rounded-text.woff2') format('woff2');
+  font-weight: 100 449;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ReelInk Round';
+  src: url('/fonts/rounded-medium.woff2') format('woff2');
+  font-weight: 450 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ReelInk Round';
+  src: url('/fonts/rounded-heading.woff2') format('woff2');
+  font-weight: 601 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ReelInk Round Latin';
+  src: url('/fonts/rounded-latin.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+  size-adjust: 104%;
+}
+:root {
+  --font-west: 'ReelInk Round Latin', Geist;
+  --font-cjk: 'ReelInk Round', 'ReelInk Text', 'Noto Sans SC', 'Microsoft YaHei UI', 'PingFang SC';
+  --app-text: var(--font-west), var(--font-cjk), system-ui, sans-serif;
+  --serif: var(--app-text);
+}
+:root[data-latin='geist'] {
+  --font-west: Geist;
+}
+:root[data-latin='segoe'] {
+  --font-west: 'Segoe UI', Geist;
+}
+:root[data-latin='arial'] {
+  --font-west: Arial, Geist;
+}
+:root[data-latin='system'] {
+  --font-west: 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Arial;
+}
+:root[data-typeface='sans'],
+:root[data-typeface='classic'] {
+  --font-cjk: 'ReelInk Text', 'Noto Sans SC', 'Microsoft YaHei UI', 'PingFang SC';
+}
+:root[data-typeface='classic'] {
+  --serif: var(--font-west), 'ReelInk Display', 'Noto Serif SC', 'Songti SC', var(--font-cjk), serif;
+}
+:root[data-typeface='yahei'] {
+  --font-cjk: 'Microsoft YaHei UI', 'Microsoft YaHei', 'ReelInk Text';
+}
+:root[data-typeface='system'] {
+  --font-cjk: system-ui, 'ReelInk Text';
+}
+[data-typeface='rounded'] .studio .editor .primary-action,
+[data-typeface='rounded'] .preview-bottom > .btn,
+[data-typeface='rounded'] .nav-link[aria-current] {
+  font-weight: 700;
+}
+[data-typeface='rounded']
+  :is(.label, .clip-title, .nav-text, .board-head h2, .setting-line strong, .note-link) {
+  letter-spacing: 0.015em;
+}
+[data-typeface='rounded']
+  :is(.file-size, .duration, .status, .transfer, .count, .note-byline, .file-kind, .rail-count, .clip-sub) {
+  font-variant-numeric: tabular-nums lining-nums;
+}

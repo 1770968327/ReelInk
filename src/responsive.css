@@ -1,0 +1,653 @@
+/* Resize around available application space, including a user-collapsed sidebar. */
+@media (max-width: 1050px) {
+  :root {
+    --sidebar: 166px;
+    --work-gap: 21px;
+  }
+  .brand-strip {
+    padding-left: 14px;
+    padding-right: 9px;
+  }
+  .sidebar {
+    --rail-pad: 11px;
+  }
+  .sidebar .nav-link {
+    gap: 8px;
+    padding-inline: 9px;
+  }
+}
+@media (min-width: 931px) and (max-width: 1200px) {
+  :root:is([data-font-size='16'], [data-font-size='17'], [data-font-size='18'])
+    .sidebar:not([data-slim='true']) {
+    --rail-pad: 9px;
+  }
+  :root:is([data-font-size='16'], [data-font-size='17'], [data-font-size='18']) .sidebar .nav-link {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .engine-status {
+    padding-inline: 6px;
+  }
+  .sidebar .rail-count {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 930px) {
+  .sidebar {
+    --rail: 68px;
+    --rail-pad: 10px;
+  }
+  .sidebar
+    :is(.brand-text, .nav-text, .rail-count, .engine-status span, .engine-status small, .rail-art svg) {
+    display: none;
+  }
+  .sidebar .brand-strip,
+  .sidebar .side-actions {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+    justify-content: center;
+    height: auto;
+  }
+  .sidebar .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .sidebar :is(.nav-link, .rail-settings, .engine-status) {
+    justify-content: center;
+  }
+  #root .sidebar .collapse-rail {
+    display: none;
+  }
+  .brand-strip {
+    margin: 7px 0 10px;
+  }
+  .sidebar .rail-settings {
+    min-height: 32px;
+  }
+}
+@media (max-height: 700px) {
+  :root {
+    --head-h: 55px;
+    --field-h: 35px;
+  }
+  .brand-strip {
+    height: 76px;
+  }
+  .sidebar-foot {
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+  .editor {
+    gap: 12px;
+  }
+  .desk {
+    margin-top: 14px;
+  }
+  #links {
+    height: 39px;
+    line-height: 1.1875rem;
+  }
+  .link-input {
+    padding-top: 10px;
+  }
+  .composer-foot {
+    padding-block: 2px 8px;
+  }
+  .board-head,
+  .preview .board-head {
+    min-height: 47px;
+  }
+  .task-main {
+    padding-block: 9px;
+    min-height: 63px;
+  }
+  .task-main .thumb {
+    width: 76px;
+  }
+  .empty-queue,
+  .empty-history {
+    padding-bottom: 0;
+  }
+  .preview-bottom {
+    padding-top: 8px;
+    gap: 3px 14px;
+  }
+  .previewing .file-drop {
+    padding: 10px 14px;
+  }
+  .previewing .drop-copy > span {
+    display: none;
+  }
+  .previewing .drop-symbol {
+    height: 30px;
+    width: 30px;
+    background: transparent;
+    border: none;
+  }
+  #root .work-columns .analysis-form,
+  #root .work-columns .analysis-queue {
+    padding-top: 10px;
+    gap: 10px;
+  }
+  #root .media-drop {
+    min-height: 88px;
+    padding: 10px;
+    gap: 4px;
+  }
+  #root .media-drop .glyph {
+    height: 20px;
+  }
+  #root .prefs .setting-line {
+    padding-block: 7px;
+  }
+  .dialog-body {
+    padding-block: 15px;
+    gap: 12px;
+  }
+  .history-view .search-row,
+  .library .search-row {
+    margin-bottom: 10px;
+  }
+}
+@media (max-height: 600px) {
+  :root {
+    --head-h: 49px;
+    --field-h: 33px;
+  }
+  .history-top h1,
+  #root .ai-view .history-top h1 {
+    font-size: 1.25rem;
+  }
+  .sidebar .brand-strip {
+    height: 64px;
+  }
+  .sidebar .nav-link {
+    height: 37px;
+  }
+  .sidebar-foot {
+    gap: 7px;
+  }
+  .sidebar .rail-rule {
+    margin-block: 6px 11px;
+  }
+  .editor {
+    gap: 10px;
+  }
+  .desk {
+    margin-top: 11px;
+  }
+  .file-drop {
+    padding: 14px 16px;
+  }
+  .board-head,
+  .preview .board-head {
+    min-height: 44px;
+  }
+  .empty-art {
+    height: 78px;
+  }
+  .empty-queue {
+    gap: 3px;
+  }
+  .preview-row.single {
+    padding-block: 6px;
+  }
+  .preview .notice {
+    font-size: 0.75rem;
+  }
+  .preview-bottom {
+    max-height: 50%;
+    scrollbar-width: thin;
+  }
+  .preview-bottom .on-download .ai-help {
+    line-height: 1.45;
+  }
+  #root .analysis-form .field-pair .label {
+    margin-bottom: 3px;
+  }
+  #root .analysis-form > .ai-row:first-child,
+  #root .analysis-queue > .ai-row:first-child {
+    min-height: 24px;
+  }
+  #root .analysis-form .btn.wide {
+    min-height: 33px;
+  }
+  .analysis-form .ai-help {
+    line-height: 1.45;
+  }
+  #root .reader .reader-body {
+    padding-top: 10px;
+  }
+}
+@container (max-width:900px) {
+  .row-grid {
+    grid-template-columns: minmax(0, 1fr) 72px 80px 73px 121px;
+    gap: 10px;
+    padding-inline: 7px;
+  }
+  .task-main .file-kind {
+    gap: 2px 5px;
+  }
+  .output-fields {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+  .field-pair,
+  .output-fields {
+    gap: 12px;
+  }
+  .extras {
+    column-gap: 15px;
+  }
+  .task-left {
+    gap: 10px;
+  }
+  .preview-bottom {
+    gap: 4px 12px;
+  }
+  .history-view .search-row .select {
+    width: 116px;
+  }
+  #root .work-columns .analysis-form {
+    padding-right: 16px;
+  }
+  #root .work-columns .analysis-queue {
+    padding-left: 17px;
+  }
+  #root .work-columns {
+    grid-template-columns: minmax(308px, 46%) minmax(0, 1fr);
+  }
+  #root .reader .reader-pages {
+    padding-left: 15px;
+  }
+  #root .reader .reader-body {
+    gap: 12px;
+  }
+  #root .note-tabs {
+    gap: 14px;
+  }
+  #root .reader .note-tabs button {
+    font-size: 0.8125rem;
+  }
+  #root .reader h1 {
+    font-size: 1.0625rem;
+  }
+  .note-byline {
+    gap: 4px 8px;
+  }
+}
+@container (max-width:790px) {
+  .row-grid {
+    /* Three wide glyphs, a 14 px status icon and its gap must fit even at 18 px. */
+    grid-template-columns: minmax(0, 1fr) 60px max(72px, 4.15rem) max(65px, calc(2.25rem + 22px)) 116px;
+    gap: 8px;
+  }
+  .task-main .file-kind {
+    flex-direction: column;
+    gap: 0;
+  }
+  .task-actions {
+    gap: 0;
+  }
+  .task-actions .icon-button {
+    max-width: 28px;
+  }
+  .task-main .file-size,
+  .task-main .file-kind {
+    font-size: 0.75rem;
+  }
+  .task-heading {
+    font-size: 0.75rem;
+  }
+  .task-left .thumb {
+    width: 72px;
+  }
+  .task-row .clip-title {
+    font-size: 0.8125rem;
+  }
+  .task-row .clip-sub > span:not(:first-child):before {
+    padding-inline: 5px;
+  }
+  .task-left .task-date {
+    font-size: 0.6875rem;
+  }
+  .history-list .clip-sub:has(.task-date) .author {
+    display: none;
+  }
+  .queue-filters button {
+    padding-inline: 9px;
+  }
+  .select-button,
+  .fixed-field > div,
+  .directory,
+  .search-box {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .model-status > span:last-child {
+    max-width: 165px;
+  }
+  #root .source-actions {
+    gap: 2px 11px;
+  }
+  .work-columns .source-actions button {
+    gap: 4px;
+    font-size: 0.75rem;
+  }
+  .library .search-row {
+    gap: 9px;
+  }
+  #root .reader .note-tabs {
+    gap: 11px;
+  }
+}
+@container (max-width:690px) {
+  .row-grid {
+    grid-template-columns: minmax(0, 1fr) max(64px, calc(2.25rem + 22px)) 112px;
+    gap: 6px;
+  }
+  .row-grid .file-kind,
+  .row-grid .file-size {
+    display: none;
+  }
+  .clip-sub > .mobile-format,
+  .clip-sub > .mobile-size {
+    display: inline;
+    flex: none;
+  }
+  .queue-options .text-button span {
+    display: none;
+  }
+  .editor-options .optional,
+  .clip-sub .author {
+    display: none;
+  }
+  .output-fields {
+    grid-template-columns: 1fr;
+  }
+  .sites .site:last-child::before {
+    display: none;
+  }
+  #root .work-columns,
+  #root .reader .reader-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden auto;
+  }
+  #root .work-columns .analysis-form,
+  #root .work-columns .analysis-queue,
+  #root .reader .origin,
+  #root .reader .reader-pages {
+    border: none;
+    flex: none;
+    padding: 10px 2px;
+  }
+  .analysis-empty {
+    min-height: 187px;
+  }
+  .reader .reader-pages {
+    min-height: 320px;
+    max-height: 70vh;
+  }
+  .model-status > span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 710px) {
+  #root {
+    flex-direction: column;
+  }
+  .sidebar,
+  .sidebar[data-slim='true'] {
+    width: 100%;
+    height: 55px;
+    flex-direction: row;
+    padding: 0 12px;
+    align-items: center;
+    gap: 13px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar .brand-strip,
+  .sidebar .sidebar-foot,
+  .sidebar .side-actions {
+    padding: 0;
+    margin: 0;
+    gap: 0;
+    height: auto;
+    border: none;
+  }
+  .sidebar .sidebar-foot {
+    margin-left: auto;
+  }
+  .sidebar .rail-art,
+  .sidebar .engine-status,
+  .sidebar .rail-rule,
+  .sidebar .side-actions .icon-button {
+    display: none;
+  }
+  .app-navigation {
+    flex-direction: row;
+    padding: 0;
+    justify-content: space-evenly;
+    flex: 1;
+    gap: 4px;
+  }
+  .nav-slot {
+    flex: 1;
+  }
+  .nav-slot button.nav-link {
+    height: 36px;
+    gap: 0;
+    padding: 0;
+  }
+  :root {
+    --work-gap: 15px;
+    --head-h: 54px;
+    --field-h: 37px;
+  }
+  .studio,
+  .history-view,
+  .ai-view {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .editor {
+    max-height: none;
+    overflow: visible;
+    gap: 11px;
+  }
+  .desk {
+    min-height: 270px;
+    margin-top: 15px;
+  }
+  .previewing .desk {
+    min-height: 370px;
+  }
+  .board-head {
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 9px 0;
+  }
+  .history-top {
+    gap: 10px;
+  }
+  .history-top .inline {
+    gap: 5px;
+  }
+  .header-folder {
+    white-space: nowrap;
+  }
+  .queue-options .text-button {
+    font-size: 0.75rem;
+  }
+  .queue-filters button {
+    padding-inline: 8px;
+  }
+  .queue-options {
+    gap: 6px;
+  }
+  .file-drop {
+    padding: 14px 10px;
+    gap: 9px;
+  }
+  .file-drop .drop-symbol {
+    display: none;
+  }
+  .search-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search-row .search-box {
+    flex: 1 1 100%;
+  }
+  #root .search-row .select {
+    flex: 1;
+    max-width: none;
+  }
+  .history-list {
+    margin-top: 0;
+  }
+  .history-list .clip-sub > .mobile-size {
+    display: none;
+  }
+  .editor-bottom {
+    flex-wrap: wrap;
+  }
+  .editor-bottom .editor-options {
+    flex-basis: 100%;
+  }
+  .editor-options .extras {
+    gap: 6px 14px;
+  }
+  .work-columns .analysis-form {
+    margin: 0;
+  }
+  #root .reader .reader-pages {
+    min-height: 300px;
+  }
+  .dialog-body {
+    padding: 16px;
+  }
+  #root .dialog-body .setting-line {
+    flex-wrap: wrap;
+  }
+  #root .dialog-body .setting-line > div:first-child {
+    min-width: min(165px, 100%);
+  }
+  .setting-line .inline {
+    flex-wrap: wrap;
+  }
+  #root .ai-fields {
+    gap: 12px;
+  }
+  .settings-scroll .ai-row {
+    flex-wrap: wrap;
+  }
+  .ai-row > .ai-field {
+    min-width: 150px;
+  }
+  #root .prefs .about-link {
+    white-space: normal;
+    text-align: left;
+  }
+}
+@media (max-width: 510px) {
+  .file-drop {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .clip-sub .task-date,
+  .task-heading,
+  .model-status,
+  .reader-subject,
+  .brand-strip {
+    display: none;
+  }
+  .queue-filters {
+    order: 3;
+  }
+  .queue-options .text-button span {
+    display: inline;
+  }
+  .board-head {
+    gap: 8px;
+  }
+  .nav-slot button.nav-link {
+    padding: 0 10px;
+  }
+  .history-top h1,
+  #root .ai-view .history-top h1 {
+    font-size: 1.125rem;
+  }
+  .row-grid {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    padding-inline: 0;
+    gap: 7px;
+  }
+  .task-main .task-left {
+    grid-column: 1 / -1;
+  }
+  .task-row > .progress-line,
+  .task-row > .notice,
+  .task-row > .error-line {
+    margin: 0;
+    padding: 0 0 8px;
+  }
+  .output-fields .field-pair .select-button,
+  .fixed-field > div {
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  .select-button .glyph:not(.chevron),
+  .fixed-field .glyph {
+    display: none;
+  }
+  .preview-row .thumb,
+  .task-left .thumb {
+    width: 66px;
+  }
+  .preview-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .preview-row.single .thumb {
+    width: 85px;
+  }
+  .dialog-foot {
+    flex-wrap: wrap;
+  }
+  .dialog-body .field-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dialog-body .setting-line > div {
+    min-width: 0;
+  }
+  #root .reader .reader-tools .inline {
+    gap: 0;
+  }
+  .reader-tools .btn,
+  .history-top .inline .btn {
+    padding-inline: 7px;
+  }
+  .reader-tools .btn .glyph {
+    display: none;
+  }
+  #root .reader .reader-tools button {
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

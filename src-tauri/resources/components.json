@@ -1,0 +1,208 @@
+[
+  {
+    "id": "ffmpeg",
+    "version": "9.1-20261215",
+    "assets": [
+      {
+        "name": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1.zip",
+        "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-15-12-47/ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1.zip",
+        "size": 82625906,
+        "sha256": "4a4ab99b0c347f704b1fbe8da31b162f58c336dfd19e4b1a496f63496cad70a0",
+        "files": [
+          {
+            "name": "swresample-7.dll",
+            "size": 754688,
+            "sha256": "b7b01d6f278c8eed1166770e64eb02eb78a8795ff99ce6c48c8d9c77ae6b5d57",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/swresample-7.dll"
+          },
+          {
+            "name": "swscale-10.dll",
+            "size": 2422784,
+            "sha256": "ffda300ad17f2a5f8e6b6176f725b9c44bd33746b0e14355c4df4756679487e3",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/swscale-10.dll"
+          },
+          {
+            "name": "avfilter-12.dll",
+            "size": 32261120,
+            "sha256": "923b4537f0051ee075bc64bcab4773d35070859fdf7f6daaba11b8304ee2e280",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/avfilter-12.dll"
+          },
+          {
+            "name": "avcodec-63.dll",
+            "size": 94535168,
+            "sha256": "1009e14085805126b938f420513a97afdb187f7fb965acedc37d223d2c3c1677",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/avcodec-63.dll"
+          },
+          {
+            "name": "avutil-61.dll",
+            "size": 3055616,
+            "sha256": "c5be81a4a827fbeef34f18117b02986b5d8deb8c6a93142d0770b604b9f5f08a",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/avutil-61.dll"
+          },
+          {
+            "name": "ffprobe.exe",
+            "size": 279040,
+            "sha256": "fea906ca91c8dad3404618cf652532aacec0a061d7da534a3866e7e682e29787",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/ffprobe.exe"
+          },
+          {
+            "name": "avdevice-63.dll",
+            "size": 4950528,
+            "sha256": "613cab79afbfbcf93bc097da912052f81c698b3cd7d0780f7dd00bf01d6847db",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/avdevice-63.dll"
+          },
+          {
+            "name": "ffmpeg.exe",
+            "size": 575488,
+            "sha256": "1b2895357b281efce63b364031abc207e9380b138862f0e5309b5d43d624b40a",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/ffmpeg.exe"
+          },
+          {
+            "name": "avformat-63.dll",
+            "size": 22988800,
+            "sha256": "ca3dbb4d2e165b60fb31ab7a7b3979b978b5407c3e6c6a1fcd4fa5ebe150ac3c",
+            "entry": "ffmpeg-n9.1-36-g6a99270c64-win64-lgpl-shared-9.1/bin/avformat-63.dll"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deno",
+    "version": "2.9.9",
+    "assets": [
+      {
+        "name": "deno-x86_64-pc-windows-msvc.zip",
+        "url": "https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip",
+        "size": 44360302,
+        "sha256": "efdeb5d780faba02b4af2dddaaae6b360c188f97f0e43774df56e0240b7aeade",
+        "files": [
+          {
+            "name": "deno.exe",
+            "size": 101419296,
+            "sha256": "0c4af03c7512cd49fb3133539a75d4df13359ea4dc60fbf0029c8303ec061b88",
+            "entry": "deno.exe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "speech",
+    "version": "b5907-small-q5-1",
+    "assets": [
+      {
+        "name": "whisper-b5907-win-x64.zip",
+        "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+        "size": 9168428,
+        "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+        "files": [
+          {
+            "name": "ggml-base.dll",
+            "size": 730112,
+            "sha256": "8d39c07aa87336605b9f635a620dca54717a05ee469a0a8360a98548c13f79f0",
+            "entry": "Release/ggml-base.dll"
+          },
+          {
+            "name": "ggml-cpu-alderlake.dll",
+            "size": 1020928,
+            "sha256": "ad8f82b0844638d32ae3430164253c2959c6ced3df91dfe537bf4a4659a78192",
+            "entry": "Release/ggml-cpu-alderlake.dll"
+          },
+          {
+            "name": "ggml-cpu-cannonlake.dll",
+            "size": 1064448,
+            "sha256": "ee77279108cabd969f343d59e1b276cd4865e253fd9a95ff2964a3ffc8deb1e1",
+            "entry": "Release/ggml-cpu-cannonlake.dll"
+          },
+          {
+            "name": "ggml-cpu-cascadelake.dll",
+            "size": 1069056,
+            "sha256": "5fc36128c3fd4bdd9695a15a6fb107f0ddae8dfdfff5ebeb2c164cb86fab6c44",
+            "entry": "Release/ggml-cpu-cascadelake.dll"
+          },
+          {
+            "name": "ggml-cpu-haswell.dll",
+            "size": 1021952,
+            "sha256": "4f73242546d21ac9d969d7f0b65b59425b6735f200a282217e4bcdb1241b7412",
+            "entry": "Release/ggml-cpu-haswell.dll"
+          },
+          {
+            "name": "ggml-cpu-icelake.dll",
+            "size": 1069056,
+            "sha256": "0c81fb0c1eb667d16704db6769746452204765948e0acccf5a4ac0c24d48de87",
+            "entry": "Release/ggml-cpu-icelake.dll"
+          },
+          {
+            "name": "ggml-cpu-sandybridge.dll",
+            "size": 1051136,
+            "sha256": "7359322839c10611644a5f4905ae2bf94727f0d75199f7952c0156bbc07428a4",
+            "entry": "Release/ggml-cpu-sandybridge.dll"
+          },
+          {
+            "name": "ggml-cpu-skylakex.dll",
+            "size": 1064448,
+            "sha256": "1677c24c9dfc47e78af1a23151c39d7275198bc6195c6d3c6b303ab845527d48",
+            "entry": "Release/ggml-cpu-skylakex.dll"
+          },
+          {
+            "name": "ggml-cpu-sse42.dll",
+            "size": 854016,
+            "sha256": "12750ca1f363f89aac65897eec07e263f529fd4935d0ee12922663c7904b95e2",
+            "entry": "Release/ggml-cpu-sse42.dll"
+          },
+          {
+            "name": "ggml-cpu-x64.dll",
+            "size": 859136,
+            "sha256": "c693e520294a5c4c664676d32a5adbd4dd4afc737abd7f722299833d46807ad1",
+            "entry": "Release/ggml-cpu-x64.dll"
+          },
+          {
+            "name": "ggml.dll",
+            "size": 62464,
+            "sha256": "854b3c776bf7b5dfe12dc64206a81fece241582d49adff87346b934e1f006361",
+            "entry": "Release/ggml.dll"
+          },
+          {
+            "name": "whisper-cli.exe",
+            "size": 500736,
+            "sha256": "5d6dfed3346283b7deda6059540903c9fcffb438bdb9691dbbef8703215e74ab",
+            "entry": "Release/whisper-cli.exe"
+          },
+          {
+            "name": "whisper.dll",
+            "size": 1315840,
+            "sha256": "9b97c86cc0980bf630c673916b2ab7a3f8f591bc8ed59361210d21d111b61e79",
+            "entry": "Release/whisper.dll"
+          }
+        ]
+      },
+      {
+        "name": "ggml-small-q5_1.bin",
+        "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin",
+        "size": 190085487,
+        "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+        "files": [
+          {
+            "name": "ggml-small-q5_1.bin",
+            "size": 190085487,
+            "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+          }
+        ]
+      },
+      {
+        "name": "ggml-silero-v6.2.0.bin",
+        "url": "https://huggingface.co/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin",
+        "size": 885098,
+        "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987",
+        "files": [
+          {
+            "name": "ggml-silero-v6.2.0.bin",
+            "size": 885098,
+            "sha256": "2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987"
+          }
+        ]
+      }
+    ]
+  }
+]

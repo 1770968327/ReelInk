@@ -1,0 +1,88 @@
+ReelInk 2.0.0 — acknowledgements and source locations
+
+The components below retain their own terms. Names and marks belong to their
+respective owners. No association with or endorsement by the platforms is implied.
+
+Interface
+  ReelInk (影墨) uses local vector artwork, two palettes and a custom desktop layout.
+  shadcn/ui components, MIT. See shadcn-MIT.txt. https://ui.shadcn.com
+  Tailwind CSS, Motion, Lucide React, Radix UI and other runtime dependencies
+  are listed with their versions and license text in UI-components.txt.
+  Geist and Geist Mono via @fontsource-variable/geist and geist-mono 5.3.1.
+  See Geist-OFL.txt and Geist-Mono-OFL.txt. https://github.com/vercel/geist-font
+  ReelInk Display and Text are subsets of Noto Serif SC and Noto Sans SC.
+  Their original copyright and SIL OFL notices are in NotoSerifSC-OFL.txt
+  and NotoSansSC-OFL.txt.
+  ReelInk Round is derived from LXGW 975 Yuan SC 400W, 500W and 700W.
+  The Latin companion is a subset of Nunito. See 975Yuan-OFL.txt and
+  Nunito-OFL.txt for the copyright and SIL OFL notices.
+  https://github.com/lxgw/975Yuan
+  https://fonts.google.com/
+  Product icons and artwork identifiers appear in Brand-icons.json.
+  The musical note is the TikTok icon used here for Douyin.
+
+Earlier interface and documentation
+  Taste Skill 2.5.1, Leonxlnx. MIT. See Taste-Skill-MIT.txt.
+  https://github.com/Leonxlnx/taste-skill
+  The three example thumbnails in the documentation came from the Taste Skill
+  photo kit. Photographs.json identifies the sources, authors and licenses.
+  The screenshot previews show cropped, resized WebP editions of the photos.
+  Eric Kilby — CC BY-SA 2.0
+  Ximonic (Simo Räsänen) — CC BY-SA 3.0
+  Sanshiro KUBOTA from London, UK — CC BY 2.0
+The photographs and any adaptations retain their respective licenses.
+
+Desktop components
+  React, React DOM and Scheduler from https://github.com/facebook/react
+  See React-MIT.txt, ReactDOM-MIT.txt and Scheduler-MIT.txt.
+  Tauri and plugins from https://github.com/tauri-apps
+  See the Tauri license files and Rust-components.txt for the Rust crates.
+  WebView2 is provided by Microsoft and is not part of the portable archive.
+  https://developer.microsoft.com/microsoft-edge/webview2/
+
+Media tools
+  FFmpeg and FFprobe, unmodified LGPL shared-library build. The build details,
+  LGPLv3 and corresponding GPLv3 text accompany this notice. Executables and DLLs
+  remain separate and replaceable as optional components under data/components. ReelInk communicates
+  with the executables as independent command-line programs.
+  https://ffmpeg.org/
+  https://github.com/FFmpeg/FFmpeg/commit/6a99270c64
+  https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-15-12-47
+  https://github.com/FFmpeg-Builds/FFmpeg-Builds
+  Deno 2.9.9 — see Deno-MIT.txt
+  https://github.com/denoland/deno/releases/tag/v2.9.9
+
+Local Python environment
+  CPython 3.12.14 — see Python.txt and runtime/LICENSE.txt
+  https://www.python.org/downloads/release/python-31214/
+  https://github.com/astral-sh/python-build-standalone
+  Package versions are listed in runtime/versions.json. The original license
+  texts and metadata are kept with their packages in runtime/packages/*.dist-info.
+  Exact source archives can be located at https://pypi.org/project/<name>/<version>/#files
+  using the distribution names and versions in that manifest.
+  https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12
+  https://pypi.org/project/yt-dlp-ejs/0.9.0/
+  https://pypi.org/project/mutagen/1.48.1/#files
+  https://pypi.org/project/curl-cffi/0.17.1/#files
+  PDF notes and image processing use ReportLab and Pillow.
+  https://pypi.org/project/reportlab/4.5.1/#files
+  https://pypi.org/project/pillow/13.0.0/#files
+
+Optional offline transcription
+  whisper.cpp, official CPU x64 CLI and ggml libraries from build b5907.
+  https://github.com/ggml-org/whisper.cpp/releases/tag/b5907
+  See Whisper-cpp-MIT.txt.
+  OpenAI Whisper Small multilingual, GGML q5_1 conversion.
+  https://github.com/openai/whisper
+  https://huggingface.co/ggerganov/whisper.cpp/blob/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small-q5_1.bin
+  See Whisper-MIT.txt.
+  Silero VAD 6.2.0, GGML conversion.
+  https://github.com/snakers4/silero-vad
+  https://huggingface.co/ggml-org/whisper-vad/blob/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v6.2.0.bin
+  See Silero-VAD-MIT.txt.
+  These are separate, unmodified binaries in the optional speech component.
+
+Online AI services and the optional Codex CLI are configured by the user and are
+not distributed with this application.
+
+No sample videos or downloaded covers are included with this application.
