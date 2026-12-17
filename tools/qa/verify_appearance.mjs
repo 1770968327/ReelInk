@@ -31,26 +31,33 @@ function mockDesktop(manifest) {
     concurrency: 2,
     clipboard: false,
   }
-  const items = ['running', 'queued', 'completed'].map((status, index) => ({
+  const titles = [
+    '影像手记 · 山间日出',
+    '在海边拍摄日落',
+    '一场雨后的森林',
+    '湖畔的清晨',
+    '雪山与星轨 · 延时摄影',
+  ]
+  const items = ['running', 'queued', 'completed', 'completed', 'completed'].map((status, index) => ({
     ...settings,
     id: String(index),
     status,
     progress: status === 'running' ? 62 : 0,
     speed: 0,
-    downloaded: 0,
-    total: 141000000,
+    downloaded: status === 'running' ? 87420000 : 0,
+    total: 141000000 - index * 17200000,
     eta: null,
-    stage: '',
+    stage: status === 'running' ? '保存视频' : '',
     error: '',
-    path: '',
+    path: status === 'completed' ? `D:/ReelInk/Downloads/demo-${index}.mp4` : '',
     createdAt: 1700000000,
     updatedAt: 1700000000,
-    title: '影像手记 · 山间日出',
+    title: titles[index],
     author: 'ReelInk Studio',
     url: 'https://example.org/' + index,
     platform: 'web',
     thumbnail: '',
-    duration: 96,
+    duration: 96 + 13 * index,
     actualQuality: 1080,
   }))
   window.isTauri = true
@@ -120,6 +127,54 @@ async function exercise(width, height, scale) {
   const seeReady = () => page.getByText('引擎就绪', { exact: true }).waitFor({ state: 'attached' })
   await seeReady()
   await page.evaluate(() => document.fonts.ready)
+  const checkBatch = async (name) => {
+    const inspect = async () => {
+      const clipped = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.removal-bar,.board-head,.task-main,.history-top,.dialog-body,.desk,.removal-option,.queue-options',
+          ),
+        ]
+          .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.className),
+      )
+      assert.deepEqual(clipped, [], name + ' ' + width + ' ' + clipped.join(','))
+    }
+    const capture = async (suffix) => {
+      if (process.env.REELINK_SCREENSHOTS && (width === 1180 || width === 790))
+        await page.screenshot({
+          path: resolve(process.env.REELINK_SCREENSHOTS, name + '-' + width + '-' + suffix + '.png'),
+        })
+    }
+    await inspect()
+    await capture('entry')
+    await button('批量删除').click()
+    await page.getByRole('checkbox', { name: '全选当前筛选结果' }).click()
+    assert.equal(await page.locator('.row-check[data-state=checked]').count(), 3)
+    await page.getByRole('checkbox', { name: '选择 雪山与星轨 · 延时摄影' }).click()
+    assert.equal(await page.locator('.row-check[data-state=checked]').count(), 2)
+    assert.equal(
+      await page.getByRole('checkbox', { name: '全选当前筛选结果' }).getAttribute('aria-checked'),
+      'mixed',
+    )
+    await inspect()
+    await capture('selected')
+    await button('删除').click()
+    const option = page.getByRole('checkbox', { name: '同时删除本地文件' })
+    assert.equal(await option.isChecked(), false)
+    await option.click()
+    await button('删除记录和文件').waitFor()
+    await inspect()
+    await capture('dialog')
+    await page.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click()
+    await button('取消').click()
+  }
+  await checkBatch('queue')
+  if (width === 1180) {
+    await button('上下布局').click()
+    await checkBatch('stack')
+    await button('左右布局').click()
+  }
   if (process.env.REELINK_SCREENSHOTS && width === 1180) {
     await page.screenshot({ path: resolve(process.env.REELINK_SCREENSHOTS, 'home.png') })
     await button('下载设置').click()
@@ -173,7 +228,7 @@ async function exercise(width, height, scale) {
         {
           size: n,
           theme: theme === '雾蓝' ? 'mist' : 'graphite',
-          statuses: 3,
+          statuses: 5,
           clipped: [],
           overflow: [],
           sample: true,
@@ -203,7 +258,9 @@ async function exercise(width, height, scale) {
   await page.keyboard.press('Escape')
   await page.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'graphite')
+  await checkBatch('large')
   await button('历史记录').click()
+  await checkBatch('history')
   const filter = page.getByRole('combobox', { name: '按状态筛选' })
   const before = await filter.boundingBox()
   await filter.click()

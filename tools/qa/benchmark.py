@@ -97,7 +97,8 @@ def measure(args, temp):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--runtime", type=Path, default=ROOT / "release/2.0.0/portable/ReelInk/runtime")
+    version = json.loads((ROOT / "package.json").read_text("utf8"))["version"]
+    cli.add_argument("--runtime", type=Path, default=ROOT / "release" / version / "portable/ReelInk/runtime")
     cli.add_argument("--json", type=Path)
     cli.add_argument("--repeat", type=int, default=5)
     cli.add_argument("--online", action="store_true")

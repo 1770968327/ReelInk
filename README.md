@@ -1,17 +1,17 @@
-# 影墨 · ReelInk 2.0
+# 影墨 · ReelInk 2.0.1
 
 Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouTube、X、抖音、哔哩哔哩和部分公开网页。视频、任务记录和笔记保存在本机，AI 服务由你选择。
 
 [使用说明](docs/使用说明.txt) · [版本文件](release/README.md) · [实测与验收](docs/验收报告-2.0.md) · [笔记 PDF 示例](docs/examples/影墨笔记示例.pdf) · [第三方许可](licenses/NOTICE.txt)
 
-![雾蓝主题的下载页，使用合成示例任务](docs/screenshots/2.0-下载页.png)
+![下载页与批量删除入口，使用合成示例任务](docs/screenshots/2.0.1-队列.png)
 
 ## 开始使用
 
-从 [ReelInk v2.0.0 发布页](https://github.com/1770968327/ReelInk/releases/tag/v2.0.0) 选择一个 Windows x64 版本。
+从 [ReelInk v2.0.1 发布页](https://github.com/1770968327/ReelInk/releases/tag/v2.0.1) 选择一个 Windows x64 版本。
 
-- **[安装版](https://github.com/1770968327/ReelInk/releases/download/v2.0.0/ReelInk-2.0.0-x64-setup.exe)** 适合日常使用。打开安装向导，确认安装位置即可。
-- **[便携版](https://github.com/1770968327/ReelInk/releases/download/v2.0.0/ReelInk-2.0.0-x64-portable.zip)** 完整解压到可写目录，双击 `ReelInk.exe`。请保留同级的 `runtime` 和 `portable.flag`。本地构建后的入口是 `release/2.0.0/portable/ReelInk/ReelInk.exe`。
+- **[安装版](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/ReelInk-2.0.1-x64-setup.exe)** 适合日常使用。打开安装向导，确认安装位置即可。
+- **[便携版](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/ReelInk-2.0.1-x64-portable.zip)** 完整解压到可写目录，双击 `ReelInk.exe`。请保留同级的 `runtime` 和 `portable.flag`。本地构建后的入口是 `release/2.0.1/portable/ReelInk/ReelInk.exe`。
 
 [安装向导预览](docs/screenshots/2.0-安装向导.png) · [选择安装位置](docs/screenshots/2.0-安装位置.png)
 
@@ -21,7 +21,7 @@ Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouT
 
 宽窗口可切换[左右布局](docs/screenshots/影墨左右布局.png)和[上下布局](docs/screenshots/影墨上下布局.png)。窄窗口自动调整。**设置 → 外观** 提供雾蓝、深色石墨、中英文字体和 12–18 px 字号。默认使用霞鹜 975 圆体与 Nunito。按 **Ctrl + L** 定位输入框，**Ctrl + 1 至 5** 切换工作区，**Ctrl + 逗号** 打开设置，**F1** 查看全部快捷键。
 
-需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。发行文件未经代码签名，可与 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.0.0/SHA256SUMS.txt) 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
+需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。发行文件未经代码签名，可与 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/SHA256SUMS.txt) 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
 
 ## 2.0 的组件和预热
 
@@ -37,10 +37,16 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 只用字幕或文字做总结时，无需本机语音模型。首次获取相应组件会访问 GitHub 或 Hugging Face。下载包和解出的文件均按[版本清单](src-tauri/resources/components.json)检查大小和 SHA-256。多个任务会等待同一份安装。停止一个任务时，其他任务仍可继续使用组件。若要停止共享下载，请在组件页操作。
 
-- **离线安装**　解压[组件合集](https://github.com/1770968327/ReelInk/releases/download/v2.0.0/ReelInk-2.0.0-x64-components.zip)，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
+- **离线安装**　解压[组件合集](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/ReelInk-2.0.1-x64-components.zip)，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
 - **释放空间**　移除组件只清理对应安装文件。用户媒体、历史和笔记会保留。全部装齐约占 530 MiB，精简主要体现在首次安装和只用部分功能时。
 
 ![组件管理页，进度和队列为演示数据](docs/screenshots/2.0-组件.png)
+
+## 批量删除
+
+在 **下载队列、转换队列或历史记录** 点 **批量删除**，勾选记录或点 **全选**，再点 **删除** 确认。全选只包含当前筛选结果中已完成、失败或已取消的任务，包含暂未展开的行。切换筛选条件会清除选择。**清空历史** 会处理所有来源的已结束任务。
+
+默认只删除记录，队列和历史会同步更新。勾选 [**同时删除本地文件**](docs/screenshots/2.0.1-删除确认.png) 后，影墨会把对应的导出文件、封面和字幕移入 Windows 回收站。转换源文件和 AI 笔记保留。移走媒体后，笔记可能无法播放原视频。发生文件冲突或无法回收时，相关记录会保留并显示提示。
 
 ## 数据与备份
 
@@ -100,7 +106,7 @@ npm.cmd run desktop
 
 制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`，项目自带工具链已包含该目标。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。影墨主程序仍为 x64。使用安装包时无需额外安装开发工具。
 
-`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.0.0/`。打包不会收集用户工作目录。
+`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.0.1/`。打包不会收集用户工作目录。
 
 ```powershell
 .venv\Scripts\python.exe -B -X utf8 tools/build_runtime.py --tools-only

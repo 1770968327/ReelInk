@@ -20,6 +20,7 @@ import type { Operation, Task, Status, Site } from './model'
 import { Dialog, GlyphButton, Icon, Select, SiteMark, Thumb } from './control'
 import { useIndicator } from './transitions'
 import { EmptyArt } from './Workspace'
+import { RemoveDialog, RowCheck, useTaskRemoval, type TaskSelection } from './TaskRemoval'
 
 export type Ops = {
   perform: (id: string, op: Operation) => Promise<void>
@@ -87,7 +88,17 @@ function Columns({ local = false }: { local?: boolean }) {
   )
 }
 
-function TaskRow({ task: t, ops, history }: { task: Task; ops: Ops; history?: boolean }) {
+function TaskRow({
+  task: t,
+  ops,
+  history,
+  selection,
+}: {
+  task: Task
+  ops: Ops
+  history?: boolean
+  selection?: TaskSelection
+}) {
   const running = active(t.status) || t.status === 'paused'
   const statusText = t.status === 'running' ? t.stage || '准备中' : states[t.status]
   const quality =
@@ -99,9 +110,22 @@ function TaskRow({ task: t, ops, history }: { task: Task; ops: Ops; history?: bo
   const code = formats[t.format].split(' ')[0]
   const bytes = t.total > 0 ? size(t.total) : '—'
   return (
-    <article className={'task-row ' + t.status}>
+    <article
+      className={
+        'task-row ' +
+        t.status +
+        (selection ? ' selecting' : '') +
+        (selection?.ids.has(t.id) ? ' is-selected' : '')
+      }
+    >
+      {selection && <RowCheck task={t} selection={selection} />}
       <div className="task-main row-grid">
-        <button className="task-left" title={t.title} onClick={() => ops.show(t)}>
+        <button
+          className="task-left"
+          title={t.title}
+          disabled={!!selection && !terminal(t.status)}
+          onClick={() => (selection ? selection.toggle(t.id) : ops.show(t))}
+        >
           <Thumb clip={t} format={t.format} />
           <span className="clip-meta">
             <span className="clip-title">{t.title}</span>
@@ -140,7 +164,11 @@ function TaskRow({ task: t, ops, history }: { task: Task; ops: Ops; history?: bo
           />
           <span>{running && t.status === 'running' ? Math.floor(t.progress) + '%' : statusText}</span>
         </span>
-        <TaskButtons task={t} ops={ops} />
+        {selection && terminal(t.status) ? (
+          <span className="select-status">{selection.ids.has(t.id) ? '已选择' : '可选择'}</span>
+        ) : (
+          <TaskButtons task={t} ops={ops} />
+        )}
       </div>
       {running && t.status !== 'queued' && (
         <div className="progress-line">
@@ -263,17 +291,12 @@ export function TaskDetails({ task: t, ops, close }: { task: Task; ops: Ops; clo
   if (sampling) return <FilmCheck task={t} back={() => sample(false)} close={close} />
   if (removing)
     return (
-      <Dialog title="移除这条记录？" close={() => confirm(false)}>
-        <p className="dialog-desc">已保存的文件会保留。本条记录和关联的临时文件会一并移除。</p>
-        <div className="dialog-foot">
-          <button type="button" className="btn btn--secondary" onClick={() => confirm(false)}>
-            取消
-          </button>
-          <button type="button" className="btn btn--primary" onClick={() => void ops.perform(t.id, 'remove')}>
-            移除记录
-          </button>
-        </div>
-      </Dialog>
+      <RemoveDialog
+        removal={{ mode: 'single', tasks: [t] }}
+        ops={ops}
+        close={() => confirm(false)}
+        done={close}
+      />
     )
   return (
     <Dialog title="任务详情" close={close}>
@@ -397,6 +420,7 @@ export function Board({
         ? activeItems
         : tasks.filter((t) => t.status === filter || (filter === 'failed' && t.status === 'cancelled'))
   const visible = filtered.slice(0, limit)
+  const batch = useTaskRemoval(filtered, ops, filter)
   const pausable = activeItems.filter((t) => active(t.status))
   const [changing, change] = useState(false)
   async function group() {
@@ -419,49 +443,57 @@ export function Board({
             {tasks.length}
           </output>
         </div>
-        <div className="queue-filters" role="group" aria-label="筛选队列">
-          {filters.map(([key, title]) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={filter === key}
-              onClick={() => {
-                setFilter(key)
-                setLimit(50)
-              }}
-            >
-              {filter === key && <span aria-hidden="true" ref={marker} className="filter-current" />}
-              <span>{title}</span>
-            </button>
-          ))}
-        </div>
-        <div className="inline queue-options">
-          {activeItems.length > 1 && (
-            <button
-              className="text-button"
-              disabled={changing}
-              onClick={group}
-              aria-label={pausable.length ? '全部暂停' : '全部继续'}
-              title={pausable.length ? '全部暂停' : '全部继续'}
-            >
-              <Icon name={pausable.length ? 'pause' : 'play'} size={15} />
-              <span>{pausable.length ? '全部暂停' : '全部继续'}</span>
-            </button>
-          )}
-          {tasks.length > 0 && (
-            <button className="text-button" onClick={toHistory} aria-label="全部历史" title="全部历史">
-              <Icon name="history" size={15} />
-              <span>全部历史</span>
-            </button>
-          )}
-        </div>
+        {batch.selection ? (
+          batch.toolbar
+        ) : (
+          <>
+            <div className="queue-filters" role="group" aria-label="筛选队列">
+              {filters.map(([key, title]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={filter === key}
+                  onClick={() => {
+                    setFilter(key)
+                    setLimit(50)
+                  }}
+                >
+                  {filter === key && <span aria-hidden="true" ref={marker} className="filter-current" />}
+                  <span>{title}</span>
+                </button>
+              ))}
+            </div>
+            <div className="inline queue-options">
+              {activeItems.length > 1 && (
+                <button
+                  className="text-button"
+                  disabled={changing}
+                  onClick={group}
+                  aria-label={pausable.length ? '全部暂停' : '全部继续'}
+                  title={pausable.length ? '全部暂停' : '全部继续'}
+                >
+                  <Icon name={pausable.length ? 'pause' : 'play'} size={15} />
+                  <span>{pausable.length ? '全部暂停' : '全部继续'}</span>
+                </button>
+              )}
+              {tasks.length > 0 && batch.button}
+              {tasks.length > 0 && (
+                <button className="text-button" onClick={toHistory} aria-label="全部历史" title="全部历史">
+                  <Icon name="history" size={15} />
+                  <span>全部历史</span>
+                </button>
+              )}
+            </div>
+          </>
+        )}
       </div>
+      {batch.dialog}
       {visible.length ? (
         <>
           <Columns local={local} />
           <div key={filter} className="flex-scroll tasks pane-in">
             {visible.map((t) => (
-              <TaskRow key={t.id} task={t} ops={ops} />
+              <TaskRow key={t.id} task={t} ops={ops} selection={batch.selection} />
             ))}
             {filtered.length > limit && (
               <button className="text-button show-more" onClick={() => setLimit((n) => n + 50)}>
@@ -493,30 +525,26 @@ export function History({ tasks, ops }: { tasks: Task[]; ops: Ops }) {
   const [query, search] = useState('')
   const [platform, setPlatform] = useState<Site | 'all'>('all')
   const [filter, setFilter] = useState<Status | 'all'>('all')
-  const [confirm, ask] = useState(false)
   const records = tasks.filter((t) => terminal(t.status))
   const list = matchTasks(records, query, platform, filter)
-  async function clear() {
-    try {
-      await call('clear')
-      await ops.refresh()
-      ops.toast('已清空历史，保存的文件仍在原位置')
-    } catch {
-      ops.toast('清空失败，请稍后重试')
-    } finally {
-      ask(false)
-    }
-  }
+  const batch = useTaskRemoval(list, ops, JSON.stringify([query, platform, filter]))
   return (
     <div className="history-view wrap pane-in">
       <div className="history-top">
         <h1>
           历史记录<span className="count">{records.length}</span>
         </h1>
-        <button className="text-button" disabled={!records.length} onClick={() => ask(true)}>
-          <Icon name="trash-2" size={17} />
-          清空历史
-        </button>
+        {batch.selection ? (
+          batch.toolbar
+        ) : (
+          <div className="inline history-options">
+            {batch.button}
+            <button className="text-button" disabled={!records.length} onClick={() => batch.clear(records)}>
+              <Icon name="trash-2" size={17} />
+              清空历史
+            </button>
+          </div>
+        )}
       </div>
       <div className="search-row">
         <label className="search-box">
@@ -556,7 +584,7 @@ export function History({ tasks, ops }: { tasks: Task[]; ops: Ops }) {
       {!!list.length && <Columns />}
       <div className="flex-scroll history-list">
         {list.length ? (
-          list.map((t) => <TaskRow key={t.id} task={t} ops={ops} history />)
+          list.map((t) => <TaskRow key={t.id} task={t} ops={ops} selection={batch.selection} history />)
         ) : (
           <div className="empty-history">
             {records.length ? <Icon name="search" size={30} /> : <EmptyArt />}
@@ -579,21 +607,7 @@ export function History({ tasks, ops }: { tasks: Task[]; ops: Ops }) {
           </div>
         )}
       </div>
-      {confirm && (
-        <Dialog title="清空全部历史记录？" close={() => ask(false)}>
-          <p className="dialog-desc">
-            将移除 {records.length} 条记录和未完成的临时文件，已经导出的文件会保留。此操作无法撤销。
-          </p>
-          <div className="dialog-foot">
-            <button className="btn btn--secondary" onClick={() => ask(false)}>
-              取消
-            </button>
-            <button className="btn btn--primary" onClick={clear}>
-              清空历史
-            </button>
-          </div>
-        </Dialog>
-      )}
+      {batch.dialog}
     </div>
   )
 }

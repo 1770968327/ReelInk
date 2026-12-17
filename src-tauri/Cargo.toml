@@ -1,6 +1,6 @@
 [package]
 name = "reelink"
-version = "2.0.0"
+version = "2.0.1"
 default-run = "ReelInk"
 description = "ReelInk · 影墨"
 edition = "2021"
@@ -25,6 +25,7 @@ sha2 = "0.11"
 ureq = { version = "3", default-features = false, features = ["native-tls"] }
 zip = { version = "8", default-features = false, features = ["deflate"] }
 windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security"] }
+windows = { version = "0.62", features = ["Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_WindowsProgramming", "Win32_UI_Shell"] }
 uuid = { version = "1", features = ["v4"] }
 
 [profile.release]

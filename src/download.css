@@ -513,3 +513,161 @@
     gap: 8px;
   }
 }
+
+/* Selection mode keeps the same list and scroll offset in both queue layouts. */
+.history-top .history-options {
+  gap: 20px;
+}
+.removal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+.board-head > .removal-bar {
+  flex: 1;
+  grid-column: 1 / -1;
+}
+.removal-bar .check {
+  min-height: 32px;
+}
+.removal-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.board-head .removal-count {
+  margin-right: auto;
+}
+[data-slot='checkbox'][data-state='indeterminate'] {
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  background: var(--primary);
+}
+.task-row.selecting .task-main .task-left {
+  padding-left: 29px;
+}
+.task-row.selecting .row-check {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 10px;
+  width: 16px;
+  height: 16px;
+}
+.task-row .row-check::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.task-row.selecting.is-selected {
+  background: var(--wash);
+}
+.select-status {
+  color: var(--muted);
+  font-size: 0.75rem;
+  justify-self: end;
+  padding-right: 8px;
+}
+.is-selected .select-status {
+  color: var(--action);
+}
+.btn.remove-selected {
+  color: var(--bad);
+  border: 1px solid var(--error-edge);
+  background: var(--error-bg);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.btn.remove-selected:hover:not(:disabled) {
+  border-color: var(--bad);
+}
+.btn.remove-confirm {
+  color: var(--primary-ink);
+  background: var(--bad);
+}
+.btn.remove-confirm:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--bad) 88%, var(--ink));
+}
+.removal-title {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.removal-option {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px 0 6px;
+  padding: 12px 14px;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s;
+}
+.removal-option .check {
+  font-weight: 550;
+}
+.removal-option p {
+  color: var(--muted);
+  margin: 3px 0 0 22px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.removal-option.with-files {
+  border-color: var(--error-edge);
+  background: var(--error-bg);
+}
+.removal-option.with-files p {
+  color: var(--bad);
+}
+@container split-pane (min-width: 0) {
+  .desk .queue-options .text-button:not(.enter-removal) span {
+    display: none;
+  }
+  .desk .board-head > .removal-bar {
+    width: 100%;
+  }
+  .desk .task-row .row-check {
+    left: 5px;
+  }
+}
+@container split-pane (max-width: 480px) {
+  .desk .queue-options {
+    gap: 7px;
+  }
+  .desk .queue-filters button {
+    padding-inline: 7px;
+  }
+  .desk .removal-bar {
+    gap: 10px;
+  }
+}
+@container split-pane (max-width: 375px) {
+  .desk .queue-options .text-button span {
+    display: none;
+  }
+}
+@media (max-width: 930px) {
+  .history-top .history-options {
+    gap: 12px;
+  }
+  .removal-bar {
+    gap: 10px;
+  }
+}
+@media (max-width: 510px) {
+  .history-view > .history-top {
+    flex-wrap: wrap;
+  }
+  .history-view .removal-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

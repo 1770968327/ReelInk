@@ -3,6 +3,7 @@ mod bridge;
 mod components;
 mod engine;
 mod queue;
+mod removal;
 use bridge::Bridge;
 use components::Manager;
 use engine::Engine;
@@ -178,7 +179,21 @@ impl Core {
                     .collect();
                 Ok(json!({"added":ids,"duplicates":result["duplicates"]}))
             }
-            "action" | "group" | "clear" => {
+            "action" | "group" | "clear" | "removeTasks" => {
+                if action == "removeTasks" && payload["deleteFiles"] == true {
+                    let ids = payload["ids"].as_array().ok_or("请选择记录。")?;
+                    let snapshot = self.adapter.call("state", json!({}))?;
+                    if snapshot["ai"]["jobs"].as_array().is_some_and(|jobs| {
+                        jobs.iter().any(|job| {
+                            matches!(
+                                job["status"].as_str(),
+                                Some("queued" | "waiting" | "running")
+                            ) && ids.contains(&job["taskId"])
+                        })
+                    }) {
+                        return Err("所选文件正在用于 AI 总结，请等总结结束后再删除。".into());
+                    }
+                }
                 let mut q = self.queue.lock().unwrap();
                 let (reply, cleanup) = q.control(action, &payload)?;
                 q.pump(self)?;

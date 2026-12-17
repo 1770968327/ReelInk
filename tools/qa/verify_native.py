@@ -113,11 +113,30 @@ def run(folder, root, online_speech):
         rpc("action", id=key, op="remove")
         assert out.is_file() and not rpc("state")["items"]
         print("PASS retry, restart recovery, deduplication, private cookies, output retained")
+        # Export to an isolated second location. Only recycle this test's new MP3.
+        separate = folder / "临时导出"
+        separate.mkdir()
+        rpc("configure", directory=str(separate))
+        rpc("add", items=[{**task, "directory": str(separate)}])
+        end = time.monotonic() + 15
+        while time.monotonic() < end:
+            row = rpc("bootstrap")["items"][0]
+            if row["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.06)
+        assert row["status"] == "completed", row
+        target = Path(row["path"])
+        assert target.is_file() and target.resolve().parent == separate.resolve()
+        result = rpc("removeTasks", ids=[row["id"]], deleteFiles=True)
+        assert result["removed"] == 1 and result["files"] == 1 and not target.exists(), result
+        assert audio.is_file() and out.is_file() and not rpc("state")["items"]
+        print("PASS recycle converted file, preserve source and unrelated output")
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--runtime", type=Path, default=ROOT / "release/2.0.0/portable/ReelInk/runtime")
+    version = json.loads((ROOT / "package.json").read_text("utf8"))["version"]
+    cli.add_argument("--runtime", type=Path, default=ROOT / "release" / version / "portable/ReelInk/runtime")
     cli.add_argument("--online-speech", action="store_true")
     args = cli.parse_args()
     with tempfile.TemporaryDirectory(prefix="ReelInk-native-") as tmp:

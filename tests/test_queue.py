@@ -164,6 +164,72 @@ class QueueTest(unittest.TestCase):
     def task(self, task_id):
         return next(row for row in self.q.list() if row["id"] == task_id)
 
+    def test_batch_history_only_never_deletes_media_and_rejects_stale_selections(self):
+        a, b, live = self.q.add([sample("a"), sample("b"), sample("live", mode="wait")])["added"]
+        done = self.wait_state(a["id"], "completed")
+        other = self.wait_state(b["id"], "completed")
+        for selection in ([], [1], [a["id"], "unknown"], [a["id"], a["id"]], [a["id"], live["id"]]):
+            with self.assertRaises(ValueError):
+                self.q.call("removeTasks", ids=selection, deleteFiles=True)
+        with self.assertRaises(ValueError):
+            self.q.call("removeTasks", ids=[a["id"]], deleteFiles="false")
+        self.q.action(live["id"], "pause")
+        with self.assertRaises(ValueError):
+            self.q.call("removeTasks", ids=[live["id"]], deleteFiles=True)
+        result = self.q.call("removeTasks", ids=[a["id"], b["id"]], deleteFiles=False)
+        self.assertEqual((result["removed"], result["files"]), (2, 0))
+        self.assertTrue(all(Path(p).exists() for t in [done, other] for p in [t["path"], *t["extras"]]))
+        self.q.close()
+        self.open_queue()
+        self.assertEqual([t["id"] for t in self.q.list()], [live["id"]])
+
+    def test_batch_recycle_only_owned_outputs_and_preserve_local_source(self):
+        a, b, other = self.q.add([sample("a"), sample("b", platform="local"), sample("c")])["added"]
+        self.release(b["id"])
+        first, second, kept = (self.wait_state(t["id"], "completed") for t in (a, b, other))
+        source = Path(second["url"])
+        result = self.q.call("removeTasks", ids=[a["id"], b["id"]], deleteFiles=True, path=str(source))
+        self.assertEqual((result["removed"], result["files"], result["failed"]), (2, 4, 0), result)
+        self.assertFalse(any(Path(p).exists() for t in [first, second] for p in [t["path"], *t["extras"]]))
+        self.assertTrue(source.is_file())
+        self.assertTrue(Path(kept["path"]).is_file())
+        self.assertEqual([t["id"] for t in self.q.list()], [other["id"]])
+
+    def test_batch_keeps_replaced_file_and_record_while_forgetting_missing_outputs(self):
+        first, second = self.q.add([sample("one"), sample("two")])["added"]
+        changed, gone = (self.wait_state(t["id"], "completed") for t in (first, second))
+        Path(changed["path"]).write_bytes(b"replacement")
+        for p in [gone["path"], *gone["extras"]]:
+            Path(p).unlink()
+        result = self.q.call("removeTasks", ids=[first["id"], second["id"]], deleteFiles=True)
+        self.assertEqual((result["removed"], result["failed"], result["missing"]), (1, 1, 2))
+        self.assertTrue(result["reason"])
+        self.assertEqual(Path(changed["path"]).read_bytes(), b"replacement")
+        self.assertTrue(Path(changed["extras"][0]).exists())
+        self.assertEqual([t["id"] for t in self.q.list()], [first["id"]])
+
+    def test_batch_legacy_records_protect_external_and_shared_files(self):
+        added = self.q.add([sample(str(n)) for n in range(4)])["added"]
+        legacy, outside, shared, other = (self.wait_state(t["id"], "completed") for t in added)
+        self.q.close()
+        external = self.home / "unrelated.mp4"
+        external.write_bytes(b"media")
+        outside["path"] = str(external)
+        other["path"] = shared["path"]
+        with sqlite3.connect(self.db) as db:
+            for row in (legacy, outside, shared, other):
+                row.pop("outputMarks", None)
+                db.execute("UPDATE tasks SET data=? WHERE id=?", (json.dumps(row), row["id"]))
+        db.close()
+        self.open_queue()
+        ids = [t["id"] for t in (legacy, outside, shared)]
+        result = self.q.call("removeTasks", ids=ids, deleteFiles=True)
+        self.assertEqual((result["removed"], result["files"], result["failed"]), (1, 2, 2), result)
+        self.assertFalse(Path(legacy["path"]).exists())
+        self.assertEqual(external.read_bytes(), b"media")
+        self.assertTrue(Path(shared["path"]).exists())
+        self.assertEqual({r["id"] for r in self.q.list()}, {t["id"] for t in (outside, shared, other)})
+
     def test_bulk_action_is_atomic_and_never_affects_the_other_pane(self):
         self.q.configure({"concurrency": 1})
         media = [sample(str(i), mode="wait") for i in range(8)]

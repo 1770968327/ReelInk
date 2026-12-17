@@ -1,4 +1,4 @@
-ReelInk 2.0.0 — acknowledgements and source locations
+ReelInk 2.0.1 — acknowledgements and source locations
 
 The components below retain their own terms. Names and marks belong to their
 respective owners. No association with or endorsement by the platforms is implied.

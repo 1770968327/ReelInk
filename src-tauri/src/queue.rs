@@ -169,10 +169,21 @@ impl Queue {
             return Err(INVALID.into());
         }
         let tx = db(self.conn.transaction())?;
+        let batch = if action == "removeTasks" {
+            Some(crate::removal::batch(&self.rows, p)?)
+        } else {
+            None
+        };
         let mut changes = vec![];
         let mut remove = vec![];
         for (index, old) in self.rows.iter().enumerate() {
             let status = state(old);
+            if let Some(selected) = &batch {
+                if selected.removed.contains(id(old)) {
+                    remove.push(index);
+                }
+                continue;
+            }
             if action == "clear" {
                 if matches!(status, "completed" | "failed" | "cancelled") {
                     remove.push(index)
@@ -228,7 +239,9 @@ impl Queue {
             db(tx.execute("DELETE FROM tasks WHERE id=?", [id(&self.rows[index])]))?;
         }
         db(tx.commit())?;
-        let reply = if group {
+        let reply = if let Some(selected) = batch {
+            selected.reply
+        } else if group {
             json!(changes.len())
         } else {
             Value::Null
@@ -374,6 +387,7 @@ fn finish(row: &mut Value, msg: Value) -> Result<()> {
     change(row, "completed");
     row["path"] = path;
     row["extras"] = json!(extras);
+    row["outputMarks"] = crate::removal::remember(row);
     row["progress"] = json!(100);
     row["downloaded"] = json!(size);
     row["total"] = json!(size);

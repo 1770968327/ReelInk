@@ -50,6 +50,11 @@ const submit = async (op: string, payload?: object) => {
   if (op === 'links') return [url]
   if (op === 'inspect') return [clip]
   if (op === 'add') return { added: ['a'], duplicates: [] }
+  if (op === 'removeTasks') {
+    const { ids, deleteFiles } = payload as { ids: string[]; deleteFiles: boolean }
+    store.items = store.items.filter((row) => !ids.includes(row.id))
+    return { removed: ids.length, files: deleteFiles ? ids.length : 0, failed: 0, missing: 0, reason: '' }
+  }
   if (op === 'configure') {
     Object.assign(store.settings, payload)
     return store.settings
@@ -407,6 +412,69 @@ describe('Desktop interactions', () => {
     await user.click(screen.getByText('返回详情'))
     expect(screen.getByRole('dialog', { name: '任务详情' })).toBeTruthy()
   })
+  it('selects only finished downloads and resets the file option after cancelling', async () => {
+    store.items = [
+      task({ id: 'live', title: '进行中的下载' }),
+      task({ id: 'one', status: 'completed', title: '已下载的视频', path: 'C:/video.mp4' }),
+      task({ id: 'two', status: 'failed', title: '失败的下载' }),
+      task({ id: 'local', platform: 'local', status: 'completed', title: '本地转换', path: 'C:/output.mp4' }),
+    ]
+    const user = setup()
+    await user.click(await screen.findByRole('button', { name: '批量删除' }))
+    expect(screen.getByRole('checkbox', { name: '选择 进行中的下载' }).hasAttribute('disabled')).toBe(true)
+    expect(screen.queryByRole('checkbox', { name: '选择 本地转换' })).toBeNull()
+    await user.click(screen.getByRole('checkbox', { name: '选择 已下载的视频' }))
+    const all = screen.getByRole('checkbox', { name: '全选当前筛选结果' })
+    expect(all.getAttribute('aria-checked')).toBe('mixed')
+    await user.click(all)
+    await user.click(screen.getByRole('button', { name: '删除' }))
+    const prompt = within(screen.getByRole('dialog'))
+    const check = prompt.getByRole('checkbox', { name: '同时删除本地文件' })
+    expect(check.getAttribute('aria-checked')).toBe('false')
+    await user.click(check)
+    await user.click(prompt.getByRole('button', { name: '取消' }))
+    expect(mock.mock.calls.some(([op]) => op === 'removeTasks')).toBe(false)
+    await user.click(screen.getByRole('button', { name: '删除' }))
+    await user.click(screen.getByRole('button', { name: '确认删除' }))
+    expect(mock).toHaveBeenCalledWith('removeTasks', { ids: ['one', 'two'], deleteFiles: false })
+    expect(store.items.map((t) => t.id)).toEqual(['live', 'local'])
+  })
+  it('drops hidden selections on filtering and sends only selected ids when files are requested', async () => {
+    store.items = ['alpha', 'beta', 'gamma'].map((title) =>
+      task({ id: title, title, status: 'completed', path: 'C:/' + title + '.mp4' }),
+    )
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: '历史记录' }))
+    await user.click(screen.getByRole('button', { name: '批量删除' }))
+    await user.click(screen.getByRole('checkbox', { name: '全选当前筛选结果' }))
+    await user.type(screen.getByRole('searchbox'), 'beta')
+    expect(screen.getByRole('button', { name: '删除' }).hasAttribute('disabled')).toBe(true)
+    await user.click(screen.getByRole('checkbox', { name: '全选当前筛选结果' }))
+    await user.click(screen.getByRole('button', { name: '删除' }))
+    await user.click(screen.getByRole('checkbox', { name: '同时删除本地文件' }))
+    await user.click(screen.getByRole('button', { name: '删除记录和文件' }))
+    expect(mock).toHaveBeenCalledWith('removeTasks', { ids: ['beta'], deleteFiles: true })
+    expect(store.items.map((t) => t.id)).toEqual(['alpha', 'gamma'])
+  })
+  it('supports the same choice in details and preserves records on a file error', async () => {
+    store.items = [task({ status: 'completed', path: 'C:/video.mp4' })]
+    mock.mockImplementation(async (op, payload) =>
+      op === 'removeTasks' && (payload as { deleteFiles: boolean }).deleteFiles
+        ? { removed: 0, files: 0, failed: 1, missing: 0, reason: '文件被占用。' }
+        : submit(op, payload),
+    )
+    const user = setup()
+    await user.click(await screen.findByRole('button', { name: '任务详情' }))
+    await user.click(screen.getByRole('button', { name: '移除记录' }))
+    const check = screen.getByRole('checkbox', { name: '同时删除本地文件' })
+    await user.click(check)
+    await user.click(screen.getByRole('button', { name: '删除记录和文件' }))
+    expect((await screen.findByRole('alert')).textContent).toContain('文件被占用')
+    expect(store.items).toHaveLength(1)
+    await user.click(check)
+    await user.click(screen.getByRole('button', { name: '移除记录' }))
+    expect(store.items).toHaveLength(0)
+  })
   it('filters the history and requires confirmation for clearing it', async () => {
     store.items = [task({ status: 'completed', path: 'C:\\a.mp4' }), task({ id: 'job2', title: 'running' })]
     const user = setup()
@@ -415,8 +483,8 @@ describe('Desktop interactions', () => {
     expect(screen.getByText('没有匹配的任务')).toBeTruthy()
     await user.click(screen.getByText('重置筛选'))
     await user.click(screen.getByRole('button', { name: '清空历史' }))
-    expect(mock.mock.calls.some(([method]) => method === 'clear')).toBe(false)
+    expect(mock.mock.calls.some(([method]) => method === 'removeTasks')).toBe(false)
     await user.click(within(screen.getByRole('dialog')).getByText('清空历史'))
-    expect(mock).toHaveBeenCalledWith('clear')
+    expect(mock).toHaveBeenCalledWith('removeTasks', { ids: ['job1'], deleteFiles: false })
   })
 })

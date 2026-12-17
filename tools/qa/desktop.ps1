@@ -5,8 +5,10 @@ Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.IO.Compressio
 $root = (Get-Location).Path
 $folder = [IO.Path]::GetFullPath((Join-Path $root $Work))
 if (!$folder.StartsWith((Join-Path $root '.build\'))) {throw 'Use a new folder inside .build'}
+$version = (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version
+if ($version -notmatch '^\d+\.\d+\.\d+$') {throw 'Unexpected version'}
 $packages=@{
-    '2.0'='release\2.0.0\packages\ReelInk-2.0.0-x64-portable.zip'
+    $version="release\$version\packages\ReelInk-$version-x64-portable.zip"
 }
 $profiles=@{}
 foreach ($label in $packages.Keys){
