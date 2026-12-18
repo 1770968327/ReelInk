@@ -1,4 +1,6 @@
-# 影墨 · ReelInk 2.0.1
+# 影墨 · ReelInk 2.0.2
+
+**[下载 Windows 安装包（EXE）](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-setup.exe)** · [便携版（ZIP）](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-portable.zip) · [查看全部版本](https://github.com/1770968327/ReelInk/releases) · [MIT 许可](LICENSE)
 
 Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouTube、X、抖音、哔哩哔哩和部分公开网页。视频、任务记录和笔记保存在本机，AI 服务由你选择。
 
@@ -8,10 +10,10 @@ Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouT
 
 ## 开始使用
 
-从 [ReelInk v2.0.1 发布页](https://github.com/1770968327/ReelInk/releases/tag/v2.0.1) 选择一个 Windows x64 版本。
+在 Windows 10 或 11 的 64 位电脑上，安装版和便携版任选其一。
 
-- **[安装版](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/ReelInk-2.0.1-x64-setup.exe)** 适合日常使用。打开安装向导，确认安装位置即可。
-- **[便携版](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/ReelInk-2.0.1-x64-portable.zip)** 完整解压到可写目录，双击 `ReelInk.exe`。请保留同级的 `runtime` 和 `portable.flag`。本地构建后的入口是 `release/2.0.1/portable/ReelInk/ReelInk.exe`。
+- **安装版**　双击 `ReelInk-2.0.2-x64-setup.exe`，按向导安装到当前用户账户。完成时可选择创建桌面快捷方式并启动影墨。
+- **便携版**　完整解压到可写目录，双击 `ReelInk.exe`。请保留同级的 `runtime` 和 `portable.flag`。便携版升级前请先阅读[数据与备份](#数据与备份)。
 
 [安装向导预览](docs/screenshots/2.0-安装向导.png) · [选择安装位置](docs/screenshots/2.0-安装位置.png)
 
@@ -21,7 +23,7 @@ Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouT
 
 宽窗口可切换[左右布局](docs/screenshots/影墨左右布局.png)和[上下布局](docs/screenshots/影墨上下布局.png)。窄窗口自动调整。**设置 → 外观** 提供雾蓝、深色石墨、中英文字体和 12–18 px 字号。默认使用霞鹜 975 圆体与 Nunito。按 **Ctrl + L** 定位输入框，**Ctrl + 1 至 5** 切换工作区，**Ctrl + 逗号** 打开设置，**F1** 查看全部快捷键。
 
-需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。发行文件未经代码签名，可与 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/SHA256SUMS.txt) 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
+需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。发行文件未经代码签名，可与 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/SHA256SUMS.txt) 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
 
 ## 2.0 的组件和预热
 
@@ -37,7 +39,7 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 只用字幕或文字做总结时，无需本机语音模型。首次获取相应组件会访问 GitHub 或 Hugging Face。下载包和解出的文件均按[版本清单](src-tauri/resources/components.json)检查大小和 SHA-256。多个任务会等待同一份安装。停止一个任务时，其他任务仍可继续使用组件。若要停止共享下载，请在组件页操作。
 
-- **离线安装**　解压[组件合集](https://github.com/1770968327/ReelInk/releases/download/v2.0.1/ReelInk-2.0.1-x64-components.zip)，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
+- **离线安装**　解压[组件合集](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-components.zip)，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
 - **释放空间**　移除组件只清理对应安装文件。用户媒体、历史和笔记会保留。全部装齐约占 530 MiB，精简主要体现在首次安装和只用部分功能时。
 
 ![组件管理页，进度和队列为演示数据](docs/screenshots/2.0-组件.png)
@@ -91,11 +93,19 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 | [release](release/README.md) | 按用途分开存放程序、安装包、离线组件、源码与校验文件 |
 | `.build`、`dist`、`src-tauri/target`、`src-tauri/runtime` | 本机缓存、前端输出、编译及运行时暂存，不进入源码包 |
 
+## 许可与反馈
+
+影墨自有代码采用 [MIT 许可证](LICENSE)。第三方组件、字体、品牌图标与示例图片沿用各自的许可，出处和相关文本见 [licenses](licenses/NOTICE.txt)。请仅下载有权保存的内容。
+
+遇到问题时可[提交 Issue](https://github.com/1770968327/ReelInk/issues)，附上 Windows 版本、影墨版本、复现步骤和脱敏的错误提示。请勿上传个人下载记录、Cookie、AI 密钥、数据库或整个便携目录。
+
 ## 开发和验收
 
-Windows x64 需要 Node.js 24、npm、Rust stable MSVC、Visual Studio C++ 生成工具、Windows SDK、uv 和 WebView2。项目内已备好本地工具链时可先运行 `. .build\env.ps1`。新环境在项目根目录运行以下 PowerShell 命令。
+Windows x64 需要 Node.js 24、npm、Rust stable MSVC、Visual Studio C++ 生成工具、Windows SDK、uv 和 WebView2。在新环境中打开适用于 x64 的 Visual Studio 开发者 PowerShell，运行以下命令。
 
 ```powershell
+git clone https://github.com/1770968327/ReelInk.git
+Set-Location ReelInk
 uv venv --python 3.12
 uv pip install --python .venv/Scripts/python.exe -r requirements-dev.txt
 npm.cmd ci
@@ -104,9 +114,9 @@ cargo fetch --locked --manifest-path src-tauri/Cargo.toml
 npm.cmd run desktop
 ```
 
-制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`，项目自带工具链已包含该目标。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。影墨主程序仍为 x64。使用安装包时无需额外安装开发工具。
+制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。影墨主程序仍为 x64。使用安装包时无需额外安装开发工具。
 
-`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.0.1/`。打包不会收集用户工作目录。
+`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.0.2/`。打包不会收集用户工作目录。
 
 ```powershell
 .venv\Scripts\python.exe -B -X utf8 tools/build_runtime.py --tools-only
@@ -118,6 +128,7 @@ npm.cmd run test:appearance
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 npm.cmd run release
+.venv\Scripts\python.exe -B -X utf8 tools/qa/verify_distribution.py
 .venv\Scripts\python.exe -B -X utf8 tools/qa/verify_native.py
 ```
 

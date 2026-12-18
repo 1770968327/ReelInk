@@ -1,4 +1,8 @@
-ReelInk 2.0.1 — acknowledgements and source locations
+ReelInk 2.0.2 — acknowledgements and source locations
+
+ReelInk's original code is distributed under the MIT License. See the LICENSE
+file in the application or source directory.
+Source: https://github.com/1770968327/ReelInk/tree/v2.0.2
 
 The components below retain their own terms. Names and marks belong to their
 respective owners. No association with or endorsement by the platforms is implied.

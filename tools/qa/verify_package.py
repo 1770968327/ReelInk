@@ -47,6 +47,7 @@ def verify(folder: Path) -> None:
     exe = folder / "ReelInk.exe"
     assert exe.is_file() and exe.stat().st_size > 1_000_000
     assert (folder / "使用说明.txt").is_file()
+    assert (folder / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
     for name in ("mist.png", "graphite.png", "display.ttf", "rounded-heading.ttf"):
         asset = runtime / "backend" / name
         assert asset.is_file() and asset.stat().st_size > 1000

@@ -1,4 +1,7 @@
-影墨 ReelInk 2.0.1    Windows x64
+影墨 ReelInk 2.0.2    Windows x64
+
+项目主页 https://github.com/1770968327/ReelInk
+影墨自有代码采用 MIT 许可，全文见程序目录的 LICENSE。第三方组件、图标和字体等沿用各自的许可，详见 licenses 目录。
 
 启动与组件
 

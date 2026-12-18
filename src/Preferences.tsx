@@ -345,7 +345,7 @@ function About({ close }: { close: () => void }) {
           <BrandIcon />
           <strong className="signature">影墨</strong>
           <strong>ReelInk</strong>
-          <span>2.0.1 · Windows x64</span>
+          <span>2.0.2 · Windows x64</span>
         </div>
         <p>
           只下载你有权保存的内容，并遵守平台规则。程序会排除明确标注带水印的视频源，无法判断每一帧中的水印，也不会擦除作者署名。
@@ -363,7 +363,7 @@ function About({ close }: { close: () => void }) {
           Serif SC、Noto Sans SC、Geist 和系统字体。
         </p>
         <p>桌面端采用 Tauri、Rust、React、Python、yt-dlp、FFmpeg、Whisper 和 Deno。</p>
-        <p>产品名称和标识归各自权利人所有。出处与许可详见程序目录中的 licenses 文件夹。</p>
+        <p>影墨自有代码采用 MIT 许可，全文见程序目录的 LICENSE。第三方组件与素材的许可见 licenses 文件夹。</p>
       </div>
     </Dialog>
   )

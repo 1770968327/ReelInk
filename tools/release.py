@@ -61,6 +61,7 @@ def source_archive(staging: Path):
         ".prettierrc.json",
         "components.json",
         "README.md",
+        "LICENSE",
         "index.html",
         "package.json",
         "package-lock.json",
@@ -140,6 +141,7 @@ def offline_archive(staging: Path):
                     raise ValueError(f"Component hash mismatch: {source.name}")
                 archive.write(source, "offline/" + source.name)
         archive.write(manifest, "offline/components.json")
+        archive.write(ROOT / "LICENSE", "offline/LICENSE")
         for license_file in (ROOT / "licenses").glob("*.txt"):
             archive.write(license_file, "offline/licenses/" + license_file.name)
     with zipfile.ZipFile(file) as archive:
@@ -172,6 +174,7 @@ def package(source_only=False):
         staging = Path(temp) / "ReelInk"
         staging.mkdir()
         copy(TARGET / "ReelInk.exe", staging / "ReelInk.exe")
+        copy(ROOT / "LICENSE", staging / "LICENSE")
         copy(ROOT / "docs/使用说明.txt", staging / "使用说明.txt")
         (staging / "portable.flag").write_text("ReelInk portable mode\n", encoding="ascii")
         for src in (ROOT / "src-tauri/runtime", ROOT / "licenses"):

@@ -158,7 +158,7 @@ export function Sidebar({ page, navigate, engine, error, counts, preferences, fo
           >
             <i />
             <span>{message}</span>
-            <small>v2.0.1</small>
+            <small>v2.0.2</small>
           </div>
         </div>
       </aside>

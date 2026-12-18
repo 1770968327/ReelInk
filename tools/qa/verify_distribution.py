@@ -25,6 +25,9 @@ def verify():
     version = json.loads((ROOT / "package.json").read_text("utf-8"))["version"]
     dest = ROOT / "release" / version
     portable = dest / "portable/ReelInk"
+    license_text = (ROOT / "LICENSE").read_bytes()
+    assert license_text.startswith(b"MIT License")
+    assert (portable / "LICENSE").read_bytes() == license_text
     for record in (dest / "SHA256SUMS.txt").read_text("ascii").splitlines():
         digest, name = record.split("  ", 1)
         path = (dest / name).resolve()
@@ -32,6 +35,7 @@ def verify():
     print("Checksums passed")
     with zipfile.ZipFile(next((dest / "source").glob("*-source.zip"))) as source:
         assert source.testzip() is None
+        assert source.read(f"ReelInk-{version}-source/LICENSE") == license_text
         paths = [Path(n) for n in source.namelist()]
         for rel in paths:
             assert not (
@@ -46,6 +50,7 @@ def verify():
         assert expected <= wizard, expected - wizard
         print("Sources", len(paths))
     with zipfile.ZipFile(next((dest / "packages").glob("*portable.zip"))) as archive:
+        assert archive.read("ReelInk/LICENSE") == license_text
         raw = 0
         for entry in archive.infolist():
             rel = Path(entry.filename)
@@ -63,6 +68,7 @@ def verify():
         offline.mkdir()
         with zipfile.ZipFile(next((dest / "offline").glob("*components.zip"))) as bundle:
             assert bundle.testzip() is None
+            assert bundle.read("offline/LICENSE") == license_text
             for spec in specs:
                 for asset in spec["assets"]:
                     assert Path(asset["name"]).name == asset["name"]

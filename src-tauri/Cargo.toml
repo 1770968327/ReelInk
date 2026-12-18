@@ -1,6 +1,8 @@
 [package]
 name = "reelink"
-version = "2.0.1"
+version = "2.0.2"
+license = "MIT"
+repository = "https://github.com/1770968327/ReelInk"
 default-run = "ReelInk"
 description = "ReelInk · 影墨"
 edition = "2021"
