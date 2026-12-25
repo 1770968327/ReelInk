@@ -4,6 +4,7 @@ mod components;
 mod engine;
 mod phone;
 mod queue;
+mod recovery;
 mod removal;
 use bridge::Bridge;
 use components::Manager;
@@ -115,6 +116,11 @@ impl Core {
         match action {
             name if name.starts_with("phone.") => self.phone.control(self, action, &payload),
             "bootstrap" => Ok(self.queue.lock().unwrap().view(json!({"engine":""}))),
+            "recoverDownloads" => {
+                // Directory IO must not hold the queue lock or stall running downloads.
+                let files = recovery::scan(payload["folder"].as_str().unwrap_or_default())?;
+                self.queue.lock().unwrap().recover(files)
+            }
             "state" => {
                 let v = self.adapter.call("state", json!({}))?;
                 Ok(self.queue.lock().unwrap().view(v))

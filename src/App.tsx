@@ -4,6 +4,9 @@ import { useReveal } from './transitions'
 import { Columns2, Rows2 } from 'lucide-react'
 import { Kbd, KbdGroup } from './components/ui/kbd'
 import { Sidebar } from './Workspace'
+import { WallpaperProvider, WorkspaceMain } from './Wallpapers'
+import { WorkspaceSearch } from './WorkspaceResults'
+import { WindowBar } from './WindowBar'
 import { Button } from './components/ui/button'
 import { Textarea } from './components/ui/textarea'
 import { createPortal } from 'react-dom'
@@ -22,7 +25,7 @@ import {
   type Translation,
 } from './model'
 import { Checkbox, GlyphButton, Icon, MediaFields, SiteMark } from './control'
-import { Directory, Preferences, Translate } from './Preferences'
+import { Directory, Preferences, Translate, type PreferenceTab } from './Preferences'
 import { Board, History, TaskDetails, type Ops, type QueueFilter } from './Tasks'
 import { Preview } from './Preview'
 import { useProbe, useQueue } from './hooks'
@@ -74,8 +77,12 @@ export default function App() {
   }
   const sheet = useReveal(page)
   const [phoneOn, indicate] = useState(false)
-  const [partsFirst, openParts] = useState(false)
-  const [dialog, show] = useState<'' | 'prefs' | 'ai'>('')
+  const [dialog, show] = useState<'' | 'prefs' | 'ai' | 'search'>('')
+  const [preferenceTab, setPreferenceTab] = useState<PreferenceTab>('download')
+  function openPreferences(tab: PreferenceTab = 'download') {
+    setPreferenceTab(tab)
+    show('prefs')
+  }
   const ai = data.ai ?? initialAI
   const [reader, read] = useState<{ id: string; time?: number }>()
   const [materials, setMaterials] = useState<Material[]>([])
@@ -345,9 +352,22 @@ export default function App() {
     }
     toast('确认链接并解析，下载完成后将自动总结')
   }
+  const results = {
+    jobs: ai.jobs,
+    tasks: data.items,
+    openNote: aiProps.openNote,
+    openTask: ops.show,
+    focusLink: () => {
+      nav('download')
+      fold(false)
+      window.requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))
+    },
+  }
+  const search = () => show('search')
   return (
-    <>
+    <WallpaperProvider>
       <Sidebar
+        {...results}
         page={page}
         navigate={nav}
         engine={data.engine}
@@ -358,14 +378,13 @@ export default function App() {
           summary: ai.jobs.filter((j) => ['running', 'queued', 'waiting'].includes(j.status)).length,
         }}
         phoneOn={phoneOn}
-        preferences={() => show('prefs')}
-        focusLink={() => {
-          nav('download')
-          fold(false)
-          window.requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))
-        }}
+        preferences={openPreferences}
+        aiSettings={aiProps.settings}
+        search={search}
+        toast={toast}
       />
-      <main id="top" tabIndex={-1}>
+      <WorkspaceMain>
+        <WindowBar search={search} toast={toast} />
         <div ref={sheet} className="workspace" key={page}>
           {normal && (
             <section
@@ -377,11 +396,11 @@ export default function App() {
                 <div className="source-heading">
                   <h1 id="page-heading">{local ? '格式转换' : '视频下载'}</h1>
                   {!local && !folded && (
-                    <div className="sites" aria-label="可解析的视频来源">
+                    <div className="sites" role="group" aria-label="可解析的视频来源">
                       {sites.map((site) => (
-                        <SiteMark site={site} key={site} />
+                        <SiteMark site={site} key={site} label={false} />
                       ))}
-                      <SiteMark site="web" />
+                      <SiteMark site="web" label={false} />
                     </div>
                   )}
                 </div>
@@ -425,7 +444,7 @@ export default function App() {
                   />
                 </div>
               </div>
-              <div className="editor" hidden={folded}>
+              <div className="editor" hidden={folded} data-scanning={probe.busy || (!local && reading)}>
                 {!local ? (
                   <div className="composer">
                     <label htmlFor="links" className="visually-hidden">
@@ -681,7 +700,7 @@ export default function App() {
             />
           )}
         </div>
-      </main>
+      </WorkspaceMain>
       {error && (
         <div className="service-error" role="alert">
           <Icon name="circle-alert" size={18} />
@@ -699,31 +718,23 @@ export default function App() {
             data.items.some((t) => active(t.status)) ||
             ai.jobs.some(aiPending)
           }
-          open={() => {
-            openParts(true)
-            show('prefs')
-          }}
+          open={() => openPreferences('parts')}
         />
       )}
       {dialog === 'prefs' && (
         <Preferences
-          partsFirst={partsFirst}
+          initialTab={preferenceTab}
           indicate={indicate}
           settings={data.settings || defaults}
           versions={data.versions}
           cookie={cookie}
           save={save}
-          close={() => {
-            openParts(false)
-            close()
-          }}
+          close={close}
           refresh={reload}
-          ai={() => {
-            openParts(false)
-            show('ai')
-          }}
+          ai={aiProps.settings}
         />
       )}
+      {dialog === 'search' && <WorkspaceSearch data={results} close={close} />}
       {dialog === 'ai' && <AISettings {...aiProps} close={close} />}
       {focused && <TaskDetails task={focused} ops={ops} close={close} />}
       {tip &&
@@ -741,6 +752,6 @@ export default function App() {
           {page === 'summary' ? '松开鼠标，添加总结素材' : '松开鼠标，添加到本地转换'}
         </div>
       )}
-    </>
+    </WallpaperProvider>
   )
 }

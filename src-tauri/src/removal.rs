@@ -253,7 +253,8 @@ pub fn batch(rows: &[Value], request: &Value) -> Result<Outcome> {
     let mut missing = 0;
     for row in chosen {
         let id = row["id"].as_str().unwrap_or("").to_owned();
-        if !files || row["status"] != "completed" {
+        // Recovered files belong to another folder. Only remove their index entries.
+        if !files || row["status"] != "completed" || row["platform"] == "saved" {
             removed.insert(id);
             continue;
         }

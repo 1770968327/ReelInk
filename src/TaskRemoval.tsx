@@ -25,7 +25,10 @@ export function RemoveDialog({
   const [problem, setProblem] = useState('')
   const pending = useRef(false)
   const count = tasks.length
-  const outputs = tasks.filter((t) => t.status === 'completed' && (t.path || t.extras?.length))
+  const outputs = tasks.filter(
+    (t) => t.platform !== 'saved' && t.status === 'completed' && (t.path || t.extras?.length),
+  )
+  const recovered = tasks.some((t) => t.platform === 'saved')
   const total = outputs.reduce((n, t) => n + Number(Boolean(t.path)) + (t.extras?.length ?? 0), 0)
   const title =
     mode === 'clear'
@@ -85,11 +88,14 @@ export function RemoveDialog({
           同时删除本地文件
         </Checkbox>
         <p>
-          {!total
-            ? '这些记录没有已导出的文件。'
-            : deleteFiles
-              ? `将把关联的 ${total} 个文件移入回收站，含已保存的封面和字幕。转换原文件会保留，笔记中的原视频可能无法播放。`
-              : '默认只删除记录，保留下载、转换结果、封面和字幕。'}
+          {recovered && '找回的文件只移除记录，原文件始终保留。'}
+          {!total && recovered
+            ? null
+            : !total
+              ? '这些记录没有已导出的文件。'
+              : deleteFiles
+                ? `将把关联的 ${total} 个文件移入回收站，含已保存的封面和字幕。转换原文件会保留，笔记中的原视频可能无法播放。`
+                : '默认只删除记录，保留下载、转换结果、封面和字幕。'}
         </p>
       </div>
       {problem && (

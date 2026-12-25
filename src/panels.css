@@ -188,6 +188,13 @@
 .clip-sub .task-date {
   flex-shrink: 0;
 }
+.history-list .clip-sub .site {
+  flex-shrink: 1;
+}
+.history-list .clip-sub .site-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .mobile-format,
 .mobile-size {
   display: none;
@@ -762,4 +769,110 @@ dialog[open]::backdrop {
 #root .dialog-body .task-actions .icon-button {
   width: 34px;
   min-height: 34px;
+}
+
+/* The queue retains the same buttons and selection grid in both layouts. */
+.studio .queue-filters,
+.studio .queue-filters button {
+  border-radius: 99px;
+}
+.studio .queue-filters {
+  border: 1px solid var(--line);
+}
+.studio .queue-filters button {
+  height: 28px;
+}
+.studio .queue-options {
+  gap: 12px;
+}
+.studio .task-heading {
+  background: none;
+}
+.studio .tasks {
+  padding-block: 5px;
+}
+.studio .task-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.studio .task-row + .task-row {
+  margin-top: 9px;
+}
+.studio .task-row:is(:hover, :focus-within) {
+  border-color: var(--control-edge);
+  background: var(--paper);
+}
+.studio .task-row.is-selected {
+  background: var(--wash);
+  border-color: var(--ring);
+}
+.studio .task-row .thumb,
+.studio .preview-row .thumb {
+  border-radius: 9px;
+}
+.studio .task-row .progress {
+  height: 5px;
+  border-radius: 6px;
+}
+.studio .task-row:not(.paused) .progress i {
+  background: linear-gradient(90deg, var(--primary), #559aff);
+  border-radius: inherit;
+}
+.studio .empty-queue {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  padding-inline: 12px;
+  overflow: auto;
+}
+.empty-queue .recover-downloads {
+  color: var(--action);
+  padding: 0 10px;
+}
+.empty-queue .recover-downloads:hover {
+  background: var(--soft-blue);
+}
+.studio .preview-list {
+  background: var(--card);
+  border-radius: 12px;
+}
+.studio .board-head {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.studio .preview .board-head {
+  flex-wrap: nowrap;
+}
+@container workspace (max-width:870px) {
+  .studio .queue-options .text-button span {
+    display: none;
+  }
+}
+@container workspace (min-width:930px) {
+  .studio[data-layout='split']:not(.folded) .desk .task-main {
+    padding: 13px 10px;
+  }
+  .studio[data-layout='split']:not(.folded) .progress-line {
+    padding-inline: 12px;
+  }
+  .studio[data-layout='split']:not(.folded) .tasks {
+    padding-top: 0;
+  }
+  .studio[data-layout='split']:not(.folded) .queue-pane > .board-head {
+    border: 0;
+  }
+  .studio[data-layout='split']:not(.folded) .queue-options {
+    gap: 8px;
+  }
+}
+@media (max-width: 510px) {
+  .studio .task-main {
+    padding-inline: 8px;
+  }
 }

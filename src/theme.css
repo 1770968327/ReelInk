@@ -1,7 +1,9 @@
 :root,
 [data-palette='mist'] {
   --bg: #ffffff;
-  --paper: #f4f7fc;
+  --paper: #f6f8fc;
+  --card: #ffffff;
+  --card-shadow: 0 3px 12px #20417808;
   --wash: #eaf1fe;
   --p-surface: #f1f4f9;
   --ink: #17253c;
@@ -16,12 +18,9 @@
   --bright: #3677fa;
   --selected: #e1ebff;
   --selected-text: #1a54dc;
-  --counter-bg: #2c66eb;
-  --counter-fg: #fff;
   --soft-blue: #edf3ff;
   --good: #0a8462;
   --bad: #c73a36;
-  --panel-bg: linear-gradient(154deg, #f7f9fd 15%, #f2f6fe 100%);
   --hint: #65748b;
   --field-bg: #fff;
   --raised: #fff;
@@ -31,43 +30,42 @@
   --error-bg: #fff4f1;
   --scroll: #bcc9df;
   --focus: #82a7fb;
-  --counter-not-selected: #e8edfb;
 }
 :root[data-theme='graphite'],
 [data-palette='graphite'] {
   color-scheme: dark;
-  --bg: #191b20;
-  --paper: #15171c;
-  --wash: #2f3441;
-  --p-surface: #24272e;
+  --bg: #0b0c0e;
+  --paper: #131519;
+  --card: var(--paper);
+  --card-shadow: 0 4px 16px #0002;
+  --wash: #242b37;
+  --p-surface: #1e2127;
   --ink: #eef1f7;
   --surface-ink: #c8cdd7;
   --muted: #a3aab9;
-  --line: #30333c;
-  --control-edge: #393e4a;
-  --ring: #8ba9ff;
-  --action: #acbdff;
-  --primary: #a6b8ff;
-  --primary-ink: #131b39;
-  --bright: #b8c7ff;
-  --selected: #303952;
-  --selected-text: #c4d0ff;
-  --counter-bg: #a6b8ff;
-  --counter-fg: #131b39;
-  --soft-blue: #2a3250;
+  --line: rgba(255, 255, 255, 0.08);
+  --control-edge: #32363e;
+  --ring: #639fff;
+  --action: #82b6ff;
+  --on-accent: #0b1528;
+  --on-danger: #31140e;
+  --primary: #2877ef;
+  --primary-ink: #fff;
+  --bright: #3887ff;
+  --selected: #193664;
+  --selected-text: #c7e0ff;
+  --soft-blue: #172a45;
   --good: #6adbb2;
   --bad: #ff9a8e;
-  --panel-bg: #14161a;
   --hint: #a4afc1;
-  --field-bg: #202329;
-  --raised: #373f52;
+  --field-bg: #181b21;
+  --raised: #353942;
   --art-edge: #404c68;
   --warning-bg: #372d1c;
   --warning-ink: #f7d093;
   --error-bg: #3b2426;
   --scroll: #515869;
-  --focus: #8ba9ff;
-  --counter-not-selected: #2e3543;
+  --focus: #639fff;
 }
 
 :root {
@@ -75,13 +73,6 @@
   --on-accent: var(--primary-ink);
   --error-edge: color-mix(in srgb, var(--bad) 25%, var(--bg));
   --primary-shadow: color-mix(in srgb, var(--primary) 11%, transparent);
-}
-.brand,
-.brand-text strong {
-  color: var(--ink);
-}
-.brand {
-  gap: 11px;
 }
 .brand-icon {
   display: inline-flex;
@@ -97,19 +88,9 @@
 .brand:hover .brand-icon {
   transform: translateY(-1px) rotate(-4deg);
 }
-.brand-text {
-  align-items: flex-start;
-  gap: 1px;
-}
-.brand-text strong,
 .about .signature {
   font: 700 1.375rem/1.14 var(--app-text);
   letter-spacing: 0.045em;
-}
-.brand-text span {
-  font: 720 0.75rem/1.32 var(--app-text);
-  letter-spacing: 0.017em;
-  color: var(--muted);
 }
 .graphite-art,
 [data-theme='graphite'] .mist-art {
@@ -117,14 +98,6 @@
 }
 [data-theme='graphite'] .graphite-art {
   display: block;
-}
-.rail-art svg {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  max-height: 100%;
-  pointer-events: none;
 }
 [data-theme='graphite'] .site.x img {
   filter: invert(1);
@@ -143,10 +116,8 @@
 [data-theme='graphite'] .view-switch button[aria-pressed='true'] {
   color: var(--ink);
 }
-[data-theme='graphite'] .studio .primary-action {
-  box-shadow: none;
-}
 [data-theme='graphite'] #root dialog {
+  background: var(--paper);
   box-shadow: 0 25px 110px #0008;
 }
 [data-theme='graphite'] dialog::backdrop {
@@ -166,16 +137,6 @@
     height: 36px;
     width: 36px;
   }
-  .rail-art svg {
-    display: none;
-  }
-}
-.sidebar[data-slim='true'] .brand-icon {
-  width: 36px;
-  height: 36px;
-}
-.sidebar[data-slim='true'] .rail-art svg {
-  display: none;
 }
 
 /* Appearance settings preview the choices without an extra dialog. */
@@ -193,9 +154,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 32px;
-  padding: 0 15px;
+  padding: 0 10px;
+  white-space: nowrap;
   border-radius: 7px;
   color: var(--muted);
   font-size: 0.8125rem;
@@ -208,6 +170,11 @@
 .prefs-tabs button[aria-pressed='true'] {
   background: var(--raised);
   box-shadow: 0 1px 4px #12120c17;
+}
+@media (max-width: 610px) {
+  .prefs-tabs button svg {
+    display: none;
+  }
 }
 .appearance-panel {
   gap: 19px;

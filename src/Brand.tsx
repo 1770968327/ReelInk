@@ -9,38 +9,6 @@ export function BrandIcon() {
   )
 }
 
-export function SidebarArtwork() {
-  const id = useId()
-  return (
-    <svg viewBox="0 0 200 176" aria-hidden="true" fill="none" strokeWidth=".85">
-      <defs>
-        <linearGradient id={id} x1="0%" x2="100%">
-          <stop stopColor="#617fcf" />
-          <stop offset=".5" stopColor="#a8aaff" />
-          <stop offset="1" stopColor="#8bc0fa" />
-        </linearGradient>
-      </defs>
-      <g className="mist-art" stroke="#608fe9" opacity=".23">
-        {Array.from({ length: 21 }, (_, i) => (
-          <path
-            key={i}
-            d={`M-32 ${75 + i * 3.95} C55 ${182 - i * 4}, 122 ${-3 + i * 9.5}, 238 ${62 + i * 2.8}`}
-          />
-        ))}
-      </g>
-      <g className="graphite-art" stroke={`url(#${id})`} opacity=".34">
-        {Array.from({ length: 18 }, (_, i) => (
-          <path
-            key={i}
-            d={`M-14 ${118 - i * 2.75} C55 ${115 + i * 2}, 75 ${4 + i * 2}, 105 ${62 + i * 4} S154 ${169 - i * 4},219 ${57 + i * 3}`}
-          />
-        ))}
-      </g>
-    </svg>
-  )
-}
-
-// Theme-aware empty state. The backplates and timeline use the same palette as the controls.
 export function MediaIllustration() {
   const id = useId()
   return (

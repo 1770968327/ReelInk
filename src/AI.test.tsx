@@ -138,6 +138,27 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 describe('AI summary and general sites', () => {
+  it('routes a completed note from quick view and Ctrl K to the full reader', async () => {
+    store.ai.jobs = [note, { ...note, id: 'waiting', title: '未完成笔记', status: 'waiting' }]
+    const user = mount()
+    await screen.findByText(task.title)
+    await user.click(byButton('知识库速览'))
+    const preview = within(screen.getByRole('dialog', { name: '最近 AI 笔记' }))
+    expect(preview.queryByText('未完成笔记')).toBeNull()
+    await user.click(preview.getByText(note.title))
+    expect(await screen.findByRole('heading', { name: note.title })).toBeTruthy()
+    await user.keyboard('{Control>}k{/Control}')
+    expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: '搜索任务与笔记' }))
+    await user.keyboard('观察光源{Enter}')
+    await waitFor(() => expect(screen.queryByRole('searchbox')).toBeNull())
+    expect(await screen.findByRole('button', { name: '返回知识库' })).toBeTruthy()
+    await user.keyboard('{Control>}4{/Control}')
+    expect(await screen.findByRole('button', { name: '网格视图' })).toBeTruthy()
+    await user.keyboard('{Control>}k{/Control}')
+    await user.keyboard('{Control>}l{/Control}')
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText('视频链接')))
+  })
+
   it('keeps the selected grid layout and current chapter when entering and leaving focus mode', async () => {
     store.ai.jobs = [note]
     const user = mount()

@@ -29,20 +29,25 @@ export const formatIcons: Record<Format, Glyph> = {
 export function SiteMark({ site, label = true }: { site: Site; label?: boolean }) {
   if (site === 'web')
     return (
-      <span className="site" title={names.web}>
+      <span
+        className="site web"
+        title={names.web}
+        role={label ? undefined : 'img'}
+        aria-label={label ? undefined : names.web}
+      >
         <Icon name="globe" size={16} />
         {label && <span className="site-label">{names.web}</span>}
       </span>
     )
-  if (site === 'local')
+  if (site === 'local' || site === 'saved')
     return (
       <span className="site">
         <Icon name="hard-drive" size={16} />
-        {label && <span className="site-label">{names.local}</span>}
+        {label && <span className="site-label">{names[site]}</span>}
       </span>
     )
   return (
-    <span className={'site ' + site}>
+    <span className={'site ' + site} title={label ? undefined : names[site]}>
       <img
         src={'./assets/icons/' + (site === 'douyin' ? 'tiktok' : site) + '.svg'}
         width={{ youtube: 256, x: 251, douyin: 256, bilibili: 208 }[site]}

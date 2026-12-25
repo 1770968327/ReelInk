@@ -1,82 +1,13 @@
 /* Resize around available application space, including a user-collapsed sidebar. */
 @media (max-width: 1050px) {
   :root {
-    --sidebar: 166px;
     --work-gap: 21px;
-  }
-  .brand-strip {
-    padding-left: 14px;
-    padding-right: 9px;
-  }
-  .sidebar {
-    --rail-pad: 11px;
-  }
-  .sidebar .nav-link {
-    gap: 8px;
-    padding-inline: 9px;
-  }
-}
-@media (min-width: 931px) and (max-width: 1200px) {
-  :root:is([data-font-size='16'], [data-font-size='17'], [data-font-size='18'])
-    .sidebar:not([data-slim='true']) {
-    --rail-pad: 9px;
-  }
-  :root:is([data-font-size='16'], [data-font-size='17'], [data-font-size='18']) .sidebar .nav-link {
-    gap: 6px;
-    padding-inline: 8px;
-  }
-  .engine-status {
-    padding-inline: 6px;
-  }
-  .sidebar .rail-count {
-    padding-inline: 4px;
-  }
-}
-@media (max-width: 930px) {
-  .sidebar {
-    --rail: 68px;
-    --rail-pad: 10px;
-  }
-  .sidebar
-    :is(.brand-text, .nav-text, .rail-count, .engine-status span, .engine-status small, .rail-art svg) {
-    display: none;
-  }
-  .sidebar .brand-strip,
-  .sidebar .side-actions {
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 0;
-    justify-content: center;
-    height: auto;
-  }
-  .sidebar .brand-icon {
-    width: 36px;
-    height: 36px;
-  }
-  .sidebar :is(.nav-link, .rail-settings, .engine-status) {
-    justify-content: center;
-  }
-  #root .sidebar .collapse-rail {
-    display: none;
-  }
-  .brand-strip {
-    margin: 7px 0 10px;
-  }
-  .sidebar .rail-settings {
-    min-height: 32px;
   }
 }
 @media (max-height: 700px) {
   :root {
     --head-h: 55px;
     --field-h: 35px;
-  }
-  .brand-strip {
-    height: 76px;
-  }
-  .sidebar-foot {
-    padding-bottom: 10px;
-    gap: 10px;
   }
   .editor {
     gap: 12px;
@@ -158,18 +89,6 @@
   .history-top h1,
   #root .ai-view .history-top h1 {
     font-size: 1.25rem;
-  }
-  .sidebar .brand-strip {
-    height: 64px;
-  }
-  .sidebar .nav-link {
-    height: 37px;
-  }
-  .sidebar-foot {
-    gap: 7px;
-  }
-  .sidebar .rail-rule {
-    margin-block: 6px 11px;
   }
   .editor {
     gap: 10px;
@@ -367,9 +286,6 @@
   .output-fields {
     grid-template-columns: 1fr;
   }
-  .sites .site:last-child::before {
-    display: none;
-  }
   #root .work-columns,
   #root .reader .reader-body {
     display: flex;
@@ -399,50 +315,6 @@
 @media (max-width: 710px) {
   #root {
     flex-direction: column;
-  }
-  .sidebar,
-  .sidebar[data-slim='true'] {
-    width: 100%;
-    height: 55px;
-    flex-direction: row;
-    padding: 0 12px;
-    align-items: center;
-    gap: 13px;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .sidebar .brand-strip,
-  .sidebar .sidebar-foot,
-  .sidebar .side-actions {
-    padding: 0;
-    margin: 0;
-    gap: 0;
-    height: auto;
-    border: none;
-  }
-  .sidebar .sidebar-foot {
-    margin-left: auto;
-  }
-  .sidebar .rail-art,
-  .sidebar .engine-status,
-  .sidebar .rail-rule,
-  .sidebar .side-actions .icon-button {
-    display: none;
-  }
-  .app-navigation {
-    flex-direction: row;
-    padding: 0;
-    justify-content: space-evenly;
-    flex: 1;
-    gap: 4px;
-  }
-  .nav-slot {
-    flex: 1;
-  }
-  .nav-slot button.nav-link {
-    height: 36px;
-    gap: 0;
-    padding: 0;
   }
   :root {
     --work-gap: 15px;
@@ -564,8 +436,7 @@
   .clip-sub .task-date,
   .task-heading,
   .model-status,
-  .reader-subject,
-  .brand-strip {
+  .reader-subject {
     display: none;
   }
   .queue-filters {
@@ -576,9 +447,6 @@
   }
   .board-head {
     gap: 8px;
-  }
-  .nav-slot button.nav-link {
-    padding: 0 10px;
   }
   .history-top h1,
   #root .ai-view .history-top h1 {

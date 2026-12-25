@@ -93,6 +93,224 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('Desktop interactions', () => {
+  it('recovers old videos through the desktop queue without offering to delete originals', async () => {
+    const user = setup()
+    vi.mocked(api.chooseFolder).mockResolvedValue('D:/Old/downloads')
+    mock.mockImplementation(async (op, payload) => {
+      if (op !== 'recoverDownloads') return submit(op, payload)
+      store.items = [
+        task({ status: 'completed', platform: 'saved', url: '', path: 'D:/Old/downloads/test.mp4' }),
+      ]
+      return { added: 1, skipped: 0 }
+    })
+    await user.click(screen.getByRole('button', { name: '找回下载' }))
+    expect(mock).toHaveBeenCalledWith('recoverDownloads', { folder: 'D:/Old/downloads' })
+    await user.click(await screen.findByRole('button', { name: '任务详情' }))
+    expect(screen.getByText('D:/Old/downloads/test.mp4')).toBeTruthy()
+    expect(screen.queryByText('视频链接', { selector: 'dt' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: '移除记录' }))
+    expect(screen.getByRole('checkbox', { name: '同时删除本地文件' }).hasAttribute('disabled')).toBe(true)
+  })
+
+  it('keeps site names available on the icon-only download toolbar', async () => {
+    const user = setup()
+    const group = screen.getByRole('group', { name: '可解析的视频来源' })
+    expect(group.textContent).toBe('')
+    for (const name of ['YouTube', 'X', '抖音', '哔哩哔哩', '其他网站']) {
+      expect(within(group).getByRole('img', { name })).toBeTruthy()
+      expect(within(group).getByTitle(name)).toBeTruthy()
+    }
+    await user.click(screen.getByRole('button', { name: '搜索任务与笔记' }))
+    expect(screen.getByRole('searchbox', { name: '搜索任务与笔记' })).toBeTruthy()
+  })
+
+  it('keeps the current wallpaper after invalid input and supports direct selection', async () => {
+    const user = setup()
+    expect(screen.queryByRole('button', { name: /壁纸/ })).toBeNull()
+    await user.click(screen.getByRole('button', { name: '下载设置' }))
+    const dialog = within(screen.getByRole('dialog', { name: '设置' }))
+    await user.click(dialog.getByRole('button', { name: '壁纸' }))
+    const invalid = new File(['no'], 'other.txt', { type: 'text/plain' })
+    fireEvent.change(dialog.getByLabelText('选择壁纸图片'), { target: { files: [invalid] } })
+    expect((await dialog.findByRole('alert')).textContent).toContain('JPG')
+    expect(screen.getByLabelText('轻存').style.backgroundImage).toContain('forest.webp')
+    await user.click(dialog.getByRole('button', { name: '星夜' }))
+    expect(screen.getByLabelText('轻存').style.backgroundImage).toContain('stars.webp')
+    await user.click(dialog.getByRole('button', { name: '保存设置' }))
+    expect(localStorage.getItem('reelink.wallpaper')).toBe('stars')
+  })
+
+  it('previews one continuous wallpaper, cancels all drafts and restores the saved scope after restart', async () => {
+    const user = setup()
+    const button = (name: string) => screen.getByRole('button', { name })
+    const full = () => screen.getByRole('switch', { name: '全屏壁纸' })
+    const canvas = () => document.querySelector<HTMLElement>('.wall-canvas')
+    const open = async () => {
+      await user.click(button('下载设置'))
+      await user.click(button('壁纸'))
+    }
+    await open()
+    expect(full().getAttribute('aria-checked')).toBe('false')
+    await user.click(full())
+    await user.click(button('山湖'))
+    await user.click(button('深色石墨'))
+    fireEvent.change(screen.getByRole('slider', { name: '右侧工作区模糊度' }), { target: { value: '3' } })
+    expect(canvas()?.style.backgroundImage).toContain('lake.webp')
+    expect(screen.getByRole('main').style.getPropertyValue('--wall-blur')).toBe('3px')
+    expect(screen.getByLabelText('轻存').style.backgroundImage).toBe('')
+    await user.click(button('外观'))
+    await user.click(button('取消'))
+    expect(document.documentElement.dataset.theme).toBe('mist')
+    expect(canvas()).toBeNull()
+    expect(screen.getByLabelText('轻存').style.backgroundImage).toContain('forest.webp')
+    expect(localStorage.getItem('reelink.wallpaperGlass')).toBeNull()
+    await open()
+    await user.click(full())
+    await user.click(button('星夜'))
+    await user.click(button('下载'))
+    await user.click(button('保存设置'))
+    cleanup()
+    const next = setup()
+    expect(canvas()?.style.backgroundImage).toContain('stars.webp')
+    await next.click(button('历史记录'))
+    expect(canvas()?.style.backgroundImage).toContain('stars.webp')
+    await next.click(button('下载设置'))
+    await next.click(button('壁纸'))
+    await next.click(full())
+    await next.click(button('保存设置'))
+    expect(canvas()).toBeNull()
+    expect(screen.getByLabelText('轻存').style.backgroundImage).toContain('stars.webp')
+    expect(mock.mock.calls.some(([method]) => method === 'configure')).toBe(false)
+  })
+
+  it('upgrades shared wallpaper values and keeps five independent controls per theme and glass mode', async () => {
+    localStorage.setItem('reelink.wallpaperFull', '1')
+    localStorage.setItem(
+      'reelink.wallpaperGlass',
+      JSON.stringify({
+        'mist.frosted': { blur: 12, transparency: 66 },
+        'graphite.frosted': {
+          blur: 9,
+          transparency: 47,
+          workspace: { blur: -1, transparency: 103 },
+          cardTransparency: 101,
+        },
+      }),
+    )
+    const names = [
+      '左侧导航模糊度',
+      '左侧导航透明度',
+      '右侧工作区模糊度',
+      '右侧工作区透明度',
+      '右侧卡片透明度',
+    ]
+    const slider = (name: string) => screen.getByRole('slider', { name }) as HTMLInputElement
+    const read = () => names.map((name) => slider(name).valueAsNumber)
+    const set = (values: number[]) =>
+      names.forEach((name, i) => fireEvent.change(slider(name), { target: { value: String(values[i]) } }))
+    let user = setup()
+    const click = (name: string) => user.click(screen.getByRole('button', { name }))
+    const open = async () => {
+      await click('下载设置')
+      await click('壁纸')
+    }
+    const mist = [4, 68, 18, 42, 71]
+    const graphite = [25, 54, 0, 97, 38]
+    await open()
+    expect(read()).toEqual([12, 66, 12, 66, 16])
+    set(mist)
+    const side = screen.getByLabelText('轻存').style
+    const work = screen.getByRole('main').style
+    expect(side.getPropertyValue('--wall-blur')).toBe('4px')
+    expect(side.getPropertyValue('--wall-alpha')).toBe('0.32')
+    expect(work.getPropertyValue('--wall-blur')).toBe('18px')
+    expect(work.getPropertyValue('--wall-alpha')).toBe('0.58')
+    expect(work.getPropertyValue('--card-opacity')).toBe('29%')
+    await click('深色石墨')
+    expect(read()).toEqual([9, 47, 9, 47, 16])
+    set(graphite)
+    await click('保存设置')
+    cleanup()
+    user = setup()
+    await open()
+    expect(read()).toEqual(graphite)
+    await click('雾蓝')
+    expect(read()).toEqual(mist)
+    const scope = () => user.click(screen.getByRole('switch', { name: '全屏壁纸' }))
+    await scope()
+    expect(screen.getAllByRole('slider')).toHaveLength(2)
+    expect(screen.getByRole('main').style.getPropertyValue('--card-opacity')).toBe('')
+    await scope()
+    expect(read()).toEqual(mist)
+    await click('恢复默认参数')
+    expect(read()).toEqual([6, 55, 6, 55, 16])
+    await click('取消')
+    await user.click(screen.getByRole('switch', { name: '清透玻璃' }))
+    await open()
+    expect(read()).toEqual([1, 75, 1, 75, 16])
+    await click('取消')
+    await user.click(screen.getByRole('switch', { name: '清透玻璃' }))
+    await open()
+    expect(read()).toEqual(graphite)
+    await click('雾蓝')
+    expect(read()).toEqual(mist)
+  })
+
+  it('keeps completed downloads in the arrow preview and opens the original task dialog', async () => {
+    store.items = [
+      task({ status: 'completed', title: '旧任务', updatedAt: 1 }),
+      task({ id: 'local', title: '本地转换', status: 'completed', platform: 'local' }),
+      task({ id: 'busy', title: '正在下载' }),
+      task({ id: 'new', title: '新任务', status: 'completed', updatedAt: 5 }),
+    ]
+    const user = setup()
+    await screen.findByText('新任务')
+    await user.click(screen.getByRole('button', { name: '历史记录速览' }))
+    const preview = within(screen.getByRole('dialog', { name: '最近下载' }))
+    expect(screen.getByRole('heading', { name: '视频下载' })).toBeTruthy()
+    expect(
+      preview
+        .getAllByRole('button')
+        .map((button) => button.title)
+        .filter(Boolean),
+    ).toEqual(['新任务', '旧任务'])
+    await user.click(preview.getByText('新任务'))
+    const dialog = within(await screen.findByRole('dialog', { name: '任务详情' }))
+    expect(dialog.getByRole('heading', { name: '新任务' })).toBeTruthy()
+    await user.click(dialog.getByRole('button', { name: '关闭' }))
+    await user.click(screen.getByRole('button', { name: '历史记录' }))
+    expect(screen.getByRole('heading', { name: /^历史记录\s*3$/ })).toBeTruthy()
+  })
+
+  it('persists glass controls and switches the theme without changing fonts or desktop settings', async () => {
+    const appearance = { theme: 'mist', typeface: 'classic', latin: 'geist', size: 16 }
+    localStorage.setItem('reelink.appearance', JSON.stringify(appearance))
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: '切换主题' }))
+    expect(document.documentElement.dataset.theme).toBe('graphite')
+    expect(JSON.parse(localStorage.getItem('reelink.appearance')!)).toEqual({
+      ...appearance,
+      theme: 'graphite',
+    })
+    await user.click(screen.getByRole('switch', { name: '清透玻璃' }))
+    await user.click(screen.getByRole('switch', { name: '专注模式' }))
+    await user.click(screen.getByRole('button', { name: '下载设置' }))
+    await user.click(screen.getByRole('button', { name: '壁纸' }))
+    await user.click(screen.getByRole('button', { name: '山湖' }))
+    await user.click(screen.getByRole('button', { name: '保存设置' }))
+    cleanup()
+    const next = setup()
+    expect(screen.getByRole('switch', { name: '清透玻璃', checked: true })).toBeTruthy()
+    expect(screen.getByRole('switch', { name: '专注模式', checked: true })).toBeTruthy()
+    expect(screen.getByLabelText('轻存').style.backgroundImage).toContain('lake.webp')
+    await next.click(screen.getByRole('button', { name: '外观设置' }))
+    expect(screen.getByRole('button', { name: '外观', pressed: true })).toBeTruthy()
+    await next.click(screen.getByRole('button', { name: '雾蓝' }))
+    await next.click(screen.getByRole('button', { name: '取消' }))
+    expect(document.documentElement.dataset.theme).toBe('graphite')
+    expect(mock.mock.calls.some(([method]) => method === 'configure')).toBe(false)
+  })
+
   it('keeps a link draft across page changes, restores the input and ignores shortcuts inside a dialog', async () => {
     const user = setup()
     const draft = 'BV1xx411c7mD'

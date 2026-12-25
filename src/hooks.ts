@@ -3,6 +3,25 @@ import { call, desktop } from './api'
 import { pending } from './ai'
 import { active, clipKey, defaults, message, type Clip, type Snapshot } from './model'
 
+export function usePreference(key: string, fallback: string) {
+  const [value, set] = useState(() => {
+    try {
+      return localStorage.getItem(key) ?? fallback
+    } catch {
+      return fallback
+    }
+  })
+  function change(next: string) {
+    set(next)
+    try {
+      localStorage.setItem(key, next)
+    } catch {
+      /* Keep the session usable in a restricted webview. */
+    }
+  }
+  return [value, change] as const
+}
+
 export function useQueue() {
   const [data, set] = useState<Snapshot>({
     items: [],

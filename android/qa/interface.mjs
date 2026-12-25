@@ -161,7 +161,7 @@ function install(version) {
           break
         case 'pc.state':
           reply = {
-            version: '2.1.1',
+            version: '2.1.2',
             allowed: !!(data.ai && window.granted),
             ...(data.ai && window.granted ? permissions : {}),
             items: [

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { call, copyText } from './api'
+import { call, chooseFolder, copyText } from './api'
+import { FolderSearch } from 'lucide-react'
 import {
   active,
   basename,
@@ -102,7 +103,7 @@ function TaskRow({
   const running = active(t.status) || t.status === 'paused'
   const statusText = t.status === 'running' ? t.stage || '准备中' : states[t.status]
   const quality =
-    t.format === 'mp4' && t.platform !== 'local'
+    t.format === 'mp4' && t.platform !== 'local' && t.platform !== 'saved'
       ? t.actualQuality
         ? t.actualQuality + 'p'
         : (qualityLabels[t.quality] ?? t.quality + 'p')
@@ -267,6 +268,7 @@ function FilmCheck({ task, back, close }: { task: Task; back: () => void; close:
 
 export function TaskDetails({ task: t, ops, close }: { task: Task; ops: Ops; close: () => void }) {
   const local = t.platform === 'local'
+  const recovered = t.platform === 'saved'
   const [missing, setMissing] = useState(false)
   const [sampling, sample] = useState(false)
   const [removing, confirm] = useState(false)
@@ -311,20 +313,24 @@ export function TaskDetails({ task: t, ops, close }: { task: Task; ops: Ops; clo
         </div>
       </div>
       <dl className="details">
-        <dt>{local ? '来源文件' : '视频链接'}</dt>
-        <dd>
-          {t.platform === 'web' ? displayUrl(t.url) : t.url}
-          <GlyphButton
-            icon="copy"
-            size={15}
-            title="复制来源"
-            onClick={() =>
-              void copyText(t.url)
-                .then(() => ops.toast('已复制来源'))
-                .catch(() => ops.toast('无法访问剪贴板'))
-            }
-          />
-        </dd>
+        {!recovered && (
+          <>
+            <dt>{local ? '来源文件' : '视频链接'}</dt>
+            <dd>
+              {t.platform === 'web' ? displayUrl(t.url) : t.url}
+              <GlyphButton
+                icon="copy"
+                size={15}
+                title="复制来源"
+                onClick={() =>
+                  void copyText(t.url)
+                    .then(() => ops.toast('已复制来源'))
+                    .catch(() => ops.toast('无法访问剪贴板'))
+                }
+              />
+            </dd>
+          </>
+        )}
         {t.author && (
           <>
             <dt>{local ? '源格式' : '作者'}</dt>
@@ -357,7 +363,7 @@ export function TaskDetails({ task: t, ops, close }: { task: Task; ops: Ops; clo
             </dd>
           </>
         ) : null}
-        {!local && t.format === 'mp4' && (
+        {!local && !recovered && t.format === 'mp4' && (
           <>
             <dt>水印状态</dt>
             <dd>{t.watermark === 'unmarked' ? '来源标注无水印' : '来源未确认'}，保留画面中已有的标识。</dd>
@@ -367,11 +373,13 @@ export function TaskDetails({ task: t, ops, close }: { task: Task; ops: Ops; clo
       {(t.error || t.warning) && <p className={t.error ? 'error-line' : 'notice'}>{t.error || t.warning}</p>}
       {missing && (
         <p className="error-line" role="alert">
-          文件可能已被移动或删除，可以重新{local ? '转换' : '下载'}。
+          {recovered
+            ? '文件已移动或删除，请在历史记录中重新选择文件所在目录。'
+            : '文件可能已被移动或删除，可以重新' + (local ? '转换' : '下载') + '。'}
         </p>
       )}
       <div className="dialog-foot">
-        {missing && (
+        {missing && !recovered && (
           <button type="button" className="text-button" onClick={() => void ops.perform(t.id, 'retry')}>
             重新{local ? '转换' : '下载'}
           </button>
@@ -395,6 +403,43 @@ const filters = [
   ['failed', '异常'],
 ] as const
 export type QueueFilter = (typeof filters)[number][0]
+function RecoverDownloads({ ops, reset }: { ops: Ops; reset?: () => void }) {
+  const [busy, setBusy] = useState(false)
+  async function recover() {
+    setBusy(true)
+    try {
+      const folder = await chooseFolder('选择旧版 LiteSave 或下载文件夹，找回其中的 MP4 和 MP3')
+      if (!folder) return
+      const { added, skipped } = await call<{ added: number; skipped: number }>('recoverDownloads', {
+        folder,
+      })
+      await ops.refresh()
+      if (added || skipped) reset?.()
+      ops.toast(
+        added
+          ? `已找回 ${added} 个文件，跳过 ${skipped} 个重复项。原文件保留在原目录。`
+          : skipped
+            ? '这些文件已在队列中。'
+            : '所选目录没有可找回的 MP4 或 MP3 文件。',
+      )
+    } catch (e) {
+      ops.toast(message(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <button
+      className="text-button recover-downloads"
+      disabled={busy}
+      onClick={recover}
+      title="选择旧版目录，将已有的 MP4、MP3 加入队列，原文件位置不变"
+    >
+      <FolderSearch size={16} />
+      {busy ? '正在查找…' : '找回下载'}
+    </button>
+  )
+}
 export function Board({
   tasks,
   ops,
@@ -515,6 +560,7 @@ export function Board({
               {local ? '选择本地文件后，在这里查看转换进度。' : '解析链接并开始下载后，任务会显示在这里。'}
             </p>
           )}
+          {!local && filter === 'all' && <RecoverDownloads ops={ops} />}
         </div>
       )}
     </div>
@@ -538,6 +584,14 @@ export function History({ tasks, ops }: { tasks: Task[]; ops: Ops }) {
           batch.toolbar
         ) : (
           <div className="inline history-options">
+            <RecoverDownloads
+              ops={ops}
+              reset={() => {
+                search('')
+                setPlatform('all')
+                setFilter('all')
+              }}
+            />
             {batch.button}
             <button className="text-button" disabled={!records.length} onClick={() => batch.clear(records)}>
               <Icon name="trash-2" size={17} />
@@ -563,7 +617,10 @@ export function History({ tasks, ops }: { tasks: Task[]; ops: Ops }) {
           value={platform}
           options={[
             { value: 'all', label: '全部来源' },
-            ...[...sites, 'web' as const, 'local' as const].map((value) => ({ value, label: names[value] })),
+            ...[...sites, 'web' as const, 'local' as const, 'saved' as const].map((value) => ({
+              value,
+              label: names[value],
+            })),
           ]}
           change={setPlatform}
         />

@@ -1,6 +1,6 @@
 [package]
 name = "reelink"
-version = "2.1.1"
+version = "2.1.2"
 license = "MIT"
 repository = "https://github.com/1770968327/ReelInk"
 default-run = "LiteSave"

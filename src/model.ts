@@ -1,4 +1,4 @@
-export type Site = 'youtube' | 'bilibili' | 'douyin' | 'x' | 'web' | 'local'
+export type Site = 'youtube' | 'bilibili' | 'douyin' | 'x' | 'web' | 'local' | 'saved'
 export type Format = 'mp4' | 'mp3' | 'cover' | 'srt'
 export type Status = 'queued' | 'running' | 'paused' | 'failed' | 'completed' | 'cancelled'
 export type Operation = 'retry' | 'remove' | 'pause' | 'resume' | 'cancel'
@@ -81,6 +81,7 @@ export const names = {
   bilibili: '哔哩哔哩',
   web: '其他网站',
   local: '本地文件',
+  saved: '找回的下载',
 }
 export const sites = ['youtube', 'x', 'douyin', 'bilibili'] as const
 export const states: Record<Status, string> = {

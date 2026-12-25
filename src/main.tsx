@@ -7,5 +7,6 @@ import './responsive.css'
 import './download.css'
 import './typography.css'
 import './theme.css'
+import './workspace.css'
 
 createRoot(document.getElementById('root')!).render(<App />)

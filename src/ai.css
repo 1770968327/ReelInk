@@ -88,7 +88,7 @@
   white-space: nowrap;
 }
 #root .ai-view {
-  height: 100svh;
+  height: 100%;
   min-height: 0;
   padding-block: calc(var(--nav) + var(--work-gap)) var(--work-gap);
   display: flex;
@@ -1054,10 +1054,14 @@
   color: var(--muted);
 }
 #root .job {
-  padding: 13px 0 15px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
-#root .job:first-child {
-  padding-top: 1px;
+#root .job + .job {
+  margin-top: 10px;
 }
 #root .job-name strong,
 #root .job .note-link {
@@ -1193,7 +1197,9 @@
   margin: 0;
   border: 1px solid var(--line);
   padding: 15px 16px;
-  border-radius: 10px;
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
   transition:
     border-color 0.18s,
     background-color 0.18s;

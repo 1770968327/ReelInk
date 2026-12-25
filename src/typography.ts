@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { isTauri } from '@tauri-apps/api/core'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 
@@ -50,6 +50,14 @@ function readAppearance(): Appearance {
   }
 }
 let active = defaults
+const themeListeners = new Set<() => void>()
+function subscribeTheme(listener: () => void) {
+  themeListeners.add(listener)
+  return () => themeListeners.delete(listener)
+}
+export function useTheme() {
+  return useSyncExternalStore(subscribeTheme, () => active.theme)
+}
 export function activeAppearance() {
   return active
 }
@@ -72,17 +80,32 @@ function apply(appearance: Appearance) {
   root.dataset.fontSize = String(appearance.size)
   root.style.fontSize = String((16 * appearance.size) / 14) + 'px'
   if (differentTheme) {
+    themeListeners.forEach((listener) => listener())
     const icon = appearance.theme === 'graphite' ? './brand/graphite.png' : './brand/mist.png'
     document.querySelector('link[rel="icon"]')?.setAttribute('href', icon)
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', appearance.theme === 'graphite' ? '#191c21' : '#f4f7fc')
+      ?.setAttribute('content', appearance.theme === 'graphite' ? '#0b0c0e' : '#ffffff')
     // A native decoration failure must not affect the preview or saved preference.
     if (isTauri()) void syncWindow(appearance.theme, icon).catch(() => {})
   }
 }
 export function restoreAppearance() {
   apply(readAppearance())
+}
+
+function persist(value: Appearance) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(value))
+  } catch {
+    throw new Error('无法保存外观，请检查本机存储空间和写入权限。')
+  }
+}
+
+export function toggleTheme() {
+  const next: Appearance = { ...active, theme: active.theme === 'mist' ? 'graphite' : 'mist' }
+  persist(next)
+  apply(next)
 }
 
 // Preview stays local. Cancel, Esc and abandoning the dialog restore the saved values.
@@ -98,11 +121,7 @@ export function useAppearancePreview() {
   }
   function commit() {
     if (draft === original.current) return
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(draft))
-    } catch {
-      throw new Error('无法保存外观，请检查本机存储空间和写入权限。')
-    }
+    persist(draft)
     original.current = draft
   }
   return { draft, preview, commit }

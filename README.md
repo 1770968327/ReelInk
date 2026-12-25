@@ -6,16 +6,16 @@
 
 **影墨 ReelInk 现已更名为轻存 LiteSave。** 原仓库地址和历史版本保留。安卓请直接覆盖安装，电脑请先退出旧版并备份数据。[升级注意事项](docs/Pairing.md#1-安装应用)
 
-**[下载双端合包](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-Windows-2.1.1-Android-1.3.1.zip)**　·　**[安装与配对图文教程](docs/Pairing.md)**　·　[全部发行文件](https://github.com/1770968327/ReelInk/releases/tag/v2.1.1)　·　[MIT 许可](LICENSE)
+**[下载双端合包](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-Windows-2.1.2-Android-1.3.1.zip)**　·　**[安装与配对图文教程](docs/Pairing.md)**　·　[全部发行文件](https://github.com/1770968327/ReelInk/releases/tag/v2.1.2)　·　[MIT 许可](LICENSE)
 
 | 设备 | 推荐下载 | 其他选择 |
 | --- | --- | --- |
-| Android 10 及以上，64 位 | **[Android 1.3.1 手机 APK](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-Android-1.3.1-arm64-v8a.apk)** · 58.49 MiB | [x86_64 模拟器或平板](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-Android-1.3.1-x86_64.apk) |
-| Windows 10 / 11，x64 | **[Windows 2.1.1 安装版](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-x64-setup.exe)** · 31.08 MiB | [免安装便携版](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-x64-portable.zip) · 40.27 MiB |
+| Android 10 及以上，64 位 | **[Android 1.3.1 手机 APK](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-Android-1.3.1-arm64-v8a.apk)** · 58.49 MiB | [x86_64 模拟器或平板](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-Android-1.3.1-x86_64.apk) |
+| Windows 10 / 11，x64 | **[Windows 2.1.2 安装版](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-2.1.2-x64-setup.exe)** · 约 34 MiB | [免安装便携版](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-2.1.2-x64-portable.zip) · 约 43 MiB |
 
-双端合包内有 **ARM64 APK、Windows 安装程序和离线图文教程**。只用一台设备，下载对应的单个文件即可。Windows 的 [离线组件](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-x64-components.zip) 可选，联网时可在应用中按需安装。开发者可下载[双端源码](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-source.zip)。
+双端合包内有 **ARM64 APK、Windows 安装程序和离线图文教程**。只用一台设备，下载对应的单个文件即可。Windows 的 [离线组件](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-2.1.2-x64-components.zip) 可选，联网时可在应用中按需安装。开发者可下载[双端源码](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/LiteSave-2.1.2-source.zip)。
 
-Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](release/README.md#校验)对照 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/SHA256SUMS.txt)检查文件。ARM64 真机仍待验证。此前 Android 13 纯软件模拟器出现 WebView 异常，详见[更名前的测试记录](docs/Android-1.3-QA.md)。
+Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](release/README.md#校验)对照 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.1.2/SHA256SUMS.txt)检查文件。ARM64 真机仍待验证。此前 Android 13 纯软件模拟器出现 WebView 异常，详见[更名前的测试记录](docs/Android-1.3-QA.md)。
 
 ## 手机端一览
 
@@ -31,7 +31,7 @@ Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](
 
 **只用手机**　普通安卓手机打开上方的 ARM64 APK 并按系统提示安装，已有版本可直接覆盖升级。打开轻存，粘贴分享文案或从其他应用分享链接，点「解析链接」，确认格式和画质后下载。下载无需电脑或 AI 密钥。独立总结在「我的 → 手机 AI 设置」配置。
 
-**连接电脑**　请先安装 Windows 2.1.1，或完整解压便携版后运行 `LiteSave.exe`。2.0.x 没有手机连接入口。
+**连接电脑**　请先安装 Windows 2.1.2，或完整解压便携版后运行 `LiteSave.exe`。2.0.x 没有手机连接入口。
 
 1. 手机和电脑接入同一可信局域网。电脑打开「设置 → 手机」，选择局域网 IPv4 地址，开启「手机连接」，点「生成配对码」。
 2. 手机点右上角「本机 → 连接电脑 → 扫描配对二维码」。也可以从相册识别，或粘贴电脑复制的完整配对码。
@@ -50,7 +50,7 @@ Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](
 
 ## Windows 开始使用
 
-![Windows 下载队列与批量删除入口，使用示例任务](docs/screenshots/windows-home.png)
+![Windows 全屏壁纸与下载队列，使用示例任务](docs/screenshots/windows-home.png)
 
 在 Windows 10 或 11 的 64 位电脑上，安装版和便携版任选其一。
 
@@ -64,6 +64,10 @@ Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](
 3. 本地转换可直接拖入视频、音频或字幕。切换到 **AI 总结** 可为已保存的素材生成笔记。
 
 宽窗口可切换[左右布局](docs/screenshots/windows-home.png)和[上下布局](docs/screenshots/windows-stack.png)。窄窗口自动调整。**设置 → 外观** 提供雾蓝、深色石墨、中英文字体和 12–18 px 字号。默认使用霞鹜 975 圆体与 Nunito。按 **Ctrl + L** 定位输入框，**Ctrl + 1 至 5** 切换工作区，**Ctrl + 逗号** 打开设置，**F1** 查看全部快捷键。
+
+**设置 → 壁纸** 可选内置图片或保存在本机的自定义图片。开启「全屏壁纸」后，左侧导航和右侧工作区可以分别调整模糊度、透明度，右侧卡片的底色也能单独调节。拖动时实时预览，点「保存设置」后，雾蓝与深色石墨分别保留参数。[查看壁纸设置](docs/screenshots/windows-wallpaper.png) · [深色效果](docs/screenshots/windows-graphite.png)
+
+便携版换目录后找不到原来的视频时，在「历史记录 → 找回下载」选择旧版轻存目录或下载文件夹。轻存会跳过重复路径，把该目录中的 MP4 和 MP3 加入已完成队列，原文件保留在原位置。
 
 需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。Windows 发行文件未经代码签名，可与对应版本的 `SHA256SUMS.txt` 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
 
@@ -160,7 +164,7 @@ npm.cmd run desktop
 
 制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。轻存主程序仍为 x64。使用安装包时无需额外安装开发工具。
 
-`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.1.1/`。打包不会收集用户工作目录。
+`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.1.2/`。打包不会收集用户工作目录。
 
 ```powershell
 .venv\Scripts\python.exe -B -X utf8 tools/build_runtime.py --tools-only

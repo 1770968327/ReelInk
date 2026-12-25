@@ -73,6 +73,7 @@ function mockDesktop(manifest) {
     transformCallback: () => 1,
     unregisterCallback() {},
     async invoke(command, args) {
+      if (command === 'plugin:window|is_maximized') return false
       if (command !== 'service') return 1
       if (args.action.startsWith('phone.')) {
         const op = args.action.slice(6)
@@ -166,6 +167,165 @@ async function exercise(width, height, scale) {
   assert.equal(await page.title(), '轻存 · LiteSave')
   assert.equal(await page.locator('.brand-text strong').textContent(), '轻存')
   assert.equal(await page.locator('.brand-text span').textContent(), 'LiteSave')
+  assert.equal(await page.locator('.sidebar').evaluate((el) => getComputedStyle(el).borderRightWidth), '0px')
+  assert.equal(await page.locator('.window-controls button').count(), 3)
+  assert.equal(await page.locator('.sidebar button[aria-label*="壁纸"]').count(), 0)
+  const scope = page.getByRole('switch', { name: '全屏壁纸' })
+  const canvas = page.locator('.wall-canvas')
+  const openWall = async () => {
+    await button('下载设置').click()
+    await button('壁纸').click()
+  }
+  const saveSettings = async () => {
+    await button('保存设置').click()
+    await page.getByRole('dialog').waitFor({ state: 'hidden' })
+  }
+  const checkWallpaperLayout = async () => {
+    const clipped = await page.evaluate(() =>
+      [
+        ...document.querySelectorAll(
+          '.prefs-tabs, .prefs-tabs button, .dialog-head, .wall-panel, .wall-grid, .wall-actions, .wall-optics, .wall-zone, .wall-optics label, .dialog-foot',
+        ),
+      ]
+        .filter((node) => node.clientWidth && node.scrollWidth > node.clientWidth + 1)
+        .map((node) => node.className || node.textContent),
+    )
+    assert.deepEqual(clipped, [], 'Wallpaper settings overflow at ' + width + 'px')
+  }
+  const captureWall = async (name) => {
+    if (!process.env.REELINK_SCREENSHOTS || (width !== 1180 && width !== 790)) return
+    await page.mouse.move(width - 165, 8)
+    await page.screenshot({
+      path: resolve(process.env.REELINK_SCREENSHOTS, name + '-' + width + '.png'),
+      scale: 'css',
+      animations: 'disabled',
+    })
+  }
+  if (width === 1180) {
+    await openWall()
+    assert.equal(await scope.isChecked(), false)
+    const chooser = page.waitForEvent('filechooser')
+    await button('添加自定义壁纸').click()
+    await (await chooser).setFiles(resolve(root, 'wallpapers/lake.webp'))
+    const custom = page.locator('.wall-grid [aria-pressed=true] img[src^="blob:"]')
+    await custom.evaluate((img) => img.decode())
+    const slider = (name) => page.getByRole('slider', { name, exact: true })
+    const blur = slider('左侧导航模糊度')
+    const transparency = slider('左侧导航透明度')
+    const workspaceBlur = slider('右侧工作区模糊度')
+    const workspaceTint = slider('右侧工作区透明度')
+    const card = slider('右侧卡片透明度')
+    const values = async () =>
+      Promise.all(
+        [blur, transparency, workspaceBlur, workspaceTint, card].map(async (c) =>
+          Number(await c.inputValue()),
+        ),
+      )
+    await slider('模糊度').press('Home')
+    await slider('透明度').press('End')
+    const glass = (layer = page.locator('.sidebar')) =>
+      layer.evaluate((node) => {
+        const computed = getComputedStyle(node, '::before')
+        return [computed.backdropFilter, computed.backgroundColor]
+      })
+    const [filter, tint] = await glass()
+    assert.match(filter, /blur\(0px\)/)
+    assert.match(tint, /, 0\)$/)
+    await scope.click()
+    const main = page.locator('main')
+    assert.deepEqual(await glass(), [filter, tint])
+    const initialRight = await glass(main)
+    await blur.press('End')
+    await transparency.press('Home')
+    assert.deepEqual(await glass(main), initialRight)
+    const left = await glass()
+    await workspaceBlur.press('Home')
+    await workspaceTint.press('End')
+    assert.deepEqual(await glass(main), [filter, tint])
+    assert.deepEqual(await glass(), left)
+    const cardSurfaces = () =>
+      page
+        .locator('main .editor, main .task-row')
+        .evaluateAll((nodes) =>
+          nodes.map((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).opacity]),
+        )
+    const opaqueDetails = () =>
+      page
+        .locator('main .editor label, main .task-row .clip-title, main .editor .primary-action')
+        .evaluateAll((nodes) => nodes.map((el) => [getComputedStyle(el).color, getComputedStyle(el).opacity]))
+    const textBefore = await opaqueDetails()
+    await card.press('Home')
+    const solid = await cardSurfaces()
+    assert(solid.length > 1)
+    await card.press('End')
+    const seeThrough = await cardSurfaces()
+    assert(
+      solid.every(
+        ([color, opacity], i) => color !== seeThrough[i][0] && opacity === '1' && seeThrough[i][1] === '1',
+      ),
+    )
+    assert.deepEqual(await opaqueDetails(), textBefore)
+    assert.deepEqual(await glass(), left)
+    assert.deepEqual(await glass(main), [filter, tint])
+    assert.deepEqual(await canvas.boundingBox(), { x: 0, y: 0, width, height })
+    assert.equal(
+      await page.locator('main').evaluate((node) => getComputedStyle(node).backgroundColor),
+      'rgba(0, 0, 0, 0)',
+    )
+    await checkWallpaperLayout()
+    await button('深色石墨').click()
+    await blur.press('Home')
+    await transparency.press('End')
+    await workspaceBlur.press('End')
+    await workspaceTint.press('Home')
+    await card.press('Home')
+    await saveSettings()
+    await page.reload()
+    await seeReady()
+    await openWall()
+    await custom.evaluate((img) => img.decode())
+    assert.equal(await scope.isChecked(), true)
+    assert.match(await canvas.evaluate((el) => el.style.backgroundImage), /blob:/)
+    assert.deepEqual(await values(), [0, 100, 64, 0, 0])
+    await button('恢复默认参数').click()
+    await button('雾蓝').click()
+    assert.deepEqual(await values(), [64, 0, 0, 100, 100])
+    await button('恢复默认参数').click()
+    await blur.press('PageUp')
+    await transparency.press('PageDown')
+    await workspaceBlur.press('Home')
+    await workspaceBlur.press('ArrowRight')
+    await workspaceTint.press('End')
+    for (let i = 0; i < 3; i++) await workspaceTint.press('PageDown')
+    await card.press('PageUp')
+    const saved = await values()
+    assert.deepEqual(saved.slice(1), [45, 1, 70, 26])
+    await captureWall('custom-panel')
+    await saveSettings()
+    await captureWall('full-mist')
+    await button('切换主题').click()
+    await captureWall('full-graphite')
+    await button('切换主题').click()
+    await openWall()
+    await button('移除自定义壁纸').click()
+    await scope.click()
+    await page.keyboard.press('Escape')
+    await page.getByRole('dialog').waitFor({ state: 'hidden' })
+    await openWall()
+    assert.equal(await scope.isChecked(), true)
+    await custom.evaluate((img) => img.decode())
+    assert.deepEqual(await values(), saved)
+    await button('移除自定义壁纸').click()
+    await page.locator('.wall-grid [aria-pressed=true] img[src$="forest.webp"]').waitFor()
+    await scope.click()
+    await button('恢复默认参数').click()
+    await saveSettings()
+    assert.equal(await canvas.count(), 0)
+    assert.equal(
+      await page.locator('main').evaluate((node) => getComputedStyle(node).backgroundColor),
+      'rgb(255, 255, 255)',
+    )
+  }
   await page.evaluate(() => document.fonts.ready)
   const checkLayoutTypography = async () => {
     if (!(await button('上下布局').isVisible())) return
@@ -226,6 +386,16 @@ async function exercise(width, height, scale) {
           .map((el) => el.className),
       )
       assert.deepEqual(clipped, [], name + ' ' + width + ' ' + clipped.join(','))
+      if (name === 'history') {
+        const overlap = await page.locator('.history-list .task-main').evaluateAll((rows) =>
+          rows.some((row) => {
+            const date = row.querySelector('.task-date').getBoundingClientRect()
+            const format = row.querySelector('.file-kind').getBoundingClientRect()
+            return format.width && date.right > format.left
+          }),
+        )
+        assert.equal(overlap, false, 'History timestamp overlaps format at ' + width + 'px')
+      }
     }
     const capture = async (suffix) => {
       if (process.env.REELINK_SCREENSHOTS && (width === 1180 || width === 790))
@@ -333,7 +503,7 @@ async function exercise(width, height, scale) {
           .map((e) => e.textContent)
         const overflow = [
           ...document.querySelectorAll(
-            'html,body,#root,.studio,.desk,.board-head,.dialog-body,.appearance-panel,.nav-link',
+            'html,body,#root,.studio,.desk,.board-head,.dialog-body,.appearance-panel,.nav-link,.window-bar,.quick-search,.prefs-tabs,.dialog-head,.source-heading',
           ),
         ].filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth + 1)
         return {
@@ -365,12 +535,29 @@ async function exercise(width, height, scale) {
       )
     }
   }
-  await button('保存设置').click()
-  await page.getByRole('dialog').waitFor({ state: 'hidden' })
+  await button('壁纸').click()
+  await button('星夜').click()
+  await scope.click()
+  await checkWallpaperLayout()
+  assert.equal(await page.getByRole('slider').count(), 5)
+  await captureWall('large-settings')
+  await saveSettings()
   await page.reload()
   await seeReady()
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'graphite')
   assert.equal(await page.locator('html').getAttribute('data-font-size'), '18')
+  assert.match(await canvas.evaluate((el) => el.style.backgroundImage), /stars.webp/)
+  await captureWall('large-full')
+  if (width === 790) {
+    await button('展开侧栏').click()
+    await page.locator('.sidebar[data-slim=false]').waitFor()
+    assert.equal(
+      await page.locator('.sidebar').evaluate((el) => getComputedStyle(el).backgroundImage),
+      await canvas.evaluate((el) => getComputedStyle(el).backgroundImage),
+    )
+    await captureWall('compact-expanded')
+    await button('收起侧栏').click()
+  }
   await button('下载设置').click()
   await button('组件').click()
   await page.getByText('yt-dlp 已预热').waitFor()

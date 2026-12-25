@@ -4,7 +4,7 @@ use crate::{engine::Stop, Core, Result};
 use rusqlite::{params, Connection, OptionalExtension};
 use serde_json::{json, Value};
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     path::Path,
     sync::{atomic::Ordering, Arc},
     thread,
@@ -141,6 +141,28 @@ impl Queue {
         self.settings = settings.clone();
         Ok(self.settings.clone())
     }
+    pub fn recover(&mut self, files: Vec<Value>) -> Result<Value> {
+        // A download may already be known under its original site and signature.
+        let mut known: HashSet<_> = self
+            .rows
+            .iter()
+            .filter_map(|row| row["path"].as_str())
+            .map(str::to_lowercase)
+            .collect();
+        let count = files.len();
+        let jobs: Vec<_> = files
+            .into_iter()
+            .filter_map(|item| {
+                let path = item["path"].as_str()?.to_lowercase();
+                known
+                    .insert(path.clone())
+                    .then(|| json!({"signature":format!("saved:{path}"),"item":item}))
+            })
+            .collect();
+        let result = self.add(&json!({"jobs":jobs}))?;
+        let added = result["added"].as_array().ok_or(DB)?.len();
+        Ok(json!({"added":added, "skipped":count-added}))
+    }
     pub fn add(&mut self, plan: &Value) -> Result<Value> {
         let tx = db(self.conn.transaction())?;
         let (mut added, mut duplicates, mut matched) = (vec![], vec![], vec![]);
@@ -207,7 +229,7 @@ impl Queue {
                 ("resume", "paused") => "queued",
                 ("cancel", "running" | "queued" | "paused") => "cancelled",
                 ("retry", "failed" | "cancelled" | "completed")
-                    if status != "completed" || !exists(old) =>
+                    if old["platform"] != "saved" && (status != "completed" || !exists(old)) =>
                 {
                     let sig = db(tx.query_row(
                         "SELECT signature FROM tasks WHERE id=?",
@@ -259,7 +281,7 @@ impl Queue {
             let row = self.rows.remove(index);
             if let Some(run) = self.active.get_mut(id(&row)) {
                 run.forget = true
-            } else {
+            } else if row["platform"] != "saved" {
                 cleanup.push(row)
             }
         }

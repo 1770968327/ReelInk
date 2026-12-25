@@ -60,6 +60,7 @@ def collect():
         "node_modules/@tauri-apps/plugin-dialog/LICENSE.spdx": "Tauri-dialog.spdx",
         "node_modules/@tauri-apps/plugin-clipboard-manager/LICENSE.spdx": "Tauri-clipboard.spdx",
         "public/reelink/assets/icons/icons-credits.json": "Brand-icons.json",
+        "public/reelink/wallpapers/sources.md": "Wallpapers-Unsplash.md",
         "node_modules/lucide-react/LICENSE": "Lucide-ISC.txt",
         "src-tauri/runtime/LICENSE.txt": "Python.txt",
     }

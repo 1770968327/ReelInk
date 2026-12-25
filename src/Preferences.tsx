@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { defaults as appearanceDefaults, useAppearancePreview } from './typography'
 import { AppearancePanel } from './Appearance'
+import { WallpaperPanel, useWallpaper } from './Wallpapers'
 import { BrandIcon } from './Brand'
 import { PhonePanel } from './Phone'
 import { Components } from './Components'
-import { Package, Palette, SlidersHorizontal, Smartphone } from 'lucide-react'
+import { Image, Package, Palette, SlidersHorizontal, Smartphone } from 'lucide-react'
 import {
   basename,
   defaults,
@@ -160,8 +161,10 @@ function Engine({ initial, reload }: { initial: Versions; reload: () => Promise<
   )
 }
 
+export type PreferenceTab = 'download' | 'appearance' | 'parts' | 'phone' | 'wallpaper'
+
 export function Preferences({
-  partsFirst,
+  initialTab = 'download',
   indicate,
   settings,
   cookie,
@@ -171,7 +174,7 @@ export function Preferences({
   refresh,
   ai,
 }: {
-  partsFirst?: boolean
+  initialTab?: PreferenceTab
   indicate: (on: boolean) => void
   settings: Settings
   cookie: string
@@ -183,8 +186,12 @@ export function Preferences({
 }) {
   const [info, about] = useState(false)
   const look = useAppearancePreview()
-  const [tab, customize] = useState(partsFirst ? 'parts' : 'download')
+  const wall = useWallpaper()
+  const [processing, setProcessing] = useState(false)
+  useLayoutEffect(() => wall.discard, [wall.discard])
+  const [tab, customize] = useState<PreferenceTab>(initialTab)
   const appearance = tab === 'appearance'
+  const wallpaper = tab === 'wallpaper'
   const [startingSettings] = useState(settings)
   const [draft, set] = useState(settings)
   const [file, choose] = useState(cookie)
@@ -195,6 +202,7 @@ export function Preferences({
     work(true)
     try {
       if (draft !== startingSettings || cookie !== file) await save(draft, file)
+      await wall.commit()
       look.commit()
       close()
     } catch (e) {
@@ -215,7 +223,7 @@ export function Preferences({
   return (
     <Dialog
       title="设置"
-      close={close}
+      close={() => !pending && close()}
       large
       headingActions={
         <div className="prefs-tabs" role="group" aria-label="设置页面">
@@ -235,6 +243,10 @@ export function Preferences({
             <Smartphone size={15} aria-hidden="true" />
             手机
           </button>
+          <button type="button" aria-pressed={wallpaper} onClick={() => customize('wallpaper')}>
+            <Image size={15} aria-hidden="true" />
+            壁纸
+          </button>
         </div>
       }
     >
@@ -244,6 +256,8 @@ export function Preferences({
         <Components />
       ) : appearance ? (
         <AppearancePanel value={look.draft} change={look.preview} disabled={pending} />
+      ) : wallpaper ? (
+        <WallpaperPanel theme={look.preview} busy={processing || pending} processing={setProcessing} />
       ) : (
         <div className="prefs settings-scroll">
           <MediaFields
@@ -320,6 +334,10 @@ export function Preferences({
       <div className="dialog-foot">
         {tab === 'phone' || tab === 'parts' ? (
           <span className="reset part-tip">{tab === 'phone' ? '连接操作即时生效' : '组件操作即时生效'}</span>
+        ) : wallpaper ? (
+          <button type="button" className="text-button reset" onClick={() => wall.adjust()}>
+            恢复默认参数
+          </button>
         ) : (
           <button
             type="button"
@@ -335,10 +353,10 @@ export function Preferences({
             {appearance ? '恢复默认外观' : '恢复默认选项'}
           </button>
         )}
-        <button type="button" className="btn btn--secondary" onClick={close}>
+        <button type="button" className="btn btn--secondary" disabled={pending} onClick={close}>
           取消
         </button>
-        <button type="button" className="btn btn--primary" disabled={pending} onClick={submit}>
+        <button type="button" className="btn btn--primary" disabled={pending || processing} onClick={submit}>
           保存设置
         </button>
       </div>
@@ -354,7 +372,7 @@ function About({ close }: { close: () => void }) {
           <BrandIcon />
           <strong className="signature">轻存</strong>
           <strong>LiteSave</strong>
-          <span>2.1.1 · Windows x64</span>
+          <span>2.1.2 · Windows x64</span>
         </div>
         <p>
           只下载你有权保存的内容，并遵守平台规则。程序会排除明确标注带水印的视频源，无法判断每一帧中的水印，也不会擦除作者署名。

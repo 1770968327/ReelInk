@@ -131,6 +131,25 @@ def run(folder, root, online_speech):
         assert result["removed"] == 1 and result["files"] == 1 and not target.exists(), result
         assert audio.is_file() and out.is_file() and not rpc("state")["items"]
         print("PASS recycle converted file, preserve source and unrelated output")
+        previous = folder / "旧版轻存"
+        media = previous / "downloads"
+        media.mkdir(parents=True)
+        (previous / "portable.flag").touch()
+        (media / "empty.mp4").touch()
+        (media / "ignore.txt").write_text("ignored")
+        (media / "nested.mp4").mkdir()
+        old = media / "音频.MP3"
+        old.write_bytes(out.read_bytes())
+        rejected(rpc, "recoverDownloads", folder=".")
+        assert rpc("recoverDownloads", folder=str(previous)) == {"added": 1, "skipped": 0}
+        assert rpc("recoverDownloads", folder=str(media)) == {"added": 0, "skipped": 1}
+    with Client(root, data) as rpc:
+        [found] = rpc("state")["items"]
+        assert found["platform"] == "saved" and found["status"] == "completed"
+        assert rpc("exists", id=found["id"]) and Path(found["path"]).samefile(old)
+        result = rpc("removeTasks", ids=[found["id"]], deleteFiles=True)
+        assert result["removed"] == 1 and result["files"] == 0 and old.read_bytes() == out.read_bytes()
+        print("PASS recover existing downloads, deduplicate across restarts and retain originals")
 
 
 if __name__ == "__main__":
