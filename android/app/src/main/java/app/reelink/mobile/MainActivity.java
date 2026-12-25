@@ -27,10 +27,10 @@ public final class MainActivity extends Activity {
     private boolean ready=false;
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final Runnable loading=()->{
-        if (web!=null && !ready) panel("正在打开影墨",null,false);
+        if (web!=null && !ready) panel("正在打开轻存",null,false);
     };
     private final Runnable stalled=()->{
-        if (web!=null && !ready) panel("界面加载较慢","可以继续等待，或重新加载影墨。",true);
+        if (web!=null && !ready) panel("界面加载较慢","可以继续等待，或重新加载轻存。",true);
     };
     private String incoming="", picker="";
     private int picking;
@@ -280,7 +280,7 @@ public final class MainActivity extends Activity {
                     answer(key,text==null?"":text.toString());
                     return;
                 }
-                case "copy": getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("影墨",p.optString("text")));answer(key,true);return;
+                case "copy": getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("轻存",p.optString("text")));answer(key,true);return;
                 case "pc.image": pickFile(key,QR_FILE);return;
                 case "pc.scan": {
                     if(!picker.isEmpty())throw new IllegalStateException("已有扫码或文件选择窗口。");

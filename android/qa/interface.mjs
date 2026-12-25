@@ -42,7 +42,7 @@ function install(version) {
     status: 'completed',
     format: 'mp4',
     quality: '1080',
-    files: [{ name: '影像笔记.mp4', size: 31288911, type: 'video/mp4', location: 'Movies/ReelInk' }],
+    files: [{ name: '影像笔记.mp4', size: 31288911, type: 'video/mp4', location: 'Movies/LiteSave' }],
   }
   const state = {
     build: { engine: '2026.12.12', version, arch: 'arm64-v8a' },
@@ -138,7 +138,7 @@ function install(version) {
           reply = note
           break
         case 'pc.export':
-          reply = 'Download/ReelInk'
+          reply = 'Download/LiteSave'
           break
         case 'pc.ai.search':
           reply = ['d-note']
@@ -161,7 +161,7 @@ function install(version) {
           break
         case 'pc.state':
           reply = {
-            version: '2.1.0',
+            version: '2.1.1',
             allowed: !!(data.ai && window.granted),
             ...(data.ai && window.granted ? permissions : {}),
             items: [
@@ -221,7 +221,7 @@ function install(version) {
           reply = note
           break
         case 'note.export':
-          reply = 'Download/ReelInk'
+          reply = 'Download/LiteSave'
           break
         case 'paste':
           reply = demo.url
@@ -324,6 +324,9 @@ async function test(width, height) {
   }
   try {
     await page.getByText('解析链接', { exact: true }).waitFor()
+    assert.equal(await page.title(), '轻存 · LiteSave')
+    assert.equal(await page.locator('.brand b').textContent(), '轻存')
+    assert.equal(await page.locator('.brand span').textContent(), 'LiteSave')
     if (width === 320) {
       assert.ok(await page.evaluate(() => document.documentElement.classList.contains('low-power')))
     }
@@ -421,7 +424,9 @@ async function test(width, height) {
     const devices = () => page.getByRole('button', { name: '切换设备' }).click()
     const remoteNav = async (s) =>
       page.getByRole('navigation', { name: '电脑导航' }).getByText(s, { exact: true }).click()
+    await nav('下载')
     await devices()
+    await shot('device')
     await tap('连接电脑')
     await shot('pair')
     await tap('扫描配对二维码')

@@ -58,10 +58,10 @@ final class CheckAI implements AutoCloseable {
             }else if(body.contains("citations")){
                 questions++;
                 if(body.contains("PRIVATE_MEMO_CANARY"))throw new AssertionError("memo disclosure");
-                note=obj("answer","影墨测试答复","citations",new JSONArray().put("R1"));
+                note=obj("answer","轻存测试答复","citations",new JSONArray().put("R1"));
             }else{
                 text++;
-                note=obj("title","影墨验收笔记","summary","从文字生成笔记","points",new JSONArray().put("已提取"),
+                note=obj("title","轻存验收笔记","summary","从文字生成笔记","points",new JSONArray().put("已提取"),
                     "tags",new JSONArray().put("测试"),"chapters",new JSONArray().put(obj("ref","T1","title","第一章","body","记录")));
             }
             if(headers.startsWith("POST /v1/responses"))reply=obj("output_text",note.toString());
@@ -175,13 +175,13 @@ final class CheckAI implements AutoCloseable {
             if(!"ink-fixture".equals(models.getString(0)))throw new AssertionError(models);
             put(stored,"kind","responses");
             test.report("responses",app.analysis.config("ai.test",stored));
-            JSONObject task=finished(app,obj("kind","summary","text","验收视频文字。影墨测试答复。","options",opts));
+            JSONObject task=finished(app,obj("kind","summary","text","验收视频文字。轻存测试答复。","options",opts));
             String key=task.getString("id");
             JSONObject note=app.notes.get(key);
             if(!"从文字生成笔记".equals(note.getString("summary")))throw new AssertionError(note);
             app.notes.edit(obj("id",key,"favorite",true,"memo","PRIVATE_MEMO_CANARY"));
             if(app.notes.list("PRIVATE_MEMO_CANARY").length()<1)throw new AssertionError("search");
-            JSONObject response=app.analysis.ask(obj("id",key,"question","影墨的答复是什么？"));
+            JSONObject response=app.analysis.ask(obj("id",key,"question","轻存的答复是什么？"));
             if(!response.getJSONArray("chat").getJSONObject(1).getString("content").contains("测试答复"))throw new AssertionError(response);
             test.report("knowledge","edit / favorite / search / ask OK");
             if(error!=null||questions!=1||text<2)throw new AssertionError(error);

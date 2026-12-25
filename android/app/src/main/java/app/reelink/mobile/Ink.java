@@ -223,7 +223,7 @@ public final class Ink extends Application {
         try { startForegroundService(new Intent(this, Jobs.class)); }
         catch (RuntimeException e) {
             for(JSONObject t:all.values()) if ("queued".equals(t.optString("status"))) mark(t,"paused","请回到应用后继续");
-            throw new IllegalStateException("请回到影墨窗口后再继续任务。");
+            throw new IllegalStateException("请回到轻存窗口后再继续任务。");
         }
     }
     synchronized void act(String key, String op) {

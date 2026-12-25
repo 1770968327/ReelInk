@@ -187,7 +187,7 @@ export function Extras({
       <p className="hint">
         {remote
           ? '成品保存在电脑的下载目录。完成后可以在手机的电脑队列里选择接收。'
-          : '视频和字幕保存在 Movies/ReelInk，音频保存在 Music/ReelInk，封面在 Pictures/ReelInk。'}
+          : '视频和字幕保存在 Movies/LiteSave，音频保存在 Music/LiteSave，封面在 Pictures/LiteSave。'}
       </p>
     </Sheet>
   )

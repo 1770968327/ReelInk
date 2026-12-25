@@ -98,7 +98,7 @@ def normalize(doc):
     options = {
         "profile": "",
         "model": "手机笔记",
-        "provider": "影墨 Android",
+        "provider": "轻存 Android",
         "mode": "subtitle",
         "vision": False,
         "style": doc["style"] if doc.get("style") in CHOICES["style"] else "notes",
@@ -108,7 +108,7 @@ def normalize(doc):
         "id": ident,
         "options": options,
         "title": title,
-        "sourceTitle": "来自影墨 Android",
+        "sourceTitle": "来自轻存 Android",
         "taskId": "",
         "platform": "local",
         "path": "",

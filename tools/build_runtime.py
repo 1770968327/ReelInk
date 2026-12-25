@@ -73,7 +73,7 @@ def cached_asset(name, url, expected):
             raise RuntimeError(f"SHA-256 mismatch for {name}")
         return archive
     version = json.loads((ROOT / "package.json").read_text("utf8"))["version"]
-    pack = ROOT / "release" / version / "offline" / f"ReelInk-{version}-x64-components.zip"
+    pack = ROOT / "release" / version / "offline" / f"LiteSave-{version}-x64-components.zip"
     from tempfile import TemporaryDirectory
 
     with TemporaryDirectory(dir=CACHE) as work:

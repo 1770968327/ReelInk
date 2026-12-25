@@ -1,4 +1,4 @@
-"""Build a signed ReelInk APK with JDK 17 and Google's official Android SDK tools.
+"""Build a signed LiteSave APK with JDK 17 and Google's official Android SDK tools.
 
 The staging tree is generated in .build/android. No developer files, account
 data, desktop runtime or private signing keys are scanned for packaging.
@@ -353,13 +353,13 @@ def build(archs, qa=False, web=True):
                             z.write(dist.locate_file(part), f"assets/licenses/{package}-{part.name}.txt")
             aligned = stage / "aligned.apk"
             run(tool(TOOLS, "zipalign"), "-f", "-P", "16", "4", app, aligned)
-            apk = stage / f"ReelInk-Android-{VERSION}-{abi}{'-QA' if qa else ''}.apk"
+            apk = stage / f"LiteSave-Android-{VERSION}-{abi}{'-QA' if qa else ''}.apk"
             sign(aligned, apk)
             run(tool(TOOLS, "zipalign"), "-c", "-P", "16", "4", apk)
             final = dest / apk.name
             apk.replace(final)
             print(f"{final} ({final.stat().st_size / 2**20:.2f} MiB)")
-    outputs = sorted(dest.glob(f"ReelInk-Android-{VERSION}-*.apk"))
+    outputs = sorted(dest.glob(f"LiteSave-Android-{VERSION}-*.apk"))
     (dest / "SHA256SUMS.txt").write_text("".join(f"{digest(f)}  {f.name}\n" for f in outputs), encoding="ascii")
 
 

@@ -89,7 +89,7 @@ window.inkMessage = (msg) => {
 
 export function call<T = unknown>(action: string, data: object = {}): Promise<T> {
   return new Promise((resolve, reject) => {
-    if (!window.ReelInk) return reject(new Error('请在影墨 Android 应用内使用。'))
+    if (!window.ReelInk) return reject(new Error('请在轻存 Android 应用内使用。'))
     const id = String(++counter)
     const raw = JSON.stringify({ id, action, data })
     if (raw.length > 1900000) return reject(new Error('内容过长，请分批处理。'))

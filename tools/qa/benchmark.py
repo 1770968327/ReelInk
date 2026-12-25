@@ -98,9 +98,9 @@ def measure(args, temp):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     version = json.loads((ROOT / "package.json").read_text("utf8"))["version"]
-    cli.add_argument("--runtime", type=Path, default=ROOT / "release" / version / "portable/ReelInk/runtime")
+    cli.add_argument("--runtime", type=Path, default=ROOT / "release" / version / "portable/LiteSave/runtime")
     cli.add_argument("--json", type=Path)
     cli.add_argument("--repeat", type=int, default=5)
     cli.add_argument("--online", action="store_true")
-    with tempfile.TemporaryDirectory(prefix="ReelInk-Bench-") as folder:
+    with tempfile.TemporaryDirectory(prefix="LiteSave-Bench-") as folder:
         measure(cli.parse_args(), Path(folder))

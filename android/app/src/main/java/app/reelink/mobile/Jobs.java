@@ -32,7 +32,7 @@ public final class Jobs extends Service {
         String title=job==null?"准备处理任务":job.optString("title");
         if (title.startsWith("http")) title="视频下载";
         int percent=job==null?0:job.optInt("progress");
-        String stage=job==null?"影墨":job.optString("stage");
+        String stage=job==null?"轻存":job.optString("stage");
         Notification.Builder b=new Notification.Builder(this,CHANNEL)
             .setSmallIcon(R.drawable.notice).setContentTitle(title).setContentIntent(open)
             .setContentText(stage+(percent>0?" · "+percent+"%":""))

@@ -67,7 +67,7 @@ export function RemoteAI(props: Props) {
           <Empty
             icon={ShieldCheck}
             title="等待电脑授权"
-            body="请在电脑影墨「设置 → 手机」中找到这台设备，点击「开启 AI」并确认授权。"
+            body="请在电脑轻存「设置 → 手机」中找到这台设备，点击「开启 AI」并确认授权。"
           />
           <p className="hint">开启后可以使用电脑的 AI 连接、阅读和编辑知识库。密钥保留在电脑上。</p>
           <button className="primary" disabled={!props.online} onClick={props.refresh}>

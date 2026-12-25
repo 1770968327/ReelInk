@@ -1,19 +1,21 @@
-# 影墨 · ReelInk
+# 轻存 · LiteSave
 
 在手机上收到视频链接，可以直接下载，也可以交给电脑处理。完成后，把视频或 AI 笔记带回手机。
 
 支持 YouTube、X、抖音、哔哩哔哩和部分公开网页。下载、转换、任务记录和知识库都能在本机使用。AI 总结按需启用，服务由你选择。
 
-**[下载双端合包](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Windows-2.1.0-Android-1.3.0.zip)**　·　**[安装与配对图文教程](docs/Pairing.md)**　·　[全部发行文件](https://github.com/1770968327/ReelInk/releases/tag/v2.1.0)　·　[MIT 许可](LICENSE)
+**影墨 ReelInk 现已更名为轻存 LiteSave。** 原仓库地址和历史版本保留。安卓请直接覆盖安装，电脑请先退出旧版并备份数据。[升级注意事项](docs/Pairing.md#1-安装应用)
+
+**[下载双端合包](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-Windows-2.1.1-Android-1.3.1.zip)**　·　**[安装与配对图文教程](docs/Pairing.md)**　·　[全部发行文件](https://github.com/1770968327/ReelInk/releases/tag/v2.1.1)　·　[MIT 许可](LICENSE)
 
 | 设备 | 推荐下载 | 其他选择 |
 | --- | --- | --- |
-| Android 10 及以上，64 位 | **[Android 1.3.0 手机 APK](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Android-1.3.0-arm64-v8a.apk)** · 58.49 MiB | [x86_64 模拟器或平板](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Android-1.3.0-x86_64.apk) |
-| Windows 10 / 11，x64 | **[Windows 2.1.0 安装版](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-setup.exe)** · 31.07 MiB | [免安装便携版](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-portable.zip) · 40.27 MiB |
+| Android 10 及以上，64 位 | **[Android 1.3.1 手机 APK](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-Android-1.3.1-arm64-v8a.apk)** · 58.49 MiB | [x86_64 模拟器或平板](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-Android-1.3.1-x86_64.apk) |
+| Windows 10 / 11，x64 | **[Windows 2.1.1 安装版](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-x64-setup.exe)** · 31.08 MiB | [免安装便携版](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-x64-portable.zip) · 40.27 MiB |
 
-双端合包内有 **ARM64 APK、Windows 安装程序和离线图文教程**。只用一台设备，下载对应的单个文件即可。Windows 的 [离线组件](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-components.zip) 可选，联网时可在应用中按需安装。开发者可下载[双端源码](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-source.zip)。
+双端合包内有 **ARM64 APK、Windows 安装程序和离线图文教程**。只用一台设备，下载对应的单个文件即可。Windows 的 [离线组件](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-x64-components.zip) 可选，联网时可在应用中按需安装。开发者可下载[双端源码](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/LiteSave-2.1.1-source.zip)。
 
-Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](release/README.md#校验)对照 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/SHA256SUMS.txt)检查文件。本次在 Android 11 模拟器跑通了完整流程。Android 13 纯软件模拟器遇到 WebView 异常，ARM64 真机仍待验证。详见[测试记录与验证范围](docs/Android-1.3-QA.md)。
+Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](release/README.md#校验)对照 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.1.1/SHA256SUMS.txt)检查文件。ARM64 真机仍待验证。此前 Android 13 纯软件模拟器出现 WebView 异常，详见[更名前的测试记录](docs/Android-1.3-QA.md)。
 
 ## 手机端一览
 
@@ -23,13 +25,13 @@ Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](
   <img src="docs/screenshots/android-reader.png" width="31%" alt="在手机上阅读电脑笔记、追问并保存离线副本"/>
 </p>
 
-从左到右为本机下载、调用电脑 AI、阅读笔记。截图使用示例数据。[查看后台下载和升级实测截图](docs/Android-1.3-QA.md#模拟器截图)
+从左到右为本机下载、调用电脑 AI、阅读笔记。截图使用示例数据。点击右上角即可切换本机和电脑。
 
 ## 安装与配对
 
-**只用手机**　普通安卓手机打开上方的 ARM64 APK 并按系统提示安装，已有版本可直接覆盖升级。打开影墨，粘贴分享文案或从其他应用分享链接，点「解析链接」，确认格式和画质后下载。下载无需电脑或 AI 密钥。独立总结在「我的 → 手机 AI 设置」配置。
+**只用手机**　普通安卓手机打开上方的 ARM64 APK 并按系统提示安装，已有版本可直接覆盖升级。打开轻存，粘贴分享文案或从其他应用分享链接，点「解析链接」，确认格式和画质后下载。下载无需电脑或 AI 密钥。独立总结在「我的 → 手机 AI 设置」配置。
 
-**连接电脑**　请先安装 Windows 2.1.0，或完整解压便携版后运行 `ReelInk.exe`。2.0.x 没有手机连接入口。
+**连接电脑**　请先安装 Windows 2.1.1，或完整解压便携版后运行 `LiteSave.exe`。2.0.x 没有手机连接入口。
 
 1. 手机和电脑接入同一可信局域网。电脑打开「设置 → 手机」，选择局域网 IPv4 地址，开启「手机连接」，点「生成配对码」。
 2. 手机点右上角「本机 → 连接电脑 → 扫描配对二维码」。也可以从相册识别，或粘贴电脑复制的完整配对码。
@@ -39,29 +41,29 @@ Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](
 <p align="center">
   <img src="docs/screenshots/android-device.png" width="31%" alt="第一步，点右上角本机，选择连接电脑"/>
   <img src="docs/screenshots/android-pair.png" width="31%" alt="第二步，扫码、从相册识别或粘贴完整配对码"/>
-  <img src="docs/screenshots/android-paired.png" width="31%" alt="第三步，电脑确认后显示已连接，主按钮变为在电脑上解析"/>
+  <img src="docs/screenshots/android-connected.png" width="31%" alt="第三步，电脑确认后显示已连接，主按钮变为在电脑上解析"/>
 </p>
 
 右上角可切回「本机」。电脑模式的文件默认保存在电脑，在手机「电脑历史」打开已完成的任务，点「保存到手机」。退出电脑端后连接会关闭，下次需手动开启，已配对设备会保留。
 
-[查看电脑端逐步截图、授权与连接排查](docs/Pairing.md) · [Android 使用与构建](android/README.md) · [Windows 使用说明](docs/使用说明.txt) · [发行文件](release/README.md) · [笔记 PDF 示例](docs/examples/影墨笔记示例.pdf)
+[查看电脑端逐步截图、授权与连接排查](docs/Pairing.md) · [Android 使用与构建](android/README.md) · [Windows 使用说明](docs/使用说明.txt) · [发行文件](release/README.md) · [文件互传预览](docs/screenshots/android-transfer.png)
 
 ## Windows 开始使用
 
-![Windows 下载队列与批量删除入口，使用示例任务](docs/screenshots/2.0.1-队列.png)
+![Windows 下载队列与批量删除入口，使用示例任务](docs/screenshots/windows-home.png)
 
 在 Windows 10 或 11 的 64 位电脑上，安装版和便携版任选其一。
 
-- **安装版**　双击相应版本的 `ReelInk-版本号-x64-setup.exe`，按向导安装到当前用户账户。完成时可选择创建桌面快捷方式并启动影墨。
-- **便携版**　完整解压到可写目录，双击 `ReelInk.exe`。请保留同级的 `runtime` 和 `portable.flag`。便携版升级前请先阅读[数据与备份](#数据与备份)。
+- **安装版**　双击相应版本的 `LiteSave-版本号-x64-setup.exe`，按向导安装到当前用户账户。完成时可选择创建桌面快捷方式并启动轻存。
+- **便携版**　完整解压到可写目录，双击 `LiteSave.exe`。请保留同级的 `runtime` 和 `portable.flag`。便携版升级前请先阅读[数据与备份](#数据与备份)。
 
-[安装向导预览](docs/screenshots/2.0-安装向导.png) · [选择安装位置](docs/screenshots/2.0-安装位置.png)
+[安装向导预览](docs/screenshots/windows-welcome.png) · [选择安装位置](docs/screenshots/windows-directory.png)
 
 1. 粘贴链接、分享文本、BV 或 av 号。多条可换行输入。选择画质、格式和保存位置，按 **Ctrl + Enter**。
 2. 在预览列表勾选目标，点 **开始下载**。完成后在任务菜单选择 **抽查画面**，或从 **历史记录** 打开文件。
 3. 本地转换可直接拖入视频、音频或字幕。切换到 **AI 总结** 可为已保存的素材生成笔记。
 
-宽窗口可切换[左右布局](docs/screenshots/影墨左右布局.png)和[上下布局](docs/screenshots/影墨上下布局.png)。窄窗口自动调整。**设置 → 外观** 提供雾蓝、深色石墨、中英文字体和 12–18 px 字号。默认使用霞鹜 975 圆体与 Nunito。按 **Ctrl + L** 定位输入框，**Ctrl + 1 至 5** 切换工作区，**Ctrl + 逗号** 打开设置，**F1** 查看全部快捷键。
+宽窗口可切换[左右布局](docs/screenshots/windows-home.png)和[上下布局](docs/screenshots/windows-stack.png)。窄窗口自动调整。**设置 → 外观** 提供雾蓝、深色石墨、中英文字体和 12–18 px 字号。默认使用霞鹜 975 圆体与 Nunito。按 **Ctrl + L** 定位输入框，**Ctrl + 1 至 5** 切换工作区，**Ctrl + 逗号** 打开设置，**F1** 查看全部快捷键。
 
 需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。Windows 发行文件未经代码签名，可与对应版本的 `SHA256SUMS.txt` 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
 
@@ -82,17 +84,17 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 - **离线安装**　解压对应版本的组件合集，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
 - **释放空间**　移除组件只清理对应安装文件。用户媒体、历史和笔记会保留。全部装齐约占 530 MiB，精简主要体现在首次安装和只用部分功能时。
 
-![组件管理页，进度和队列为演示数据](docs/screenshots/2.0-组件.png)
+![组件管理页，进度和队列为演示数据](docs/screenshots/windows-components.png)
 
 ## 批量删除
 
 在 **下载队列、转换队列或历史记录** 点 **批量删除**，勾选记录或点 **全选**，再点 **删除** 确认。全选只包含当前筛选结果中已完成、失败或已取消的任务，包含暂未展开的行。切换筛选条件会清除选择。**清空历史** 会处理所有来源的已结束任务。
 
-默认只删除记录，队列和历史会同步更新。勾选 [**同时删除本地文件**](docs/screenshots/2.0.1-删除确认.png) 后，影墨会把对应的导出文件、封面和字幕移入 Windows 回收站。转换源文件和 AI 笔记保留。移走媒体后，笔记可能无法播放原视频。发生文件冲突或无法回收时，相关记录会保留并显示提示。
+默认只删除记录，队列和历史会同步更新。勾选 [**同时删除本地文件**](docs/screenshots/windows-remove.png) 后，轻存会把对应的导出文件、封面和字幕移入 Windows 回收站。转换源文件和 AI 笔记保留。移走媒体后，笔记可能无法播放原视频。发生文件冲突或无法回收时，相关记录会保留并显示提示。
 
 ## 数据与备份
 
-便携版使用主程序旁的 `data` 和 `downloads`，安装版将设置与记录存放在 `%LOCALAPPDATA%\app.videodw.desktop`，默认媒体目录为 Windows 下载目录下的 ReelInk。更新前请先完成或暂停任务、退出程序并备份数据。媒体使用绝对路径。请保留自选保存目录、素材与字幕，避免合并或覆盖数据库。密钥依赖当前 Windows 用户。分享时请选择 packages 下的干净发行文件。
+便携版使用主程序旁的 `data` 和 `downloads`，安装版将设置与记录存放在 `%LOCALAPPDATA%\app.videodw.desktop`，默认媒体目录为 Windows 下载目录下的 LiteSave。更新前请先完成或暂停任务、退出程序并备份数据。媒体使用绝对路径。请保留自选保存目录、素材与字幕，避免合并或覆盖数据库。密钥依赖当前 Windows 用户。分享时请选择 packages 下的干净发行文件。
 
 ## 用自己的 AI 服务总结视频
 
@@ -137,9 +139,9 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 ## 许可与反馈
 
-影墨自有代码采用 [MIT 许可证](LICENSE)。第三方组件、字体、品牌图标与示例图片沿用各自的许可，出处和相关文本见 [Windows 许可](licenses/NOTICE.txt) 和 [Android 许可](android/NOTICE.md)。请仅下载有权保存的内容。
+轻存自有代码采用 [MIT 许可证](LICENSE)。第三方组件、字体、品牌图标与示例图片沿用各自的许可，出处和相关文本见 [Windows 许可](licenses/NOTICE.txt) 和 [Android 许可](android/NOTICE.md)。请仅下载有权保存的内容。
 
-遇到问题时可[提交 Issue](https://github.com/1770968327/ReelInk/issues)，附上 Android 或 Windows 系统版本、影墨版本、复现步骤和脱敏的错误提示。请勿上传个人下载记录、Cookie、AI 密钥、数据库或整个便携目录。
+遇到问题时可[提交 Issue](https://github.com/1770968327/ReelInk/issues)，附上 Android 或 Windows 系统版本、轻存版本、复现步骤和脱敏的错误提示。请勿上传个人下载记录、Cookie、AI 密钥、数据库或整个便携目录。
 
 ## 开发和验收
 
@@ -156,9 +158,9 @@ cargo fetch --locked --manifest-path src-tauri/Cargo.toml
 npm.cmd run desktop
 ```
 
-制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。影墨主程序仍为 x64。使用安装包时无需额外安装开发工具。
+制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。轻存主程序仍为 x64。使用安装包时无需额外安装开发工具。
 
-`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.1.0/`。打包不会收集用户工作目录。
+`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.1.1/`。打包不会收集用户工作目录。
 
 ```powershell
 .venv\Scripts\python.exe -B -X utf8 tools/build_runtime.py --tools-only
@@ -175,4 +177,4 @@ npm.cmd run release
 .venv\Scripts\python.exe -B -X utf8 tools/qa/verify_native.py
 ```
 
-界面测试需要 Edge 或 Chrome，可用 `CHROMIUM_PATH` 指定浏览器。网络回归和当前版测速为可选项，命令、测试边界与原始结果见[验收报告](docs/验收报告-2.0.md)。
+界面测试需要 Edge 或 Chrome，可用 `CHROMIUM_PATH` 指定浏览器。网络回归和测速为可选项，命令和历史结果见[Windows 2.0 验收报告](docs/验收报告-2.0.md)。

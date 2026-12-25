@@ -29,7 +29,7 @@ final class Media {
     }
     static String safeName(String name) {
         String clean=name.replaceAll("[\\p{Cntrl}\\\\/:*?\"<>|\\p{Cf}]","_").trim();
-        if (clean.length()==0 || clean.startsWith(".")) clean="影墨"+clean;
+        if (clean.length()==0 || clean.startsWith(".")) clean="轻存"+clean;
         String ext=extension(clean);
         int end=clean.lastIndexOf('.');
         String base=end>0?clean.substring(0,end):clean;
@@ -69,7 +69,7 @@ final class Media {
         ContentValues row=new ContentValues();
         row.put(MediaStore.MediaColumns.DISPLAY_NAME,name);
         row.put(MediaStore.MediaColumns.MIME_TYPE,mime);
-        row.put(MediaStore.MediaColumns.RELATIVE_PATH,album+"/ReelInk");
+        row.put(MediaStore.MediaColumns.RELATIVE_PATH,album+"/LiteSave");
         row.put(MediaStore.MediaColumns.IS_PENDING,1);
         Uri uri=cr.insert(collection,row);
         if (uri==null) throw new IOException("MediaStore");
@@ -91,7 +91,7 @@ final class Media {
                     name=cursor.getString(0);
             } catch (RuntimeException ignored) { /* The export is already complete. */ }
             ok=true;
-            return obj("uri",uri.toString(),"type",mime,"name",name,"location",album+"/ReelInk","size",from.length());
+            return obj("uri",uri.toString(),"type",mime,"name",name,"location",album+"/LiteSave","size",from.length());
         } finally {
             if (!ok) try { cr.delete(uri,null,null); } catch (Exception ignored) {}
         }
@@ -135,7 +135,7 @@ final class Media {
         if (share) {
             intent.setType(output.getString("type"));
             intent.putExtra(Intent.EXTRA_STREAM,uri);
-            intent.setClipData(ClipData.newRawUri("影墨",uri));
+            intent.setClipData(ClipData.newRawUri("轻存",uri));
         } else intent.setDataAndType(uri,output.getString("type"));
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         return share?Intent.createChooser(intent,"分享文件"):intent;

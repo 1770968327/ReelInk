@@ -1,6 +1,6 @@
 {
   "identifier": "desktop",
-  "description": "影墨 ReelInk 本机主窗口",
+  "description": "轻存 LiteSave 本机主窗口",
   "windows": [
     "main"
   ],

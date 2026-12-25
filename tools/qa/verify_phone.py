@@ -276,7 +276,7 @@ def protocol(rpc, data, server, ids):
     print("PASS paired, refused, single-use, public fields and remote command allowlist", flush=True)
     assert len(approved.ask("links", {"text": "BV1xx411c7mD https://youtu.be/abcdefghijk"})) == 2
     payload = b"1\n00:00:00,100 --> 00:00:01,200\n" + (SUBTITLE + "\n\n").encode()
-    upload = approved.ask("push", {"name": "影墨.srt", "size": len(payload)}, payload)
+    upload = approved.ask("push", {"name": "轻存.srt", "size": len(payload)}, payload)
     assert approved.ask("state")["inbox"][0]["id"] == upload["id"]
     second = invite()
     second.pair(rpc)
@@ -415,7 +415,7 @@ def main():
     parser.add_argument("--port", type=int, default=5045)
     parser.add_argument("--suite", choices=("remote", "remoteAI", "remoteWeb"), default="remote")
     opts = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="ReelInk-phone-", dir=ROOT / ".build") as tmp:
+    with tempfile.TemporaryDirectory(prefix="LiteSave-phone-", dir=ROOT / ".build") as tmp:
         data = Path(tmp)
         with Client(opts.runtime.resolve(), data) as rpc:
             prep(rpc, data)

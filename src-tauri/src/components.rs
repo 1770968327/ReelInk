@@ -340,7 +340,7 @@ impl Component {
             self.state.lock().unwrap().stage = "正在下载";
             let config = ureq::Agent::config_builder()
                 .https_only(true)
-                .user_agent("ReelInk/2.0")
+                .user_agent("LiteSave/2.0")
                 .tls_config(
                     TlsConfig::builder()
                         .provider(TlsProvider::NativeTls)

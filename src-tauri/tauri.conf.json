@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ReelInk",
-  "version": "2.1.0",
+  "productName": "LiteSave",
+  "version": "2.1.1",
   "identifier": "app.videodw.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "影墨 · ReelInk",
+        "title": "轻存 · LiteSave",
         "width": 1180,
         "height": 790,
         "minWidth": 790,
@@ -32,9 +32,9 @@
   },
   "bundle": {
     "active": true,
-    "publisher": "ReelInk",
+    "publisher": "LiteSave",
     "homepage": "https://github.com/1770968327/ReelInk",
-    "shortDescription": "影墨 ReelInk · 视频下载、格式转换与 AI 笔记",
+    "shortDescription": "轻存 LiteSave · 视频下载、格式转换与 AI 笔记",
     "license": "MIT",
     "copyright": "Copyright (c) 2026 ReelInk contributors",
     "targets": [

@@ -184,7 +184,7 @@ export function Queue({
           icon={ListVideo}
           title={kind === 'convert' ? '还没有转换任务' : '还没有下载任务'}
           body={
-            kind === 'convert' ? '选择文件后，可以在这里查看处理进度' : '粘贴链接，或从其他应用分享视频到影墨'
+            kind === 'convert' ? '选择文件后，可以在这里查看处理进度' : '粘贴链接，或从其他应用分享视频到轻存'
           }
         />
       )}

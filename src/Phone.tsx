@@ -102,7 +102,7 @@ export function PhonePanel({ indicate }: { indicate: (enabled: boolean) => void 
           <p>
             {active
               ? '已开启 · ' + view?.host + ' · 端口 ' + view?.port
-              : '仅在影墨运行期间开放，退出后自动关闭。'}
+              : '仅在轻存运行期间开放，退出后自动关闭。'}
           </p>
         </div>
         <Switch on={active} set={enable} label="手机连接" />
@@ -178,7 +178,7 @@ export function PhonePanel({ indicate }: { indicate: (enabled: boolean) => void 
         <div className="pair-grid">
           <svg
             role="img"
-            aria-label="影墨配对二维码"
+            aria-label="轻存配对二维码"
             viewBox={'0 0 ' + invite.qr.size + ' ' + invite.qr.size}
             shapeRendering="crispEdges"
           >
@@ -186,7 +186,7 @@ export function PhonePanel({ indicate }: { indicate: (enabled: boolean) => void 
             <path d={invite.qr.path} fill="#060810" />
           </svg>
           <div>
-            <strong>打开影墨 Android 扫码</strong>
+            <strong>打开轻存 Android 扫码</strong>
             <p>点击手机右上角的「本机」，选择「连接电脑」后扫码。</p>
             <p>仅限本次配对，剩余 {invite.seconds} 秒。请勿向他人分享。</p>
             <button

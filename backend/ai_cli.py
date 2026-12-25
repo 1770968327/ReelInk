@@ -103,7 +103,7 @@ def _environment(private: Path, *, logged_in=False):
         "HOME",
     ]
     if logged_in:
-        names.append("CODEX_HOME")  # The CLI handles its own login, ReelInk never reads it.
+        names.append("CODEX_HOME")  # The CLI handles its own login, LiteSave never reads it.
     env = {k: os.environ[k] for k in names if k in os.environ}
     if not logged_in:
         home = private / "codex-home"
@@ -205,7 +205,7 @@ def _command(cfg, folder, env, count):
         prefix = "model_providers.videodw."
         options.update(
             {
-                prefix + "name": "ReelInk",
+                prefix + "name": "LiteSave",
                 prefix + "base_url": base,
                 prefix + "wire_api": "responses",
                 prefix + "requires_openai_auth": False,

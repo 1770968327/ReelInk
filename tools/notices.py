@@ -15,7 +15,7 @@ DEST = ROOT / "licenses"
 def collect_ui_licenses():
     """Include locked runtime package licenses and the Tailwind stylesheet license."""
     packages = json.loads((ROOT / "package-lock.json").read_text("utf-8"))["packages"]
-    rows = ["ReelInk web interface", ""]
+    rows = ["LiteSave web interface", ""]
     texts = {}
     for path, package in sorted(packages.items()):
         if not path or (package.get("dev") and path != "node_modules/tailwindcss"):

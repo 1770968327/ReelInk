@@ -82,7 +82,7 @@ export function Preferences({
       </div>
       <h3>下载与存储</h3>
       <div className="card">
-        <Row title="保存位置" body="系统媒体库 / ReelInk" icon={FolderOpen} onClick={() => open('storage')} />
+        <Row title="保存位置" body="系统媒体库 / LiteSave" icon={FolderOpen} onClick={() => open('storage')} />
         <Row
           title="登录凭据"
           body={data.cookies ? '已加密保存 Cookie' : '可选，仅使用你主动导入的文件'}
@@ -90,7 +90,7 @@ export function Preferences({
           onClick={() => open('cookie')}
         />
       </div>
-      <h3>关于影墨</h3>
+      <h3>关于轻存</h3>
       <div className="card">
         <Row
           title="组件自检"
@@ -157,7 +157,7 @@ export function PreferenceDialog({
         ].map(([label, dir]) => (
           <div key={dir} className="fact">
             <span>{label}</span>
-            <b>{dir}/ReelInk</b>
+            <b>{dir}/LiteSave</b>
           </div>
         ))}
         <p className="hint">只删除记录会保留导出的文件。正在下载的临时文件存放在应用内，取消任务后清理。</p>
@@ -232,8 +232,8 @@ export function PreferenceDialog({
       </Sheet>
     )
   return (
-    <Sheet title="关于影墨" close={close}>
-      <p className="hint">影墨 ReelInk · Android {data.build.version}</p>
+    <Sheet title="关于轻存" close={close}>
+      <p className="hint">轻存 LiteSave · Android {data.build.version}</p>
       <div className="information">
         <Database />
         <p>

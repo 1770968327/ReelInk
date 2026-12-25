@@ -17,7 +17,7 @@ import com.google.zxing.*;
 import com.google.zxing.common.HybridBinarizer;
 import com.google.zxing.qrcode.QRCodeReader;
 
-/** Only accepts ReelInk invitations. Live frames never leave memory. */
+/** Only accepts LiteSave invitations. Live frames never leave memory. */
 @SuppressWarnings("deprecation")
 public final class ScanActivity extends Activity implements SurfaceHolder.Callback {
     private final ExecutorService decoder=Executors.newSingleThreadExecutor();
@@ -79,7 +79,7 @@ public final class ScanActivity extends Activity implements SurfaceHolder.Callba
             }
         },new FrameLayout.LayoutParams(-1,-1));
         TextView title=new TextView(this);
-        title.setText("扫描电脑上的影墨配对码");title.setTextColor(Color.WHITE);
+        title.setText("扫描电脑上的轻存配对码");title.setTextColor(Color.WHITE);
         title.setTextSize(19);title.setGravity(Gravity.CENTER);
         FrameLayout.LayoutParams top=new FrameLayout.LayoutParams(-1,dp(62),Gravity.TOP);
         top.topMargin=dp(34);root.addView(title,top);

@@ -8,7 +8,7 @@ if (!$folder.StartsWith((Join-Path $root '.build\'))) {throw 'Use a new folder i
 $version = (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version
 if ($version -notmatch '^\d+\.\d+\.\d+$') {throw 'Unexpected version'}
 $packages=@{
-    $version="release\$version\packages\ReelInk-$version-x64-portable.zip"
+    $version="release\$version\packages\LiteSave-$version-x64-portable.zip"
 }
 $profiles=@{}
 foreach ($label in $packages.Keys){
@@ -21,7 +21,7 @@ foreach ($label in $packages.Keys){
         Set-Content -LiteralPath $marker -Value $digest -Encoding ASCII
     }
     if ((Get-Content -LiteralPath $marker -Raw).Trim() -ne $digest) {throw 'Choose a fresh test directory for updated build.'}
-    $dir=Join-Path $dest 'ReelInk'
+    $dir=Join-Path $dest 'LiteSave'
     if (!(Test-Path -LiteralPath (Join-Path $dir 'portable.flag'))){throw 'Portable archive required'}
     $profiles[$label]=$dir
 }
@@ -29,9 +29,9 @@ $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--force-renderer-accessibility --dis
 $readyText=-join ([char[]](0x5F15,0x64CE,0x5C31,0x7EEA))
 $ready=[System.Windows.Automation.PropertyCondition]::new([System.Windows.Automation.AutomationElement]::NameProperty,$readyText)
 $timings=@()
-function Measure-ReelInkStart([string]$label){
+function Measure-LiteSaveStart([string]$label){
     $dir=$profiles[$label]
-    $exe=Join-Path $dir 'ReelInk.exe'
+    $exe=Join-Path $dir 'LiteSave.exe'
     $env:WEBVIEW2_USER_DATA_FOLDER=Join-Path (Split-Path $dir) 'QA-WebView'
     $watch=[System.Diagnostics.Stopwatch]::StartNew()
     $process=Start-Process -FilePath $exe -WorkingDirectory $dir -WindowStyle Hidden -PassThru
@@ -41,7 +41,7 @@ function Measure-ReelInkStart([string]$label){
             Start-Sleep -Milliseconds 12
             $idProcess=Get-Process -Id $process.Id -ErrorAction Stop
             $hwnd=$idProcess.MainWindowHandle
-        } while ($hwnd -eq 0 -or $idProcess.MainWindowTitle -notlike '*ReelInk*')
+        } while ($hwnd -eq 0 -or $idProcess.MainWindowTitle -notlike '*LiteSave*')
         $shown=$watch.ElapsedMilliseconds
         do{
             $current=(Get-Process -Id $process.Id).MainWindowHandle
@@ -77,7 +77,7 @@ function Measure-ReelInkStart([string]$label){
 # Exclude the first run from the regular launch statistics.
 for ($i=0;$i -le $Runs;$i++){
     foreach ($label in $packages.Keys){
-        $timings+=Measure-ReelInkStart $label
+        $timings+=Measure-LiteSaveStart $label
         $timings|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $folder 'timings.json') -Encoding ASCII
     }
 }

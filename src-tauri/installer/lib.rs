@@ -365,7 +365,7 @@ unsafe fn layout(root: HWND, p: HWND) {
         button(p, 1027, 0, 78, 132, 37);
         item(p, 1016, 0, 74, COL, 136, f.small);
     } else if has(1029) {
-        copy(header, w!("卸载影墨"), w!("Uninstall ReelInk"));
+        copy(header, w!("卸载轻存"), w!("Uninstall LiteSave"));
         copy(
             sub,
             w!("请确认要移除的程序和数据。"),

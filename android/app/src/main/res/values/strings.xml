@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">影墨</string>
+    <string name="app_name">轻存</string>
     <style name="InkTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">#F6F8FD</item>
         <item name="android:colorAccent">#275DF5</item>

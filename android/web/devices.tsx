@@ -212,7 +212,7 @@ export function Devices({
         <div className="pair-form">
           <ol>
             <li>将手机和电脑接入同一个可信网络。</li>
-            <li>在电脑影墨 2.1 或更新版打开「设置 → 手机」，选择电脑地址，开启手机连接。</li>
+            <li>在电脑轻存 2.1 或更新版打开「设置 → 手机」，选择电脑地址，开启手机连接。</li>
             <li>点击「生成配对码」，在这里扫码。</li>
           </ol>
           <button className="primary" disabled={!!busy} onClick={() => run('pc.scan')}>
@@ -247,7 +247,7 @@ export function Devices({
             {busy ? <LoaderCircle className="spin" /> : <Link2 />}申请配对
           </button>
           <p className="hint">
-            只扫描本人电脑上显示的配对码。影墨在手机上识别二维码。配对时电脑会看到本机型号。
+            只扫描本人电脑上显示的配对码。轻存在手机上识别二维码。配对时电脑会看到本机型号。
           </p>
         </div>
       ) : (

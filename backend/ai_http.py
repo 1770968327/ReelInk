@@ -236,7 +236,7 @@ def request(
     headers = {
         "Accept": "application/json, text/event-stream",
         "Connection": "close",
-        "User-Agent": "ReelInk/2.0",
+        "User-Agent": "LiteSave/2.0",
     }
     if token:
         headers["Authorization"] = "Bearer " + token

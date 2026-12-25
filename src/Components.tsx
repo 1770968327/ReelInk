@@ -77,7 +77,7 @@ export function Components() {
     ask('')
     lock(true)
     try {
-      const folder = action === 'import' ? await chooseFolder('选择离线组件或旧版影墨目录') : undefined
+      const folder = action === 'import' ? await chooseFolder('选择离线组件或旧版轻存目录') : undefined
       if (action === 'import' && !folder) return
       set(
         await call<Status>('component.' + (action === 'import' ? 'install' : action), {

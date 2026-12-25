@@ -96,8 +96,8 @@ ${pines(-7, 384, 69, 413, 23, 82, '#143b8b')}
 ${pines(212, 416, 252, 384, 14, 94, '#103678')}
 <path fill="#103678" d="M248 385 L198 415 160 425 H249Z"/>
 ${logo}
-<text x="81" y="51" fill="#102544" font-size="23" font-family="Round" letter-spacing="2">影墨</text>
-<text x="82" y="70" fill="#415e8f" font-size="13.5" font-family="Latin" font-weight="750">ReelInk</text>
+<text x="81" y="51" fill="#102544" font-size="23" font-family="Round" letter-spacing="2">轻存</text>
+<text x="82" y="70" fill="#415e8f" font-size="13.5" font-family="Latin" font-weight="750">LiteSave</text>
 </svg>`
 
 const icons = [Download, ArrowLeftRight, Sparkles]

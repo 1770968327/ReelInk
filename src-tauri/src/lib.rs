@@ -66,7 +66,7 @@ pub struct Core {
 }
 impl Core {
     pub fn new(root: PathBuf, data: PathBuf, downloads: PathBuf) -> Result<Arc<Self>> {
-        fs::create_dir_all(&data).map_err(|_| "无法创建影墨数据目录。")?;
+        fs::create_dir_all(&data).map_err(|_| "无法创建轻存数据目录。")?;
         let queue = Queue::new(&data, &downloads)?;
         let parts = Arc::new(Manager::new(&data, &root));
         let phone = phone::Phone::new(&data);
@@ -109,7 +109,7 @@ impl Core {
             return Err("输入无效。".into());
         }
         if self.queue.lock().unwrap().closed {
-            return Err("影墨已关闭。".into());
+            return Err("轻存已关闭。".into());
         }
         let part = || payload["id"].as_str().ok_or("请选择组件。");
         match action {

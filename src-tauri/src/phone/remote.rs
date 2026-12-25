@@ -10,7 +10,7 @@ pub(super) fn message(e: &str) -> String {
         || e.contains("sk-")
         || e.contains("api_key")
     {
-        "电脑未能完成请求，请在影墨桌面端查看详细原因。".to_owned()
+        "电脑未能完成请求，请在轻存桌面端查看详细原因。".to_owned()
     } else {
         e.chars().take(320).collect()
     }

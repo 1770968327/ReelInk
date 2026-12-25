@@ -308,8 +308,8 @@ class _PDF:
             for font in (self.regular, self.bold, self.display)
         }
         self.pdf = Canvas(str(path), pagesize=A4, pageCompression=1, initialFontName=self.regular)
-        self.pdf.setAuthor("ReelInk")
-        self.pdf.setCreator("ReelInk · 影墨")
+        self.pdf.setAuthor("LiteSave")
+        self.pdf.setCreator("LiteSave · 轻存")
         self.pdf.setTitle(title[:180])
         self.width = A4[0] - 2 * _LEFT
         self.top = A4[1] - 72
@@ -372,8 +372,8 @@ class _PDF:
         # A small play mark and running title keep loose printed pages identifiable.
         y = self.top + 32
         c.drawImage(self.mark, _LEFT - 1, y - 6, 20, 20, mask="auto")
-        self.draw(_LEFT + 24, y, "影墨", self.heading("影墨"), 12, _INK)
-        self.draw(_LEFT + 54, y + 1, "ReelInk", self.bold, 10, _INK)
+        self.draw(_LEFT + 24, y, "轻存", self.heading("轻存"), 12, _INK)
+        self.draw(_LEFT + 54, y + 1, "LiteSave", self.bold, 10, _INK)
         self.draw(right - 38, y, "视频笔记", self.regular, 9.5, _MUTED)
         c.setStrokeColor(_RULE)
         c.setLineWidth(0.55)

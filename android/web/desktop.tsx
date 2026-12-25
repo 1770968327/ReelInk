@@ -322,7 +322,7 @@ export function Desktop({
                 重连
               </>
             ) : (
-              <small>{remote?.version ? '影墨 ' + remote.version : ''}</small>
+              <small>{remote?.version ? '轻存 ' + remote.version : ''}</small>
             )}
           </button>
           {offline && (
@@ -450,7 +450,7 @@ export function Desktop({
               </div>
               {complete(current) && (
                 <>
-                  <p className="hint">保存一份副本到手机的 ReelInk 媒体目录，电脑上的原文件会保留。</p>
+                  <p className="hint">保存一份副本到手机的 LiteSave 媒体目录，电脑上的原文件会保留。</p>
                   <button className="primary" disabled={!!command} onClick={() => pull(current)}>
                     <DownloadCloud />
                     保存到手机

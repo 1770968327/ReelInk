@@ -27,7 +27,7 @@ function mockDesktop(manifest) {
     quality: 'best',
     cover: false,
     subtitles: false,
-    directory: 'D:/ReelInk/Downloads',
+    directory: 'D:/LiteSave/Downloads',
     concurrency: 2,
     clipboard: false,
   }
@@ -49,11 +49,11 @@ function mockDesktop(manifest) {
     eta: null,
     stage: status === 'running' ? '保存视频' : '',
     error: '',
-    path: status === 'completed' ? `D:/ReelInk/Downloads/demo-${index}.mp4` : '',
+    path: status === 'completed' ? `D:/LiteSave/Downloads/demo-${index}.mp4` : '',
     createdAt: 1700000000,
     updatedAt: 1700000000,
     title: titles[index],
-    author: 'ReelInk Studio',
+    author: 'LiteSave Studio',
     url: 'https://example.org/' + index,
     platform: 'web',
     thumbnail: '',
@@ -100,7 +100,7 @@ function mockDesktop(manifest) {
         if (op === 'revoke') phone.devices = []
         if (op === 'status' && phone.invitation && window.simulatedScan) {
           delete phone.invitation
-          phone.pending = { id: 'pair-1', label: 'Android 影墨', check: '042598', seconds: 89 }
+          phone.pending = { id: 'pair-1', label: 'Android 轻存', check: '042598', seconds: 89 }
         }
         return structuredClone(phone)
       }
@@ -163,6 +163,9 @@ async function exercise(width, height, scale) {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const seeReady = () => page.getByText('引擎就绪', { exact: true }).waitFor({ state: 'attached' })
   await seeReady()
+  assert.equal(await page.title(), '轻存 · LiteSave')
+  assert.equal(await page.locator('.brand-text strong').textContent(), '轻存')
+  assert.equal(await page.locator('.brand-text span').textContent(), 'LiteSave')
   await page.evaluate(() => document.fonts.ready)
   const checkLayoutTypography = async () => {
     if (!(await button('上下布局').isVisible())) return
@@ -283,7 +286,7 @@ async function exercise(width, height, scale) {
   await button('生成配对码').waitFor()
   await capturePhone('invite')
   await button('生成配对码').click()
-  await page.getByRole('img', { name: '影墨配对二维码' }).waitFor()
+  await page.getByRole('img', { name: '轻存配对二维码' }).waitFor()
   assert.equal(await page.locator('.phone-panel').evaluate((p) => p.scrollWidth <= p.clientWidth), true)
   await page.evaluate(() => {
     window.simulatedScan = true

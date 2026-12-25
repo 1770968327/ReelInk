@@ -37,7 +37,7 @@ _VERSION = re.compile(r"[0-9]{1,5}(?:\.[0-9]{1,5}){1,3}")
 _SHA = re.compile(r"[0-9a-f]{64}")
 _PY = ".".join(map(str, sys.version_info[:3]))
 _WRITE = threading.Lock()
-_UNSUPPORTED = "新版引擎与本机组件不兼容，请随影墨 ReelInk 一起更新。"
+_UNSUPPORTED = "新版引擎与本机组件不兼容，请随轻存 LiteSave 一起更新。"
 _CORRUPT = "引擎文件校验失败，保留原版本。"
 _NETWORK = "无法连接 PyPI 更新服务，请检查网络后重试。"
 
@@ -53,7 +53,7 @@ class _NoRedirect(HTTPRedirectHandler):
 
 
 def _fetch(url: str, limit: int) -> bytes:
-    request = Request(url, headers={"User-Agent": "ReelInk/2.0 (manual engine update)"})
+    request = Request(url, headers={"User-Agent": "LiteSave/2.0 (manual engine update)"})
     try:
         with build_opener(_NoRedirect).open(request, timeout=20) as response:
             _require(response.status == 200 and response.url == url, _NETWORK)

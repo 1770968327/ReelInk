@@ -136,10 +136,10 @@ def run(folder, root, online_speech):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     version = json.loads((ROOT / "package.json").read_text("utf8"))["version"]
-    cli.add_argument("--runtime", type=Path, default=ROOT / "release" / version / "portable/ReelInk/runtime")
+    cli.add_argument("--runtime", type=Path, default=ROOT / "release" / version / "portable/LiteSave/runtime")
     cli.add_argument("--online-speech", action="store_true")
     args = cli.parse_args()
-    with tempfile.TemporaryDirectory(prefix="ReelInk-native-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="LiteSave-native-") as tmp:
         run(
             Path(tmp),
             args.runtime.resolve(),

@@ -20,7 +20,7 @@ ANDROID = (ROOT / "android/VERSION").read_text("ascii").strip()
 DESKTOP = ROOT / "release" / WIN
 MOBILE = ROOT / "release/android" / ANDROID
 OUT = DESKTOP / "joint"
-NAME = f"ReelInk-Windows-{WIN}-Android-{ANDROID}.zip"
+NAME = f"LiteSave-Windows-{WIN}-Android-{ANDROID}.zip"
 GUIDE = "安装与配对.html"
 STYLE = """
 * {box-sizing:border-box}
@@ -77,22 +77,22 @@ def offline_guide():
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>影墨 · 安装与配对</title><style>{STYLE}</style></head>
+<title>轻存 · 安装与配对</title><style>{STYLE}</style></head>
 <body><main>{body}</main></body></html>""".encode()
 
 
 def build():
-    installer = verified(DESKTOP, f"packages/ReelInk-{WIN}-x64-setup.exe")
-    apk = verified(MOBILE, f"ReelInk-Android-{ANDROID}-arm64-v8a.apk")
+    installer = verified(DESKTOP, f"packages/LiteSave-{WIN}-x64-setup.exe")
+    apk = verified(MOBILE, f"LiteSave-Android-{ANDROID}-arm64-v8a.apk")
     cert = verified(MOBILE, "signer.txt")
     assets = [
         installer,
-        verified(DESKTOP, f"packages/ReelInk-{WIN}-x64-portable.zip"),
-        verified(DESKTOP, f"offline/ReelInk-{WIN}-x64-components.zip"),
-        verified(DESKTOP, f"source/ReelInk-{WIN}-source.zip"),
+        verified(DESKTOP, f"packages/LiteSave-{WIN}-x64-portable.zip"),
+        verified(DESKTOP, f"offline/LiteSave-{WIN}-x64-components.zip"),
+        verified(DESKTOP, f"source/LiteSave-{WIN}-source.zip"),
         apk,
-        verified(MOBILE, f"ReelInk-Android-{ANDROID}-x86_64.apk"),
-        verified(MOBILE, f"ReelInk-Android-{ANDROID}-source.zip"),
+        verified(MOBILE, f"LiteSave-Android-{ANDROID}-x86_64.apk"),
+        verified(MOBILE, f"LiteSave-Android-{ANDROID}-source.zip"),
         cert,
     ]
     files = {GUIDE: offline_guide(), "LICENSE": (ROOT / "LICENSE").read_bytes()}

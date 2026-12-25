@@ -13,8 +13,8 @@ export function Brand({ dark }: { dark: boolean }) {
   return (
     <div className="brand">
       <img src={dark ? graphite : mist} alt="" />
-      <b>影墨</b>
-      <span>ReelInk</span>
+      <b>轻存</b>
+      <span>LiteSave</span>
     </div>
   )
 }

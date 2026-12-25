@@ -43,7 +43,7 @@ final class Sources {
             if (suffix!=null) { name+="."+suffix;ext=suffix; }
         }
         if (model?!oneOf(ext,"bin","zip"):!Arrays.asList(TYPES.split(" ")).contains(ext))
-            throw new IllegalArgumentException(model?"请选择 Whisper small-q5_1 模型或影墨离线组件 ZIP。":"文件类型不支持，请选择音视频、字幕或文本。");
+            throw new IllegalArgumentException(model?"请选择 Whisper small-q5_1 模型或轻存离线组件 ZIP。":"文件类型不支持，请选择音视频、字幕或文本。");
         if ((flags & Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)!=0) {
             try { resolver.takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION); }
             catch(SecurityException ignored) {} // Some providers grant only this foreground session.

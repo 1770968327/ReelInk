@@ -1,4 +1,4 @@
-"""ReelInk worker entry. Only stdio is used, never a listening socket."""
+"""LiteSave worker entry. Only stdio is used, never a listening socket."""
 
 from __future__ import annotations
 

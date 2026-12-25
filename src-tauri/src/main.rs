@@ -77,7 +77,7 @@ fn main() {
                     paths
                         .download_dir()
                         .unwrap_or(paths.home_dir()?.join("Downloads"))
-                        .join("ReelInk"),
+                        .join("LiteSave"),
                 )
             };
             app.manage(
@@ -92,7 +92,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![service])
         .build(context)
-        .expect("无法启动影墨 ReelInk");
+        .expect("无法启动轻存 LiteSave");
     application.run(|app, event| {
         if matches!(event, tauri::RunEvent::Exit) {
             app.state::<Arc<Core>>().shutdown();

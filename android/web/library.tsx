@@ -604,7 +604,7 @@ export function Reader({
             <span className="grow">
               <b>{n.title}</b>
               <small>
-                {date(n.createdAt)} · {n.model || n.provider || '影墨'}
+                {date(n.createdAt)} · {n.model || n.provider || '轻存'}
               </small>
             </span>
             <IconButton
@@ -782,8 +782,8 @@ export function Reader({
               />
               <p className="hint">
                 {format === 'srt'
-                  ? '仅保存带时间的字幕到 Movies/ReelInk。'
-                  : '将保存完整笔记，包含原文、个人笔记和追问记录。文件在 Download/ReelInk 中，其他获得相应权限的应用可能读取。'}
+                  ? '仅保存带时间的字幕到 Movies/LiteSave。'
+                  : '将保存完整笔记，包含原文、个人笔记和追问记录。文件在 Download/LiteSave 中，其他获得相应权限的应用可能读取。'}
               </p>
             </div>
           )}

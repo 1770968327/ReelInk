@@ -51,7 +51,7 @@ final class Wire implements AutoCloseable {
         String[] field=text.trim().split("\\|",-1);
         if(field.length!=5 || !field[0].equals("reelink1") || !field[2].matches("[0-9]{4,5}") ||
                 !field[3].matches("[a-f0-9]{64}") || !field[4].matches("[a-f0-9]{32}"))
-            throw new IllegalArgumentException("请扫描影墨桌面端的配对二维码，或粘贴完整配对码。");
+            throw new IllegalArgumentException("请扫描轻存桌面端的配对二维码，或粘贴完整配对码。");
         address(field[1]);
         return obj("host",field[1],"port",port(Integer.parseInt(field[2])),"pin",field[3],"ticket",field[4]);
     }

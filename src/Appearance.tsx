@@ -97,7 +97,7 @@ export function AppearancePanel({ value, change, disabled }: Props) {
       </div>
       <div className="type-preview" aria-label="字体预览">
         <h3>影像手记 · 山间日出</h3>
-        <div>ReelInk Studio　MP4　1080p　03:25</div>
+        <div>LiteSave Studio　MP4　1080p　03:25</div>
         <p>第一束光越过山脊，湖面的薄雾渐渐散开。</p>
       </div>
       <p className="appearance-hint">改动会实时预览。保存后，下次打开将沿用这套外观。</p>

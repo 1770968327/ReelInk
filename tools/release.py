@@ -19,11 +19,11 @@ CONFIG = json.loads((ROOT / "src-tauri/tauri.conf.json").read_text("utf-8"))
 VERSION = CONFIG["version"]
 TARGET = ROOT / "src-tauri/target/release"
 OUT = ROOT / "release" / VERSION
-PORTABLE = OUT / "portable" / "ReelInk"
-SETUP = OUT / "packages" / f"ReelInk-{VERSION}-x64-setup.exe"
-ARCHIVE = OUT / "packages" / f"ReelInk-{VERSION}-x64-portable.zip"
-SOURCE = OUT / "source" / f"ReelInk-{VERSION}-source.zip"
-OFFLINE = OUT / "offline" / f"ReelInk-{VERSION}-x64-components.zip"
+PORTABLE = OUT / "portable" / "LiteSave"
+SETUP = OUT / "packages" / f"LiteSave-{VERSION}-x64-setup.exe"
+ARCHIVE = OUT / "packages" / f"LiteSave-{VERSION}-x64-portable.zip"
+SOURCE = OUT / "source" / f"LiteSave-{VERSION}-source.zip"
+OFFLINE = OUT / "offline" / f"LiteSave-{VERSION}-x64-components.zip"
 
 
 def build():
@@ -166,7 +166,7 @@ def offline_archive(staging: Path):
 
 
 def hashes():
-    products = [SETUP, ARCHIVE, PORTABLE / "ReelInk.exe", SOURCE, OFFLINE]
+    products = [SETUP, ARCHIVE, PORTABLE / "LiteSave.exe", SOURCE, OFFLINE]
     (OUT / "SHA256SUMS.txt").write_text(
         "".join(f"{digest(p)}  {p.relative_to(OUT).as_posix()}\n" for p in products), encoding="ascii"
     )
@@ -187,12 +187,12 @@ def package(source_only=False):
     # The staging directory contains only build outputs, never an existing
     # portable user's preferences, credentials, downloaded media or queue.
     with tempfile.TemporaryDirectory(dir=OUT, prefix="staging-") as temp:
-        staging = Path(temp) / "ReelInk"
+        staging = Path(temp) / "LiteSave"
         staging.mkdir()
-        copy(TARGET / "ReelInk.exe", staging / "ReelInk.exe")
+        copy(TARGET / "LiteSave.exe", staging / "LiteSave.exe")
         copy(ROOT / "LICENSE", staging / "LICENSE")
         copy(ROOT / "docs/使用说明.txt", staging / "使用说明.txt")
-        (staging / "portable.flag").write_text("ReelInk portable mode\n", encoding="ascii")
+        (staging / "portable.flag").write_text("LiteSave portable mode\n", encoding="ascii")
         for src in (ROOT / "src-tauri/runtime", ROOT / "licenses"):
             shutil.copytree(src, staging / src.name)
         verify(staging)
@@ -211,7 +211,7 @@ def package(source_only=False):
             cwd=ROOT,
             check=True,
         )
-        bundle = TARGET / "bundle/nsis" / f"ReelInk_{VERSION}_x64-setup.exe"
+        bundle = TARGET / "bundle/nsis" / f"LiteSave_{VERSION}_x64-setup.exe"
         assert bundle.stat().st_size > 12_000_000
         copy(bundle, SETUP)
         temporary = Path(temp) / ARCHIVE.name

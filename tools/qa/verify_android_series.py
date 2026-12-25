@@ -16,7 +16,7 @@ JAVA = Path(os.environ.get("JAVA_HOME", LOCAL / "jdk")) / "bin"
 EXT = ".exe" if os.name == "nt" else ""
 MOBILE = ROOT / "release/android"
 ABIS = ("arm64-v8a", "x86_64")
-RELEASES = ("1.0.0", "1.1.0", "1.2.0", "1.3.0")
+RELEASES = ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.3.1")
 PRIVATE = {".p12", ".jks", ".keystore", ".dpapi", ".pfx", ".key", ".apk", ".sqlite", ".db", ".log"}
 
 
@@ -114,7 +114,10 @@ def main():
         assert code > previous
         previous = code
         folder = MOBILE / version
-        prefix = f"ReelInk-Android-{version}-"
+        # Earlier releases retain the original filenames in their signed build archives.
+        manifest = (folder / "SHA256SUMS.txt").read_text("ascii")
+        product = "LiteSave" if f"  LiteSave-Android-{version}-" in manifest else "ReelInk"
+        prefix = f"{product}-Android-{version}-"
         source = folder / (prefix + "source.zip")
         names = {prefix + abi + ".apk" for abi in ABIS}
         verify_manifest(folder, {"signer.txt", source.name, *names})
@@ -128,7 +131,7 @@ def main():
             print(f"PASS {apk.name}  {apk.stat().st_size / 2**20:.2f} MiB  versionCode={code}")
         assert ui[0] and ui[0] == ui[1]
     assert len(signers) == 1
-    print("PASS four source archives, eight APKs, one signing identity, version and architecture checks")
+    print(f"PASS {len(RELEASES)} versions, one signing identity, version and architecture checks")
 
 
 if __name__ == "__main__":

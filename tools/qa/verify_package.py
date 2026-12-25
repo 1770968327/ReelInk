@@ -30,7 +30,7 @@ def stage_offline(data, *names):
                     import zipfile
 
                     version = json.loads((ROOT / "package.json").read_text("utf8"))["version"]
-                    bundle = ROOT / "release" / version / "offline" / f"ReelInk-{version}-x64-components.zip"
+                    bundle = ROOT / "release" / version / "offline" / f"LiteSave-{version}-x64-components.zip"
                     with (
                         zipfile.ZipFile(bundle) as z,
                         z.open("offline/" + a["name"]) as src,
@@ -44,7 +44,7 @@ def verify(folder: Path) -> None:
     runtime = folder / "runtime"
     tools = ROOT / "tools/bin"
     assert not (runtime / "tools/bin").exists()
-    exe = folder / "ReelInk.exe"
+    exe = folder / "LiteSave.exe"
     assert exe.is_file() and exe.stat().st_size > 1_000_000
     assert (folder / "使用说明.txt").is_file()
     assert (folder / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()

@@ -1,6 +1,6 @@
-ReelInk 2.0.2 — acknowledgements and source locations
+LiteSave — acknowledgements and source locations
 
-ReelInk's original code is distributed under the MIT License. See the LICENSE
+LiteSave's original code is distributed under the MIT License. See the LICENSE
 file in the application or source directory.
 Source: https://github.com/1770968327/ReelInk/tree/v2.0.2
 
@@ -8,7 +8,7 @@ The components below retain their own terms. Names and marks belong to their
 respective owners. No association with or endorsement by the platforms is implied.
 
 Interface
-  ReelInk (影墨) uses local vector artwork, two palettes and a custom desktop layout.
+  LiteSave (轻存) uses local vector artwork, two palettes and a custom desktop layout.
   shadcn/ui components, MIT. See shadcn-MIT.txt. https://ui.shadcn.com
   Tailwind CSS, Motion, Lucide React, Radix UI and other runtime dependencies
   are listed with their versions and license text in UI-components.txt.
@@ -47,7 +47,7 @@ Desktop components
 Media tools
   FFmpeg and FFprobe, unmodified LGPL shared-library build. The build details,
   LGPLv3 and corresponding GPLv3 text accompany this notice. Executables and DLLs
-  remain separate and replaceable as optional components under data/components. ReelInk communicates
+  remain separate and replaceable as optional components under data/components. LiteSave communicates
   with the executables as independent command-line programs.
   https://ffmpeg.org/
   https://github.com/FFmpeg/FFmpeg/commit/6a99270c64

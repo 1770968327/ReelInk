@@ -86,19 +86,19 @@ export function Sidebar({ page, navigate, engine, error, counts, preferences, fo
       <a className="skip-link" href="#top">
         跳到主内容
       </a>
-      <aside className="sidebar" data-slim={slim} aria-label="影墨">
+      <aside className="sidebar" data-slim={slim} aria-label="轻存">
         <div className="brand-strip">
           <a
             className="brand"
-            aria-label="影墨 ReelInk，返回视频下载"
-            title="影墨 ReelInk"
+            aria-label="轻存 LiteSave，返回视频下载"
+            title="轻存 LiteSave"
             href="#top"
             onClick={() => navigate('download')}
           >
             <BrandIcon />
             <div className="brand-text">
-              <strong>影墨</strong>
-              <span>ReelInk</span>
+              <strong>轻存</strong>
+              <span>LiteSave</span>
             </div>
           </a>
           <GlyphButton
@@ -160,7 +160,7 @@ export function Sidebar({ page, navigate, engine, error, counts, preferences, fo
           >
             <i />
             <span>{message}</span>
-            <small>v2.1.0</small>
+            <small>v2.1.1</small>
           </div>
         </div>
       </aside>

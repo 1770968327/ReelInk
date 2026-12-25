@@ -82,6 +82,7 @@ def verify(apk, abi):
     subprocess.run([tool(TOOLS, "zipalign"), "-c", "-P", "16", "4", apk], check=True)
     pkg = subprocess.check_output([tool(TOOLS, "aapt"), "dump", "badging", apk]).decode("utf-8")
     assert f"name='app.reelink.mobile' versionCode='{CODE}' versionName='{VERSION}'" in pkg, pkg[:100]
+    assert "application-label:'轻存'" in pkg and "application-label-en:'LiteSave'" in pkg
     assert "sdkVersion:'29'" in pkg and "targetSdkVersion:'35'" in pkg
     assert f"native-code: '{abi}'" in pkg
     assert "application-debuggable" not in pkg and "MANAGE_EXTERNAL_STORAGE" not in pkg
@@ -180,7 +181,7 @@ def archive():
         "public/reelink/fonts/rounded-*.woff2",
     ):
         files.update(ROOT.glob(glob))
-    target = DEST / f"ReelInk-Android-{VERSION}-source.zip"
+    target = DEST / f"LiteSave-Android-{VERSION}-source.zip"
     temp = target.with_suffix(".part")
     with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED, compresslevel=8) as out:
         for f in sorted(files):
@@ -192,7 +193,7 @@ def archive():
 
 
 if __name__ == "__main__":
-    apks = [DEST / f"ReelInk-Android-{VERSION}-{abi}.apk" for abi in ABI]
+    apks = [DEST / f"LiteSave-Android-{VERSION}-{abi}.apk" for abi in ABI]
     certs = {verify(apk, abi) for apk, abi in zip(apks, ABI, strict=True)}
     assert len(certs) == 1
     for path in DEST.parent.glob("*/signer.txt"):

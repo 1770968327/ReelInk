@@ -35,7 +35,7 @@ def tool(name: str, *, required: bool = True) -> str | None:
         if path.is_file():
             return str(path)
         if required:
-            raise MediaError(f"找不到 {name}，请重新安装影墨。")
+            raise MediaError(f"找不到 {name}，请重新安装轻存。")
         return None
     suffix = ".exe" if os.name == "nt" else ""
     directory = os.environ.get("VIDEODW_BIN") or Path(__file__).resolve().parents[1] / "tools" / "bin"
@@ -125,9 +125,9 @@ def prefix(info: dict) -> str:
 
 def output_name(title: str, directory: Path) -> str:
     clean = re.sub(r'[\0-\x1f\x7f<>:"/\\|?*\u202a-\u202e\u2066-\u2069]', " ", title)
-    clean = " ".join(clean.split()).strip(". ") or "ReelInk"
+    clean = " ".join(clean.split()).strip(". ") or "LiteSave"
     if os.name == "posix" and os.environ.get("REELINK_ANDROID_BIN"):
-        return clean.encode("utf-8")[:196].decode("utf-8", "ignore").rstrip(". ") or "ReelInk"
+        return clean.encode("utf-8")[:196].decode("utf-8", "ignore").rstrip(". ") or "LiteSave"
     if PureWindowsPath(clean).is_reserved():
         clean = "_" + clean
     # Keep room for the extension and a collision counter, including on

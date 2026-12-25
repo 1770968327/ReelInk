@@ -6,7 +6,7 @@ import { extensions } from './model'
 
 export const desktop = isTauri()
 const needDesktop = () => {
-  throw Error('请在 ReelInk.exe 桌面窗口中使用此功能。')
+  throw Error('请在 LiteSave.exe 桌面窗口中使用此功能。')
 }
 export async function call<T>(action: string, payload: object = {}): Promise<T> {
   if (!desktop) return needDesktop()

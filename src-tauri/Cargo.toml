@@ -1,14 +1,14 @@
 [package]
 name = "reelink"
-version = "2.1.0"
+version = "2.1.1"
 license = "MIT"
 repository = "https://github.com/1770968327/ReelInk"
-default-run = "ReelInk"
-description = "ReelInk · 影墨"
+default-run = "LiteSave"
+description = "LiteSave · 轻存"
 edition = "2021"
 
 [[bin]]
-name = "ReelInk"
+name = "LiteSave"
 path = "src/main.rs"
 
 [build-dependencies]
