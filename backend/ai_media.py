@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import os
 import re
 import subprocess
 import tempfile
@@ -387,6 +388,8 @@ def _frame(source: Path, index: int, when: float) -> tuple[float, bytes] | None:
         "force_divisible_by=2:reset_sar=1:flags=lanczos,format=yuv420p,"
         r"metadata=mode=delete,signalstats,metadata=mode=print:file='pipe\:2',metadata=mode=delete"
     )
+    if os.environ.get("REELINK_ANDROID_BIN"):
+        graph = graph.replace(":reset_sar=1", "")
     image = _ffmpeg(
         source,
         [

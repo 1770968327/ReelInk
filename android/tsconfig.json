@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["web", "vite.config.ts"],
+  "compilerOptions": { "noEmit": true, "tsBuildInfoFile": "../.build/android/mobile.tsbuildinfo" }
+}

@@ -73,6 +73,7 @@ export default function App() {
       setQueueFilters((current) => ({ ...current, [page]: filter }))
   }
   const sheet = useReveal(page)
+  const [phoneOn, indicate] = useState(false)
   const [partsFirst, openParts] = useState(false)
   const [dialog, show] = useState<'' | 'prefs' | 'ai'>('')
   const ai = data.ai ?? initialAI
@@ -356,6 +357,7 @@ export default function App() {
           convert: data.items.filter((t) => t.platform === 'local' && active(t.status)).length,
           summary: ai.jobs.filter((j) => ['running', 'queued', 'waiting'].includes(j.status)).length,
         }}
+        phoneOn={phoneOn}
         preferences={() => show('prefs')}
         focusLink={() => {
           nav('download')
@@ -706,6 +708,7 @@ export default function App() {
       {dialog === 'prefs' && (
         <Preferences
           partsFirst={partsFirst}
+          indicate={indicate}
           settings={data.settings || defaults}
           versions={data.versions}
           cookie={cookie}

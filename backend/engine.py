@@ -72,13 +72,16 @@ class _Quiet:
     error = info = debug
 
 
-def _cookies(path: str, platform: str) -> io.StringIO:
+def _cookies(path: str | io.StringIO, platform: str) -> io.StringIO:
     """Give yt-dlp a disposable, in-memory Netscape file scoped to this site."""
     try:
-        src = Path(path)
-        if not src.is_file() or src.stat().st_size > 16 * 1024 * 1024:
-            raise OSError
-        lines = src.read_text("utf-8-sig").splitlines()
+        if isinstance(path, io.StringIO):
+            lines = path.getvalue().removeprefix("\ufeff").splitlines()
+        else:
+            src = Path(path)
+            if not src.is_file() or src.stat().st_size > 16 * 1024 * 1024:
+                raise OSError
+            lines = src.read_text("utf-8-sig").splitlines()
     except (ValueError, OSError):
         raise MediaError("Cookie 文件无法读取，请重新选择本机的 Netscape 格式文件。") from None
     if not lines or not re.match(r"^# (?:Netscape )?HTTP Cookie File", lines[0]):
@@ -140,6 +143,8 @@ def _client(
     }
     if platform == "web":
         from .web_client import PublicYDL, public_formats
+    elif os.environ.get("REELINK_ANDROID_BIN") and (js := tool("qjs", required=False)):
+        options["js_runtimes"] = {"quickjs": {"path": js}}
     elif deno := tool("deno", required=False):
         options["js_runtimes"] = {"deno": {"path": deno}}
     elif node := tool("node", required=False):

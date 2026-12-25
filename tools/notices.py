@@ -117,7 +117,9 @@ def collect():
         )
     for notice, i in texts.items():
         table += ["", f"--------- {i} ---------", notice]
-    (DEST / "Rust-components.txt").write_text("\n".join(table) + "\n", encoding="utf-8")
+    # Keep generated tables stable across Windows and Unix checkouts.
+    lines = (line.rstrip() for line in "\n".join(table).splitlines())
+    (DEST / "Rust-components.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     ffmpeg = subprocess.check_output([ROOT / "tools/bin/ffmpeg.exe", "-version"], text=True, encoding="utf-8")
     (DEST / "FFmpeg-build.txt").write_text(ffmpeg, encoding="utf-8")
     print(

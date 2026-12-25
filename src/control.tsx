@@ -31,14 +31,14 @@ export function SiteMark({ site, label = true }: { site: Site; label?: boolean }
     return (
       <span className="site" title={names.web}>
         <Icon name="globe" size={16} />
-        {label && names.web}
+        {label && <span className="site-label">{names.web}</span>}
       </span>
     )
   if (site === 'local')
     return (
       <span className="site">
         <Icon name="hard-drive" size={16} />
-        {label && names.local}
+        {label && <span className="site-label">{names.local}</span>}
       </span>
     )
   return (
@@ -51,7 +51,7 @@ export function SiteMark({ site, label = true }: { site: Site; label?: boolean }
         alt={label && site !== 'x' ? '' : names[site]}
         className={'ic ic-20' + (site === 'x' ? ' ic-ink' : '')}
       />
-      {label && site !== 'x' && names[site]}
+      {label && site !== 'x' && <span className="site-label">{names[site]}</span>}
     </span>
   )
 }

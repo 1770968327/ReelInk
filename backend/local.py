@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -230,7 +231,7 @@ def _mp4(source: Path, output: Path, info: dict, emit) -> str:
                 "-vf",
                 "pad=ceil(iw/2)*2:ceil(ih/2)*2",
                 "-c:v",
-                "libopenh264",
+                "libx264" if os.environ.get("REELINK_ANDROID_BIN") else "libopenh264",
                 "-pix_fmt",
                 "yuv420p",
                 "-b:v",

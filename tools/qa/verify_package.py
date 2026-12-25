@@ -114,7 +114,7 @@ def verify(folder: Path) -> None:
             "-f",
             "lavfi",
             "-i",
-            "sine=frequency=330:duration=3",
+            "anullsrc=r=44100:cl=mono:d=3",
             "-i",
             sub,
             "-pix_fmt",

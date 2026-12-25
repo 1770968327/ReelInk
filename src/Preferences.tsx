@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { defaults as appearanceDefaults, useAppearancePreview } from './typography'
 import { AppearancePanel } from './Appearance'
 import { BrandIcon } from './Brand'
+import { PhonePanel } from './Phone'
 import { Components } from './Components'
-import { Package, Palette, SlidersHorizontal } from 'lucide-react'
+import { Package, Palette, SlidersHorizontal, Smartphone } from 'lucide-react'
 import {
   basename,
   defaults,
@@ -161,6 +162,7 @@ function Engine({ initial, reload }: { initial: Versions; reload: () => Promise<
 
 export function Preferences({
   partsFirst,
+  indicate,
   settings,
   cookie,
   versions,
@@ -170,6 +172,7 @@ export function Preferences({
   ai,
 }: {
   partsFirst?: boolean
+  indicate: (on: boolean) => void
   settings: Settings
   cookie: string
   versions: Versions
@@ -228,10 +231,16 @@ export function Preferences({
             <Package size={15} aria-hidden="true" />
             组件
           </button>
+          <button type="button" aria-pressed={tab === 'phone'} onClick={() => customize('phone')}>
+            <Smartphone size={15} aria-hidden="true" />
+            手机
+          </button>
         </div>
       }
     >
-      {tab === 'parts' ? (
+      {tab === 'phone' ? (
+        <PhonePanel indicate={indicate} />
+      ) : tab === 'parts' ? (
         <Components />
       ) : appearance ? (
         <AppearancePanel value={look.draft} change={look.preview} disabled={pending} />
@@ -309,8 +318,8 @@ export function Preferences({
         </p>
       )}
       <div className="dialog-foot">
-        {tab === 'parts' ? (
-          <span className="reset part-tip">组件操作即时生效</span>
+        {tab === 'phone' || tab === 'parts' ? (
+          <span className="reset part-tip">{tab === 'phone' ? '连接操作即时生效' : '组件操作即时生效'}</span>
         ) : (
           <button
             type="button"
@@ -345,7 +354,7 @@ function About({ close }: { close: () => void }) {
           <BrandIcon />
           <strong className="signature">影墨</strong>
           <strong>ReelInk</strong>
-          <span>2.0.2 · Windows x64</span>
+          <span>2.1.0 · Windows x64</span>
         </div>
         <p>
           只下载你有权保存的内容，并遵守平台规则。程序会排除明确标注带水印的视频源，无法判断每一帧中的水印，也不会擦除作者署名。

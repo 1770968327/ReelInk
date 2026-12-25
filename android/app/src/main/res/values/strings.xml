@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">影墨</string>
+    <style name="InkTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F6F8FD</item>
+        <item name="android:colorAccent">#275DF5</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">#F6F8FD</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

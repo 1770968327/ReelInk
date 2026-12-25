@@ -47,6 +47,7 @@ IP = "93.184.216.34"
         "http://192.168.11.12/",
         "http://100.64.0.1/",
         "http://198.18.0.1/",
+        "http://[2001:2::12]/",
         "http://224.0.0.1/",
         "http://10.11.12.13/",
         "http://localhost./",
@@ -86,6 +87,22 @@ def test_synthetic_dns_requires_explicit_loopback_http_proxy(monkeypatch):
     monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **kw: dns("198.18.88.9", "127.0.0.1"))
     with pytest.raises(ValueError, match="内网"):
         route(SITE, proxy)
+
+
+@pytest.mark.parametrize("answers", [("2001:2::42",), ("198.18.1.7", "2001:2::42")])
+def test_proxy_resolves_only_wholly_synthetic_names(monkeypatch, answers):
+    proxy = "http://127.0.0.1:8080"
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **kw: dns(*answers))
+    assert route(SITE, proxy) == ((), ("127.0.0.1", 8080))
+    for invalid in (None, "http://10.1.1.1:8080", "socks5://127.0.0.1:8080"):
+        with pytest.raises(ValueError, match="代理"):
+            route(SITE, invalid)
+    with pytest.raises(ValueError, match="内网"):
+        route("https://[2001:2::42]/video", proxy)
+    for other in (IP, "192.168.1.88", "::1", "fc00::8", "fe80::a", "2001:db8::1"):
+        monkeypatch.setattr(socket, "getaddrinfo", lambda *a, mixed=other, **kw: dns(*answers, mixed))
+        with pytest.raises(ValueError, match="内网"):
+            route(SITE, proxy)
 
 
 @pytest.fixture(scope="module")

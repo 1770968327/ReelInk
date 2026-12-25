@@ -1,27 +1,61 @@
-# 影墨 2.0.2 发行文件
+# 影墨发行文件
 
-打开 [GitHub 发布页](https://github.com/1770968327/ReelInk/releases/tag/v2.0.2) 下载安装版或便携版。下表的本地路径相对于完成打包后的 `release/2.0.2/`。
+## 联合发行版
 
-| 文件 | 本地位置 | 用途 |
-| --- | --- | --- |
-| [Windows 安装包](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-setup.exe) | `packages/` | 适合安装到当前 Windows 账户 |
-| [便携 ZIP](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-portable.zip) | `packages/` | 完整解压后双击 `ReelInk.exe` |
-| [离线组件包](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-components.zip) | `offline/` | 可选。解压后在设置的组件页导入 `offline` 文件夹 |
-| [源码包](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-source.zip) | `source/` | 包含源码、MIT 许可、依赖清单、构建脚本和文档 |
-| [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/SHA256SUMS.txt) | `SHA256SUMS.txt` | 发布页按附件名列出哈希。本地构建清单包含子目录及便携主程序 |
+[Windows 2.1.0 与 Android 1.3.0](https://github.com/1770968327/ReelInk/releases/tag/v2.1.0) 共用一次发布。可以下载[双端合包](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Windows-2.1.0-Android-1.3.0.zip)，也可以单独下载 [Android 手机 APK](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Android-1.3.0-arm64-v8a.apk)、[Windows 安装版](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-setup.exe) 或[便携版](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-portable.zip)。
 
-本机打包生成的便携版位于 `portable/ReelInk/`。保留主程序旁的 `runtime` 和 `portable.flag`。个人数据和下载的媒体分别保存在 `data`、`downloads` 目录中。更新前请备份这两个目录，分享时请使用干净的安装包或 ZIP。
+合包解压后有 Windows x64 安装程序、手机 ARM64 APK、内嵌截图的 `安装与配对.html`、校验清单、Android 签名证书指纹与许可。可离线打开教程。首次联网按需下载组件，或另行获取 [Windows 离线组件](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-components.zip)。[在线图文教程](../docs/Pairing.md)
 
-## 校验安装包
+开发者完成两个平台的打包后，可在仓库根目录运行 `uv run --no-project tools/joint_release.py`。脚本先核对两端原始清单，再在 `release/2.1.0/joint/` 生成合包和 GitHub 发布用的扁平校验清单。不会自动上传。
 
-把发布页的 `SHA256SUMS.txt` 和 EXE 下载到同一个文件夹，在该文件夹打开 PowerShell，运行下面的命令。其他附件可替换第一行中的文件名。只有结果为 `True` 时，本地文件才与清单匹配。当前 EXE 未做代码签名。
+下列路径相对于本地构建后的 `release/`。GitHub 仅提供本次发行的版本，旧版本见[发行记录](https://github.com/1770968327/ReelInk/releases)。
+
+## Android
+
+日常使用直接安装 `android/1.3.0/ReelInk-Android-1.3.0-arm64-v8a.apk`。需要 Android 10 或更新版本的 64 位手机。使用 x86_64 模拟器时选择同目录下的 x86_64 包。旧版无需逐个安装。升级时用相同签名覆盖，重要笔记请先导出。
+
+| 目录 | 功能 |
+| --- | --- |
+| `android/1.0.0/` | 独立下载与历史 |
+| `android/1.1.0/` | 增加转换、AI 笔记和知识库 |
+| `android/1.2.0/` | 增加电脑配对与文件互传 |
+| `android/1.3.0/` | 包含前面全部功能，并增加电脑 AI 和笔记同步 |
+
+每个目录分别包含两种架构的 APK、签名证书 SHA-256 指纹 `signer.txt`、该版本的安卓源码 ZIP 和 `SHA256SUMS.txt`。配对说明见[手机使用指南](../android/README.md)。独立模式无需启动电脑。跨版本校验、测试范围及限制见[双模式验收](../docs/Android-1.3-QA.md)。
+
+## Windows 2.1.0
+
+| 相对路径 | 用途 |
+| --- | --- |
+| `2.1.0/packages/ReelInk-2.1.0-x64-setup.exe` | 安装到当前 Windows 账户 |
+| `2.1.0/packages/ReelInk-2.1.0-x64-portable.zip` | 完整解压后双击 ReelInk.exe |
+| `2.1.0/portable/ReelInk/ReelInk.exe` | 本机构建后可直接运行的便携版 |
+| `2.1.0/offline/ReelInk-2.1.0-x64-components.zip` | 离线组件，在电脑设置中导入解压后的 offline 目录。手机也能从此包导入语音模型 |
+| `2.1.0/source/ReelInk-2.1.0-source.zip` | Windows 和 Android 1.3 源码、许可、构建脚本及文档 |
+| `2.1.0/SHA256SUMS.txt` | 发行文件及便携版主程序的 SHA-256 |
+
+便携版请保留 `runtime` 和 `portable.flag`。个人数据和媒体默认保存在主程序旁的 `data` 和 `downloads`。升级前请退出并备份。保留旧版的自选媒体目录。对外分发时使用干净的安装包或 ZIP，勿分享个人运行目录。
+
+## 校验
+
+**只下载了一个文件**　将 [GitHub 校验清单](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/SHA256SUMS.txt) 下载到同一目录。用 PowerShell 计算文件的 SHA-256，和清单中同名文件的摘要比较，字母大小写可忽略。
 
 ```powershell
-$file = 'ReelInk-2.0.2-x64-setup.exe'
-$hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
-(Get-Content -LiteralPath .\SHA256SUMS.txt) -contains "$hash  $file"
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ReelInk-Android-1.3.0-arm64-v8a.apk
 ```
 
-影墨自有代码采用 [MIT 许可](../LICENSE)，第三方许可见 [NOTICE](../licenses/NOTICE.txt)。
+当前 Windows 程序未做代码签名，Android APK 使用项目专用签名。[signer.txt](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/signer.txt) 是 APK 签名证书的 SHA-256 指纹。
 
-[返回项目说明](../README.md) · [性能和验收报告](../docs/验收报告-2.0.md)
+**批量核对**　使用当前目录对应的清单。GitHub 清单列出所有单独上传的附件，合包内的清单只列出解压文件，本机打包目录下的清单使用各自的目录结构。文件齐全后在 PowerShell 执行，每一项都应为 True。
+
+```powershell
+Get-Content -Encoding UTF8 -LiteralPath .\SHA256SUMS.txt | ForEach-Object {
+    $expected, $name = $_ -split '  ', 2
+    $actual = (Get-FileHash -LiteralPath $name -Algorithm SHA256).Hash
+    [pscustomobject]@{ File = $name; Valid = $actual -eq $expected }
+}
+```
+
+影墨自有代码采用 [MIT 许可](../LICENSE)，第三方许可见 [Windows 说明](../licenses/NOTICE.txt) 和 [Android 说明](../android/NOTICE.md)。
+
+[返回项目说明](../README.md)

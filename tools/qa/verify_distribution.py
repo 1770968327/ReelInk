@@ -43,6 +43,18 @@ def verify():
                 & set(rel.parts)
             )
             assert ".sqlite" not in rel.name
+            assert rel.suffix.lower() not in {".apk", ".jks", ".p12", ".keystore", ".dpapi", ".pfx", ".key"}
+        for component in (
+            "src-tauri/src/phone/mod.rs",
+            "src-tauri/src/phone/identity.rs",
+            "backend/phone_notes.py",
+            "android/app/src/main/AndroidManifest.xml",
+            "android/app/src/main/java/app/reelink/mobile/NoteSync.java",
+            "android/build.py",
+            "android/web/remoteAI.tsx",
+            "tools/qa/verify_phone.py",
+        ):
+            assert source.read(f"ReelInk-{version}-source/{component}") == (ROOT / component).read_bytes()
         assert any("components.json" == p.name and "resources" in p.parts for p in paths)
         # A new machine must be able to rebuild the wizard without target/ or the test toolchain.
         wizard = {p.name for p in paths if p.parent.name == "installer" and p.parent.parent.name == "src-tauri"}

@@ -134,7 +134,7 @@ function TaskRow({
               {t.author && <span className="author">{t.author}</span>}
               {history && <span className="task-date">{date(t.createdAt)}</span>}
               <span className="mobile-format">
-                {code} {quality}
+                {code} {quality && <small>{quality}</small>}
               </span>
               <span className="mobile-size">{bytes}</span>
             </span>

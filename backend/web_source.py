@@ -30,10 +30,18 @@ _LOCAL_TLDS = {
 }
 _LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 _TUNNELS = tuple(map(ip_network, ("64:ff9b::/96", "64:ff9b:1::/48", "2001::/32", "2002::/16")))
-_PROXY_POOL = ip_network("198.18.0.0/15")
+# Local HTTP proxies can publish paired benchmarking IPv4 / IPv6 answers.
+# Neither block is a destination, including when the URL is an IP literal.
+_PROXY_POOLS = (ip_network("198.18.0.0/15"), ip_network("2001:2::/48"))
+
+
+def _synthetic(ip: IPv4Address | IPv6Address) -> bool:
+    return any(ip in network for network in _PROXY_POOLS)
 
 
 def public_ip(ip: IPv4Address | IPv6Address) -> bool:
+    if _synthetic(ip):
+        return False
     if isinstance(ip, IPv6Address):
         if ip.ipv4_mapped:
             return public_ip(ip.ipv4_mapped)
@@ -129,7 +137,7 @@ def _local_proxy(proxy: str) -> tuple[str, int]:
 def route(url: str, proxy: str | None) -> tuple[tuple[str, ...], tuple[str, int] | None]:
     """Resolve once and give the transport numeric endpoints, never a hostname
     to look up again. Only a trusted local proxy may resolve its own synthetic
-    DNS entries remotely. A literal 198.18/15 URL is always rejected.
+    DNS entries remotely. Literal benchmark addresses are always rejected.
     """
     parsed = urlsplit(normalize_web_url(url))
     port = parsed.port or (443 if parsed.scheme == "https" else 80)
@@ -140,7 +148,7 @@ def route(url: str, proxy: str | None) -> tuple[tuple[str, ...], tuple[str, int]
     local = _local_proxy(proxy) if proxy else None
     if all(public_ip(ip) for ip in ips):
         return tuple(map(str, ips)), local
-    if all(ip in _PROXY_POOL for ip in ips):
+    if all(_synthetic(ip) for ip in ips):
         if not local:
             raise ValueError(PROXY_REQUIRED)
         return (), local

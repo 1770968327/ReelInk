@@ -276,6 +276,15 @@
     gap: 4px 8px;
   }
 }
+/* Text follows the whole workspace, even when the queue becomes a narrow container. */
+@container workspace (max-width:790px) {
+  .task-main :is(.file-size, .file-kind, .mobile-format, .mobile-size) {
+    font-size: 0.75rem;
+  }
+  .task-row .clip-title {
+    font-size: 0.8125rem;
+  }
+}
 @container (max-width:790px) {
   .row-grid {
     /* Three wide glyphs, a 14 px status icon and its gap must fit even at 18 px. */
@@ -292,18 +301,11 @@
   .task-actions .icon-button {
     max-width: 28px;
   }
-  .task-main .file-size,
-  .task-main .file-kind {
-    font-size: 0.75rem;
-  }
   .task-heading {
     font-size: 0.75rem;
   }
   .task-left .thumb {
     width: 72px;
-  }
-  .task-row .clip-title {
-    font-size: 0.8125rem;
   }
   .task-row .clip-sub > span:not(:first-child):before {
     padding-inline: 5px;

@@ -30,11 +30,12 @@ type Props = {
   engine: string
   error: string
   counts: Partial<Record<Page, number>>
+  phoneOn: boolean
   preferences: () => void
   focusLink: () => void
 }
 
-export function Sidebar({ page, navigate, engine, error, counts, preferences, focusLink }: Props) {
+export function Sidebar({ page, navigate, engine, error, counts, preferences, focusLink, phoneOn }: Props) {
   const [help, setHelp] = useState(false)
   const [slim, setSlim] = useState(() => {
     try {
@@ -142,9 +143,10 @@ export function Sidebar({ page, navigate, engine, error, counts, preferences, fo
               variant="ghost"
               size="sm"
               aria-label="下载设置"
-              title="下载设置  Ctrl+,"
+              title={phoneOn ? "设置 · 手机连接已开启" : "下载设置  Ctrl+,"}
               onClick={preferences}
               className="rail-settings"
+              data-connected={phoneOn}
             >
               <Icon name="settings" size={17} />
               <span className="nav-text">设置</span>
@@ -158,7 +160,7 @@ export function Sidebar({ page, navigate, engine, error, counts, preferences, fo
           >
             <i />
             <span>{message}</span>
-            <small>v2.0.2</small>
+            <small>v2.1.0</small>
           </div>
         </div>
       </aside>

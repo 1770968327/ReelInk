@@ -197,8 +197,11 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.task-main :is(.file-kind, .file-size) {
+.task-main :is(.file-kind, .file-size, .mobile-format, .mobile-size) {
   font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.task-main :is(.file-kind, .file-size) {
   color: var(--surface-ink);
 }
 .task-main .file-kind {
@@ -207,7 +210,8 @@
   align-items: baseline;
   gap: 2px 7px;
 }
-.file-kind small {
+.file-kind small,
+.mobile-format small {
   color: var(--muted);
   font-size: 0.75rem;
 }

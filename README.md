@@ -1,18 +1,58 @@
-# 影墨 · ReelInk 2.0.2
+# 影墨 · ReelInk
 
-**[下载 Windows 安装包（EXE）](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-setup.exe)** · [便携版（ZIP）](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-portable.zip) · [查看全部版本](https://github.com/1770968327/ReelInk/releases) · [MIT 许可](LICENSE)
+在手机上收到视频链接，可以直接下载，也可以交给电脑处理。完成后，把视频或 AI 笔记带回手机。
 
-Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouTube、X、抖音、哔哩哔哩和部分公开网页。视频、任务记录和笔记保存在本机，AI 服务由你选择。
+支持 YouTube、X、抖音、哔哩哔哩和部分公开网页。下载、转换、任务记录和知识库都能在本机使用。AI 总结按需启用，服务由你选择。
 
-[使用说明](docs/使用说明.txt) · [版本文件](release/README.md) · [实测与验收](docs/验收报告-2.0.md) · [笔记 PDF 示例](docs/examples/影墨笔记示例.pdf) · [第三方许可](licenses/NOTICE.txt)
+**[下载双端合包](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Windows-2.1.0-Android-1.3.0.zip)**　·　**[安装与配对图文教程](docs/Pairing.md)**　·　[全部发行文件](https://github.com/1770968327/ReelInk/releases/tag/v2.1.0)　·　[MIT 许可](LICENSE)
 
-![下载页与批量删除入口，使用合成示例任务](docs/screenshots/2.0.1-队列.png)
+| 设备 | 推荐下载 | 其他选择 |
+| --- | --- | --- |
+| Android 10 及以上，64 位 | **[Android 1.3.0 手机 APK](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Android-1.3.0-arm64-v8a.apk)** · 58.49 MiB | [x86_64 模拟器或平板](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-Android-1.3.0-x86_64.apk) |
+| Windows 10 / 11，x64 | **[Windows 2.1.0 安装版](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-setup.exe)** · 31.07 MiB | [免安装便携版](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-portable.zip) · 40.27 MiB |
 
-## 开始使用
+双端合包内有 **ARM64 APK、Windows 安装程序和离线图文教程**。只用一台设备，下载对应的单个文件即可。Windows 的 [离线组件](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-x64-components.zip) 可选，联网时可在应用中按需安装。开发者可下载[双端源码](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/ReelInk-2.1.0-source.zip)。
+
+Android APK 已签名，Windows 程序未做代码签名。可按[校验说明](release/README.md#校验)对照 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.1.0/SHA256SUMS.txt)检查文件。本次在 Android 11 模拟器跑通了完整流程。Android 13 纯软件模拟器遇到 WebView 异常，ARM64 真机仍待验证。详见[测试记录与验证范围](docs/Android-1.3-QA.md)。
+
+## 手机端一览
+
+<p align="center">
+  <img src="docs/screenshots/android-home.png" width="31%" alt="手机独立下载，粘贴链接后选择格式和画质"/>
+  <img src="docs/screenshots/android-desktop-ai.png" width="31%" alt="电脑模式，使用电脑上的 Codex CLI 总结已完成的任务"/>
+  <img src="docs/screenshots/android-reader.png" width="31%" alt="在手机上阅读电脑笔记、追问并保存离线副本"/>
+</p>
+
+从左到右为本机下载、调用电脑 AI、阅读笔记。截图使用示例数据。[查看后台下载和升级实测截图](docs/Android-1.3-QA.md#模拟器截图)
+
+## 安装与配对
+
+**只用手机**　普通安卓手机打开上方的 ARM64 APK 并按系统提示安装，已有版本可直接覆盖升级。打开影墨，粘贴分享文案或从其他应用分享链接，点「解析链接」，确认格式和画质后下载。下载无需电脑或 AI 密钥。独立总结在「我的 → 手机 AI 设置」配置。
+
+**连接电脑**　请先安装 Windows 2.1.0，或完整解压便携版后运行 `ReelInk.exe`。2.0.x 没有手机连接入口。
+
+1. 手机和电脑接入同一可信局域网。电脑打开「设置 → 手机」，选择局域网 IPv4 地址，开启「手机连接」，点「生成配对码」。
+2. 手机点右上角「本机 → 连接电脑 → 扫描配对二维码」。也可以从相册识别，或粘贴电脑复制的完整配对码。
+3. 核对两端显示的六位数字。确认一致后在电脑点「允许配对」。手机顶部显示「已连接」即可使用电脑下载、转换和文件互传。
+4. 需要电脑的模型和知识库时，在电脑「已配对设备」旁点「开启 AI → 确认授权」。这台手机可以使用电脑账户的额度并读写电脑笔记，请只授权自己的设备。
+
+<p align="center">
+  <img src="docs/screenshots/android-device.png" width="31%" alt="第一步，点右上角本机，选择连接电脑"/>
+  <img src="docs/screenshots/android-pair.png" width="31%" alt="第二步，扫码、从相册识别或粘贴完整配对码"/>
+  <img src="docs/screenshots/android-paired.png" width="31%" alt="第三步，电脑确认后显示已连接，主按钮变为在电脑上解析"/>
+</p>
+
+右上角可切回「本机」。电脑模式的文件默认保存在电脑，在手机「电脑历史」打开已完成的任务，点「保存到手机」。退出电脑端后连接会关闭，下次需手动开启，已配对设备会保留。
+
+[查看电脑端逐步截图、授权与连接排查](docs/Pairing.md) · [Android 使用与构建](android/README.md) · [Windows 使用说明](docs/使用说明.txt) · [发行文件](release/README.md) · [笔记 PDF 示例](docs/examples/影墨笔记示例.pdf)
+
+## Windows 开始使用
+
+![Windows 下载队列与批量删除入口，使用示例任务](docs/screenshots/2.0.1-队列.png)
 
 在 Windows 10 或 11 的 64 位电脑上，安装版和便携版任选其一。
 
-- **安装版**　双击 `ReelInk-2.0.2-x64-setup.exe`，按向导安装到当前用户账户。完成时可选择创建桌面快捷方式并启动影墨。
+- **安装版**　双击相应版本的 `ReelInk-版本号-x64-setup.exe`，按向导安装到当前用户账户。完成时可选择创建桌面快捷方式并启动影墨。
 - **便携版**　完整解压到可写目录，双击 `ReelInk.exe`。请保留同级的 `runtime` 和 `portable.flag`。便携版升级前请先阅读[数据与备份](#数据与备份)。
 
 [安装向导预览](docs/screenshots/2.0-安装向导.png) · [选择安装位置](docs/screenshots/2.0-安装位置.png)
@@ -23,11 +63,11 @@ Windows 10 / 11 x64 视频下载、格式转换与 AI 笔记工具。支持 YouT
 
 宽窗口可切换[左右布局](docs/screenshots/影墨左右布局.png)和[上下布局](docs/screenshots/影墨上下布局.png)。窄窗口自动调整。**设置 → 外观** 提供雾蓝、深色石墨、中英文字体和 12–18 px 字号。默认使用霞鹜 975 圆体与 Nunito。按 **Ctrl + L** 定位输入框，**Ctrl + 1 至 5** 切换工作区，**Ctrl + 逗号** 打开设置，**F1** 查看全部快捷键。
 
-需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。发行文件未经代码签名，可与 [SHA-256 清单](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/SHA256SUMS.txt) 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
+需要 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。本机转写还需 Microsoft Visual C++ x64 运行库。Windows 发行文件未经代码签名，可与对应版本的 `SHA256SUMS.txt` 核对。源码包用于开发，运行程序请选择上面的安装版或便携版。
 
-## 2.0 的组件和预热
+## Windows 组件和预热
 
-Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断恢复、进程管理、预热及组件安装。保留内置 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和隔离 Python 环境，复用平台适配、媒体处理、AI 服务与笔记导出逻辑。两个进程间通过标准输入输出通信，桌面服务不监听本机端口。
+Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断恢复、进程管理、预热及组件安装。保留内置 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 和隔离 Python 环境，复用平台适配、媒体处理、AI 服务与笔记导出逻辑。两个进程间通过标准输入输出通信，电脑默认不开启手机连接。只有手动打开时，连接服务才在选中的内网地址和端口监听。
 
 程序在后台预热一个解析进程。每个链接都创建独立的 yt-dlp 会话，使用 Cookie 的会话、下载任务和出错的进程会退出。点击更新或恢复引擎后，新解析采用新版本。**设置 → 组件** 可查看预热状态、下载进度及占用，支持提前安装、取消、重试、离线导入与移除。
 
@@ -39,7 +79,7 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 只用字幕或文字做总结时，无需本机语音模型。首次获取相应组件会访问 GitHub 或 Hugging Face。下载包和解出的文件均按[版本清单](src-tauri/resources/components.json)检查大小和 SHA-256。多个任务会等待同一份安装。停止一个任务时，其他任务仍可继续使用组件。若要停止共享下载，请在组件页操作。
 
-- **离线安装**　解压[组件合集](https://github.com/1770968327/ReelInk/releases/download/v2.0.2/ReelInk-2.0.2-x64-components.zip)，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
+- **离线安装**　解压对应版本的组件合集，在组件页选择其中的 `offline` 文件夹。也可将该文件夹放在便携版主程序旁，首次使用会优先从中安装。完成后可另行保存离线包。
 - **释放空间**　移除组件只清理对应安装文件。用户媒体、历史和笔记会保留。全部装齐约占 530 MiB，精简主要体现在首次安装和只用部分功能时。
 
 ![组件管理页，进度和队列为演示数据](docs/screenshots/2.0-组件.png)
@@ -65,7 +105,7 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 **费用与隐私**　自动总结默认关闭。启用后会对新提交的音视频和字幕下载按设置联网处理。联网分析使用配置的服务，按所选方式发送文本、分段音频或抽帧，可能产生费用。应用不会替你开通模型服务，也不会搜索网页补写视频内容。API 密钥通过当前 Windows 账户加密，笔记、素材路径、问答和下载记录保存在本机，分享时不要附带个人 `data` 目录。详见 [使用说明](docs/使用说明.txt)。
 
-## 功能与限制
+## Windows 功能与限制
 
 - 单次识别最多 200 条链接。可展开支持的 YouTube 播放列表和 B 站分 P，单个列表最多展示前 200 项。支持多视频帖子，队列并发数可设为 1 至 4。
 - 其他网站可粘贴公网 HTTP(S) 视频页面或媒体直链。支持范围取决于站点提取器和页面中可访问的媒体。地址通过检查后仍可能因动态播放器、防盗链、登录验证、加密或过期而无法下载。该模式不附带设置中的 Cookie 文件。
@@ -82,6 +122,8 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 | 路径 | 内容 |
 | --- | --- |
+| [android](android/) | 原生应用、移动界面、媒体工作进程、签名与模拟器测试 |
+| [src-tauri/src/phone](src-tauri/src/phone/) | 局域网配对、任务控制、文件传输与 AI 授权 |
 | [src](src/) 和 [public](public/) | React、TypeScript、shadcn/ui、Tailwind CSS 4、Motion、Lucide、主题和字体 |
 | [src-tauri/src](src-tauri/src/) | 桌面入口、Rust 核心、任务队列、引擎、组件及通信 |
 | [src-tauri/installer](src-tauri/installer/) | Windows 安装和卸载向导的 NSIS 钩子、Rust 界面与雾蓝插画 |
@@ -95,9 +137,9 @@ Rust 负责 SQLite 任务和设置写入、并发调度、重复检测、中断�
 
 ## 许可与反馈
 
-影墨自有代码采用 [MIT 许可证](LICENSE)。第三方组件、字体、品牌图标与示例图片沿用各自的许可，出处和相关文本见 [licenses](licenses/NOTICE.txt)。请仅下载有权保存的内容。
+影墨自有代码采用 [MIT 许可证](LICENSE)。第三方组件、字体、品牌图标与示例图片沿用各自的许可，出处和相关文本见 [Windows 许可](licenses/NOTICE.txt) 和 [Android 许可](android/NOTICE.md)。请仅下载有权保存的内容。
 
-遇到问题时可[提交 Issue](https://github.com/1770968327/ReelInk/issues)，附上 Windows 版本、影墨版本、复现步骤和脱敏的错误提示。请勿上传个人下载记录、Cookie、AI 密钥、数据库或整个便携目录。
+遇到问题时可[提交 Issue](https://github.com/1770968327/ReelInk/issues)，附上 Android 或 Windows 系统版本、影墨版本、复现步骤和脱敏的错误提示。请勿上传个人下载记录、Cookie、AI 密钥、数据库或整个便携目录。
 
 ## 开发和验收
 
@@ -116,7 +158,7 @@ npm.cmd run desktop
 
 制作 Windows 安装包还需要 `i686-pc-windows-msvc` 标准库和本机 Edge 或 Chrome。使用 rustup 的开发环境执行 `rustup target add i686-pc-windows-msvc`。Tauri 打包前自动运行 `src-tauri/installer/build.mjs`，从本地矢量图和字体生成插画，并编译 NSIS 使用的 32 位界面模块。影墨主程序仍为 x64。使用安装包时无需额外安装开发工具。
 
-`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.0.2/`。打包不会收集用户工作目录。
+`npm.cmd run dev` 只预览界面。完整构建会优先从同版本离线包恢复媒体工具，再按需下载和校验缺失的工具，生成测试入口、便携版、NSIS、离线包与源码归档，放入 `release/2.1.0/`。打包不会收集用户工作目录。
 
 ```powershell
 .venv\Scripts\python.exe -B -X utf8 tools/build_runtime.py --tools-only
@@ -128,6 +170,7 @@ npm.cmd run test:appearance
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 npm.cmd run release
+.venv\Scripts\python.exe -B -X utf8 tools/qa/verify_phone.py
 .venv\Scripts\python.exe -B -X utf8 tools/qa/verify_distribution.py
 .venv\Scripts\python.exe -B -X utf8 tools/qa/verify_native.py
 ```

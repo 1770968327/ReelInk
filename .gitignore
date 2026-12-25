@@ -28,6 +28,16 @@ __pycache__/
 *.key
 *.pfx
 *.p12
+*.jks
+*.keystore
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/.idea/
+*.apk
+*.aab
+*.idsig
 *.pem
 cookies.txt
 *.cookies

@@ -1,0 +1,170 @@
+.top .device {
+  min-height: 40px;
+  position: relative;
+  font-weight: 700;
+}
+.device svg:last-child {
+  margin: 0 0 0 4px;
+  width: 14px;
+}
+.device-remote {
+  background: var(--pale);
+  color: var(--accent);
+}
+.pair-form ol {
+  padding-left: 1.5em;
+  line-height: 1.7;
+  font-size: 0.89em;
+  margin: 3px 0 16px;
+}
+.pair-form li {
+  margin-bottom: 5px;
+}
+.pair-form li::marker {
+  color: var(--accent);
+  font-weight: 750;
+}
+.pair-form .secondary {
+  margin-top: 12px;
+}
+.pair-form .paste {
+  padding-bottom: 5px;
+}
+.pair-number {
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  text-align: center;
+  padding: 15px;
+}
+.pair-number > svg {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.pair-number > b {
+  font-size: 2.4em;
+  letter-spacing: 0.185em;
+  padding-left: 0.185em;
+  line-height: 1.4;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.pair-number .secondary {
+  margin-top: 13px;
+}
+.pc-info {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: 0.82em;
+  color: var(--sub);
+  padding: 7px 12px;
+  margin: 5px 0 10px;
+}
+.pc-info small {
+  margin: 0;
+  font-size: 0.94em;
+}
+.pc-info i {
+  background: var(--ok);
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+  border-radius: 50%;
+}
+.pc-lost,
+.pc-lost i {
+  color: var(--danger);
+}
+.pc-lost i {
+  background: var(--danger);
+}
+.pc-lost svg {
+  height: 15px;
+  width: 15px;
+  margin-right: 6px;
+}
+.retry-link {
+  margin: 10px auto;
+  display: flex;
+}
+.transfer-box {
+  padding: 15px;
+}
+.transfer-box .hint {
+  margin-bottom: 0;
+}
+.transfer-box + .section-heading {
+  margin-top: 14px;
+}
+.studio-card > .row {
+  padding-top: 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 370px) {
+  .transfer-box {
+    padding: 12px;
+  }
+  .pc-info {
+    font-size: 0.76em;
+  }
+}
+
+.remote-jobs {
+  padding: 0 14px;
+}
+.remote-job {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.remote-job + .remote-job {
+  border-top: 1px solid var(--line);
+}
+.remote-job > .grow {
+  display: block;
+  min-width: 0;
+  text-align: left;
+  padding: 14px 0;
+  font-size: 0.92em;
+}
+.remote-job > .grow:disabled {
+  opacity: 1;
+}
+.remote-job > .grow b {
+  display: block;
+}
+.remote-job small,
+.remote-title {
+  overflow-wrap: anywhere;
+}
+.remote-job progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 8px;
+  accent-color: var(--accent);
+}
+.remote-job .icon-button {
+  color: var(--accent);
+}
+.remote-service {
+  margin-top: 13px;
+}
+.reader > .summary-service {
+  margin: 12px 0;
+}
+@media (max-width: 355px) {
+  .app nav[aria-label='电脑导航'] button {
+    font-size: 0.69em;
+    padding-inline: 1px;
+  }
+}

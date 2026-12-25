@@ -2,6 +2,7 @@
 mod bridge;
 mod components;
 mod engine;
+mod phone;
 mod queue;
 mod removal;
 use bridge::Bridge;
@@ -56,6 +57,7 @@ impl Runtime {
 }
 pub struct Core {
     queue: Mutex<Queue>,
+    phone: phone::Phone,
     engine: Engine,
     adapter: Bridge,
     parts: Arc<Manager>,
@@ -67,6 +69,7 @@ impl Core {
         fs::create_dir_all(&data).map_err(|_| "无法创建影墨数据目录。")?;
         let queue = Queue::new(&data, &downloads)?;
         let parts = Arc::new(Manager::new(&data, &root));
+        let phone = phone::Phone::new(&data);
         let runtime = Arc::new(Runtime {
             root,
             data,
@@ -74,6 +77,7 @@ impl Core {
         });
         let host = Arc::new(Self {
             queue: Mutex::new(queue),
+            phone,
             engine: Engine::new(runtime.clone()),
             adapter: Bridge::new(runtime),
             parts,
@@ -109,6 +113,7 @@ impl Core {
         }
         let part = || payload["id"].as_str().ok_or("请选择组件。");
         match action {
+            name if name.starts_with("phone.") => self.phone.control(self, action, &payload),
             "bootstrap" => Ok(self.queue.lock().unwrap().view(json!({"engine":""}))),
             "state" => {
                 let v = self.adapter.call("state", json!({}))?;
@@ -219,6 +224,7 @@ impl Core {
         self.engine.inspect(json!({"key":"bench"}), true)
     }
     pub fn shutdown(&self) {
+        self.phone.close();
         self.queue.lock().unwrap().close();
         self.parts.close();
         self.engine.close();

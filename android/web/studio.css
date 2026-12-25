@@ -1,0 +1,470 @@
+.app main.panel-open {
+  overflow: hidden;
+}
+nav button {
+  white-space: nowrap;
+}
+.stack {
+  display: grid;
+  gap: 14px;
+  padding: 6px 0;
+}
+.stack > .hint,
+.model-box > .hint,
+.result-text,
+.inline-confirm p {
+  margin: 0;
+}
+.sheet-foot > .hint,
+.inline-confirm p,
+.sheet-foot > .err {
+  margin: 0 0 10px;
+}
+.sheet-foot {
+  max-height: 47%;
+  overflow-y: auto;
+}
+.input-label {
+  display: grid;
+  gap: 7px;
+  font-weight: 650;
+  font-size: 0.84em;
+  color: var(--sub);
+  align-content: start;
+}
+.input-label input,
+.input-label textarea,
+.picker,
+.question {
+  width: 100%;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--field);
+  font-weight: 520;
+  font-size: 1.09em;
+  min-height: 48px;
+}
+.input-label input,
+.input-label textarea {
+  padding: 10px 11px;
+}
+.input-label input:focus,
+.input-label textarea:focus,
+.picker:focus-within,
+.question:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--pale);
+}
+.picker {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.picker select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  min-height: 46px;
+  padding: 8px 30px 8px 11px;
+  text-overflow: ellipsis;
+}
+.picker svg {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  color: var(--sub);
+  pointer-events: none;
+}
+.subheading {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+}
+.subheading svg {
+  margin-right: 7px;
+  color: var(--accent);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.tools > * + * {
+  margin-left: 4px;
+}
+.stack > .tools {
+  margin: -9px 0;
+}
+.model-box {
+  border-radius: 15px;
+  padding: 14px 13px 4px;
+  background: var(--field);
+  font-size: 0.93em;
+}
+.model-box .hint {
+  margin-top: 6px;
+}
+.inline-confirm p {
+  font-size: 0.88em;
+  color: var(--sub);
+}
+.studio-card {
+  padding: 14px 16px 16px;
+}
+.studio-card > .segmented {
+  margin: 0 0 14px;
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  min-height: 139px;
+  text-align: center;
+  width: 100%;
+  background: var(--field);
+  border: 1px dashed var(--stroke);
+  border-radius: 15px;
+  padding: 16px;
+}
+.pick > span {
+  border-radius: 14px;
+  background: var(--tint);
+  padding: 10px;
+  color: var(--accent);
+  margin-bottom: 10px;
+  line-height: 1;
+}
+.pick svg {
+  width: 24px;
+  height: 24px;
+}
+.pick b {
+  font-size: 0.96em;
+}
+.pick small {
+  font-size: 0.76em;
+}
+.pick:active {
+  background: var(--pale);
+}
+.choose-source > .tools > *:only-child {
+  margin: 0 auto;
+}
+.choose-source > .tools {
+  margin: 2px 0 4px;
+}
+.doc-row {
+  display: flex;
+  align-items: center;
+  min-height: 57px;
+  border-bottom: 1px solid var(--line);
+}
+.doc-row > svg {
+  color: var(--accent);
+  margin-right: 10px;
+}
+.doc-row .icon-button {
+  margin-right: -9px;
+}
+.doc-row .grow {
+  font-size: 0.88em;
+}
+.chosen-files {
+  max-height: 212px;
+  overflow: auto;
+}
+.settings-set {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.studio-card > .paste {
+  margin-bottom: 14px;
+}
+.studio-card > .paste + .hint {
+  margin-top: -4px;
+}
+.settings-set .hint {
+  margin-top: 6px;
+  font-size: 0.76em;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.duo + .duo {
+  margin-top: 13px;
+}
+.check-option {
+  height: 48px;
+  justify-content: flex-start;
+  padding-left: 6px;
+  color: var(--ink);
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.check-option > .tick {
+  margin-right: 8px;
+}
+.summary-service {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  font-weight: 680;
+  background: var(--pale);
+  border-radius: 12px;
+  font-size: 0.86em;
+  margin-top: 15px;
+  padding: 0 12px;
+}
+.summary-service small {
+  margin: 0 0 0 8px;
+  color: var(--sub);
+  font-size: 0.91em;
+  white-space: nowrap;
+}
+.attach + .summary-service,
+.doc-row + .summary-service {
+  margin-top: 4px;
+}
+.note-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 15px;
+}
+.note-blurb {
+  display: block;
+  padding: 16px;
+  text-align: left;
+  width: 100%;
+}
+.note-head,
+.note-tools,
+.question {
+  display: flex;
+  align-items: center;
+}
+.note-head b {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1em;
+}
+.note-head svg {
+  color: var(--sub);
+  margin-left: 6px;
+  width: 17px;
+}
+.note-list small {
+  font-size: 0.76em;
+  color: var(--sub);
+  margin-top: 7px;
+}
+.starred svg,
+.filled {
+  color: var(--accent) !important;
+  fill: var(--accent);
+}
+.snippet {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 1.65;
+  color: var(--sub);
+  margin: 7px 0 5px;
+  font-size: 0.87em;
+  overflow-wrap: anywhere;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 5px 0 -3px;
+}
+.tags > span {
+  font-size: 0.75em;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--pale);
+  padding: 3px 8px;
+  border-radius: 8px;
+  margin: 4px 6px 3px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.note-tools {
+  margin: 4px -10px 10px 0;
+}
+.note-tools b {
+  font-size: 1.1em;
+}
+.note-tools small {
+  font-size: 0.75em;
+  color: var(--muted);
+}
+.reader,
+.reader .stack {
+  overflow-wrap: anywhere;
+}
+.prose,
+.chat {
+  font-size: 0.95em;
+  line-height: 1.82;
+}
+.prose p,
+.chat p {
+  white-space: pre-wrap;
+  margin: 7px 0 12px;
+}
+.prose h3 {
+  margin: 19px 0 5px;
+  letter-spacing: 0.02em;
+  font-size: 1.08em;
+}
+.prose li + li {
+  margin-top: 7px;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose ul {
+  margin: 4px 0;
+  padding-left: 1.28em;
+}
+.chapter {
+  padding: 6px 0 0 12px;
+  border-left: 3px solid var(--tint);
+}
+.chapter p {
+  font-size: 0.95em;
+  color: var(--sub);
+}
+.prose details {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.prose summary {
+  font-weight: 680;
+  min-height: 36px;
+  cursor: pointer;
+}
+.reader time {
+  display: inline-block;
+  font-weight: 680;
+  font-size: 0.82em;
+  line-height: 1.6;
+  border-radius: 6px;
+  padding: 1px 6px;
+  background: var(--pale);
+  color: var(--accent);
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+  align-self: flex-start;
+  flex: none;
+}
+.notice-note,
+.chat {
+  margin: 13px 0;
+  padding: 12px;
+  background: var(--field);
+  border-radius: 14px;
+}
+.notice-note {
+  font-size: 0.86em;
+  color: var(--sub);
+}
+.frame {
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+  line-height: 1.55;
+  font-size: 0.93em;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.frame svg {
+  margin: 3px 7px 0 0;
+  color: var(--muted);
+  height: 16px;
+  align-self: flex-start;
+}
+.still {
+  max-height: 310px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  margin: 9px 0;
+}
+.chat.user {
+  background: var(--pale);
+  margin-left: 16px;
+}
+.chat small {
+  color: var(--accent);
+  font-weight: 750;
+  margin-top: 0;
+}
+.chat p {
+  margin: 4px 0;
+}
+.question {
+  padding: 4px 0 4px 12px;
+  font-size: 1em;
+}
+.question textarea {
+  flex: 1;
+}
+.question button {
+  color: var(--accent);
+}
+@media (max-width: 375px) {
+  .studio-card,
+  .note-blurb {
+    padding: 12px;
+  }
+  .duo {
+    gap: 8px;
+    font-size: 0.95em;
+  }
+  .picker select {
+    padding-left: 7px;
+    padding-right: 20px;
+  }
+  .picker svg {
+    right: 4px;
+    width: 14px;
+  }
+  .check-option {
+    padding-left: 1px;
+  }
+  .check-option > .tick {
+    margin-right: 6px;
+  }
+  .tools {
+    font-size: 0.95em;
+  }
+  .sheet-foot .buttons {
+    font-size: 0.9em;
+  }
+  nav button {
+    font-size: 0.7em;
+  }
+}
+@media (max-height: 435px) {
+  .sheet-foot {
+    max-height: 40%;
+    padding: 6px var(--pad);
+  }
+  .reader .segmented {
+    margin: 5px 0;
+  }
+}

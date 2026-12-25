@@ -180,6 +180,55 @@ class Fixture(BaseHTTPRequestHandler):
                 stats["refused"] += 1
                 self.send(401, {"error": {"code": "invalid_api_key", "message": secret}})
                 return
+            if (
+                route == "responses"
+                and payload.get("stream")
+                and payload.get("model") == "fixture-cli"
+                and getattr(self.server, "cli", False)
+            ):
+                # The real CLI wraps the stdin prompt in a Responses input list.
+                # Confirm its content without logging prompts or request headers.
+                stats["cli"] += 1
+                candidates = [
+                    part["text"]
+                    for row in payload.get("input", [])
+                    if row.get("role") == "user"
+                    for part in row.get("content", [])
+                    if "text" in part and '"records"' in part["text"]
+                ]
+                check(bool(candidates), "missing CLI reference text")
+                text = reply({"input": [{"content": candidates[-1]}]}, stats)
+                item = {
+                    "id": "msg_fixture",
+                    "type": "message",
+                    "status": "completed",
+                    "role": "assistant",
+                    "content": [{"type": "output_text", "text": text, "annotations": []}],
+                }
+                events = [
+                    ("response.created", {"response": {"id": "resp_fixture", "status": "in_progress"}}),
+                    (
+                        "response.output_item.added",
+                        {"item": {**item, "content": [], "status": "in_progress"}, "output_index": 0},
+                    ),
+                    (
+                        "response.output_text.delta",
+                        {"delta": text, "output_index": 0, "content_index": 0, "item_id": item["id"]},
+                    ),
+                    ("response.output_item.done", {"item": item, "output_index": 0}),
+                    (
+                        "response.completed",
+                        {"response": {"id": "resp_fixture", "status": "completed", "output": [item]}},
+                    ),
+                ]
+                self.send(
+                    200,
+                    "".join(
+                        "event: " + name + "\ndata: " + wire({"type": name, **fields}) + "\n\n"
+                        for name, fields in events
+                    ).encode(),
+                )
+                return
             text = reply(payload, stats)
             if route == "responses":
                 self.send(
@@ -250,7 +299,7 @@ def samples(folder, bin_dir):
             "-f",
             "lavfi",
             "-i",
-            "sine=frequency=440:sample_rate=16000:duration=8",
+            "anullsrc=r=16000:cl=mono:d=8",
             "-c:v",
             "mpeg4",
             "-q:v",

@@ -60,6 +60,13 @@ function mockDesktop(manifest) {
     duration: 96 + 13 * index,
     actualQuality: 1080,
   }))
+  const phone = {
+    enabled: false,
+    host: '',
+    addresses: ['192.168.10.22', '10.0.0.22'],
+    port: 24682,
+    devices: [],
+  }
   window.isTauri = true
   window.__TAURI_INTERNALS__ = {
     metadata: { currentWindow: { label: 'main' }, currentWebview: { label: 'main' } },
@@ -67,6 +74,36 @@ function mockDesktop(manifest) {
     unregisterCallback() {},
     async invoke(command, args) {
       if (command !== 'service') return 1
+      if (args.action.startsWith('phone.')) {
+        const op = args.action.slice(6)
+        if (op === 'start') {
+          phone.enabled = true
+          phone.host = args.payload.host
+          phone.port = args.payload.port
+        }
+        if (op === 'invite')
+          phone.invitation = {
+            code: 'test-invitation',
+            seconds: 120,
+            qr: { size: 20, path: 'M3 3h14v14h-14z' },
+          }
+        if (op === 'dismiss' || op === 'stop') {
+          delete phone.invitation
+          delete phone.pending
+        }
+        if (op === 'stop') phone.enabled = false
+        if (op === 'approve') {
+          phone.devices.push({ ...phone.pending, created: 1700000000 })
+          delete phone.pending
+        }
+        if (op === 'analysis') phone.devices.find((d) => d.id === args.payload.id).ai = args.payload.enabled
+        if (op === 'revoke') phone.devices = []
+        if (op === 'status' && phone.invitation && window.simulatedScan) {
+          delete phone.invitation
+          phone.pending = { id: 'pair-1', label: 'Android 影墨', check: '042598', seconds: 89 }
+        }
+        return structuredClone(phone)
+      }
       if (args.action === 'bootstrap') return { items, settings }
       if (args.action === 'component.list')
         return {
@@ -127,6 +164,53 @@ async function exercise(width, height, scale) {
   const seeReady = () => page.getByText('引擎就绪', { exact: true }).waitFor({ state: 'attached' })
   await seeReady()
   await page.evaluate(() => document.fonts.ready)
+  const checkLayoutTypography = async () => {
+    if (!(await button('上下布局').isVisible())) return
+    const read = () =>
+      page.evaluate(async () => {
+        await document.fonts.ready
+        const studio = document.querySelector('.studio')
+        const split = studio.dataset.layout === 'split'
+        const selectors = {
+          heading: '.source-heading h1',
+          site: '.source-heading .site',
+          queue: '.board-head h2',
+          count: '.board-head .count',
+          filter: '.queue-filters button',
+          links: '#links',
+          paste: '.paste',
+          parse: '.primary-action',
+          label: '.editor .label',
+          format: '.editor .select-button',
+          path: '.editor .directory',
+          checkbox: '.editor .check',
+          title: '.task-row .clip-title',
+          status: '.task-row .status',
+          kind: split ? '.mobile-format' : '.task-main .file-kind span',
+          quality: split ? '.mobile-format small' : '.task-main .file-kind small',
+          bytes: split ? '.mobile-size' : '.task-main .file-size',
+        }
+        const result = {}
+        for (const [name, selector] of Object.entries(selectors)) {
+          const node = studio.querySelector(selector)
+          if (!node?.getClientRects().length) throw new Error('Missing layout text: ' + selector)
+          const style = getComputedStyle(node)
+          result[name] = [
+            style.fontFamily,
+            style.fontSize,
+            style.fontWeight,
+            style.lineHeight,
+            style.letterSpacing,
+          ]
+        }
+        return result
+      })
+    const original = await read()
+    await button('上下布局').click()
+    assert.deepEqual(await read(), original, 'Rows must preserve text styles at width ' + width)
+    await button('左右布局').click()
+    assert.deepEqual(await read(), original, 'Switching back must preserve text styles at width ' + width)
+  }
   const checkBatch = async (name) => {
     const inspect = async () => {
       const clipped = await page.evaluate(() =>
@@ -169,6 +253,7 @@ async function exercise(width, height, scale) {
     await page.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click()
     await button('取消').click()
   }
+  await checkLayoutTypography()
   await checkBatch('queue')
   if (width === 1180) {
     await button('上下布局').click()
@@ -182,6 +267,45 @@ async function exercise(width, height, scale) {
     await page.getByText('yt-dlp 已预热').waitFor()
     await page.screenshot({ path: resolve(process.env.REELINK_SCREENSHOTS, 'parts.png') })
   } else await button('下载设置').click()
+  await button('手机').click()
+  const phoneToggle = page.getByRole('switch', { name: '手机连接' })
+  // Match the synthetic phone in android/qa/interface.mjs for the illustrated guide.
+  const capturePhone = async (step) => {
+    if (process.env.REELINK_SCREENSHOTS && width === 1180)
+      await page.getByRole('dialog').screenshot({
+        path: resolve(process.env.REELINK_SCREENSHOTS, 'windows-' + step + '.png'),
+        animations: 'disabled',
+      })
+  }
+  await page.getByText('192.168.10.22', { exact: true }).first().waitFor()
+  await capturePhone('network')
+  await phoneToggle.click()
+  await button('生成配对码').waitFor()
+  await capturePhone('invite')
+  await button('生成配对码').click()
+  await page.getByRole('img', { name: '影墨配对二维码' }).waitFor()
+  assert.equal(await page.locator('.phone-panel').evaluate((p) => p.scrollWidth <= p.clientWidth), true)
+  await page.evaluate(() => {
+    window.simulatedScan = true
+  })
+  await page.getByText('042598', { exact: true }).waitFor()
+  await capturePhone('approve')
+  await button('允许配对').click()
+  await button('解除配对').waitFor()
+  await capturePhone('access')
+  await button('开启 AI').click()
+  await button('确认授权').click()
+  await button('关闭 AI').waitFor()
+  assert.equal(await page.locator('.phone-panel').evaluate((p) => p.scrollWidth <= p.clientWidth), true)
+  if (process.env.REELINK_SCREENSHOTS && width === 1180)
+    await page.screenshot({ path: resolve(process.env.REELINK_SCREENSHOTS, 'desktop-pair.png') })
+  await button('关闭 AI').click()
+  await button('开启 AI').waitFor()
+  await button('解除配对').click()
+  await button('确认解绑').click()
+  await page.getByText('暂无已配对的手机。', { exact: true }).waitFor()
+  await phoneToggle.click()
+  await button('刷新地址').waitFor()
   await button('外观').click()
   assert.equal(await page.locator('.theme-choice').count(), 2)
   const size = page.getByRole('slider', { name: '界面字号' })
@@ -258,6 +382,7 @@ async function exercise(width, height, scale) {
   await page.keyboard.press('Escape')
   await page.getByRole('dialog').waitFor({ state: 'hidden' })
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'graphite')
+  await checkLayoutTypography()
   await checkBatch('large')
   await button('历史记录').click()
   await checkBatch('history')

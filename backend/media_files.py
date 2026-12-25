@@ -28,6 +28,15 @@ _INPUT = [
 
 
 def tool(name: str, *, required: bool = True) -> str | None:
+    if os.name == "posix" and (mobile := os.environ.get("REELINK_ANDROID_BIN")):
+        # Keep ffmpeg and ffprobe beside one another for yt-dlp. The links
+        # reference read-only binaries installed by the Android package manager.
+        path = Path(mobile) / name
+        if path.is_file():
+            return str(path)
+        if required:
+            raise MediaError(f"找不到 {name}，请重新安装影墨。")
+        return None
     suffix = ".exe" if os.name == "nt" else ""
     directory = os.environ.get("VIDEODW_BIN") or Path(__file__).resolve().parents[1] / "tools" / "bin"
     from . import demand
@@ -117,6 +126,8 @@ def prefix(info: dict) -> str:
 def output_name(title: str, directory: Path) -> str:
     clean = re.sub(r'[\0-\x1f\x7f<>:"/\\|?*\u202a-\u202e\u2066-\u2069]', " ", title)
     clean = " ".join(clean.split()).strip(". ") or "ReelInk"
+    if os.name == "posix" and os.environ.get("REELINK_ANDROID_BIN"):
+        return clean.encode("utf-8")[:196].decode("utf-8", "ignore").rstrip(". ") or "ReelInk"
     if PureWindowsPath(clean).is_reserved():
         clean = "_" + clean
     # Keep room for the extension and a collision counter, including on
@@ -132,7 +143,17 @@ def publish(source: Path, directory: Path, stem: str) -> Path:
     for n in range(1, 10001):
         target = directory / (stem + (f" ({n})" if n > 1 else "") + source.suffix)
         try:
-            if os.name == "nt":
+            if os.name == "posix" and os.environ.get("REELINK_ANDROID_BIN"):
+                # A private per-job staging directory. Android apps may not
+                # create hard links. Claim a fresh name before atomic rename.
+                with target.open("xb"):
+                    pass
+                try:
+                    os.replace(source, target)
+                except OSError:
+                    target.unlink(missing_ok=True)
+                    raise
+            elif os.name == "nt":
                 os.rename(source, target)  # Windows refuses to replace an existing file.
             else:
                 os.link(source, target)

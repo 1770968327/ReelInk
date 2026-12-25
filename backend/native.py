@@ -81,6 +81,8 @@ class Adapter:
             for item in payload["items"]:
                 _forget(item)
             return None
+        if action in ("_phone.edit", "_phone.import", "_phone.image"):
+            return self.ai.phone(action, payload)
         if action.startswith("ai."):
             return self.ai.handle(action, payload)
         if action == "models":

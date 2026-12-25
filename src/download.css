@@ -177,15 +177,11 @@
   }
   .studio[data-layout='split'] .source-heading h1 {
     min-height: var(--head-h);
-    font-size: 1.5625rem;
   }
   .studio[data-layout='split'] .source-heading .sites {
     border: none;
     padding: 0;
     gap: clamp(9px, calc(20cqi - 177px), 16px);
-  }
-  .studio[data-layout='split'] .source-heading .site {
-    font-size: 0.8125rem;
   }
   .studio[data-layout='split'] .home-tools {
     grid-area: 1/2;
@@ -208,15 +204,10 @@
     min-height: clamp(148px, 23vh, 255px);
   }
   .studio[data-layout='split'] .editor .label {
-    font-size: 0.875rem;
     margin-bottom: 9px;
   }
   .studio[data-layout='split'] .editor :is(.select-button, .directory) {
-    font-size: 0.875rem;
     padding: 0 14px;
-  }
-  .studio[data-layout='split'] .editor .check {
-    font-size: 0.875rem;
   }
   .studio[data-layout='split'] .editor .extras {
     column-gap: 20px;
@@ -287,12 +278,6 @@
     grid-area: 1/1/2/3;
     justify-self: start;
   }
-  .desk .board-head h2 {
-    font-size: 1.25rem;
-    letter-spacing: 0.025em;
-    font-family: var(--serif);
-    font-weight: 715;
-  }
   .desk .queue-filters {
     justify-self: start;
   }
@@ -324,10 +309,6 @@
   .desk .clip-meta {
     gap: 7px;
   }
-  .desk .task-main .clip-title {
-    font-size: 0.875rem;
-    font-weight: 550;
-  }
   .desk .task-main :is(.file-kind, .file-size, .author) {
     display: none;
   }
@@ -344,7 +325,6 @@
   .desk .task-main .status {
     justify-self: end;
     margin-right: 6px;
-    font-size: 0.75rem;
   }
   .desk .progress-line {
     padding: 0 6px 14px 109px;
@@ -362,7 +342,6 @@
   .desk .preview-bottom > .btn {
     width: 100%;
     height: var(--action-height);
-    font-size: 1rem;
   }
   .desk .preview .board-head {
     grid-template-rows: var(--head-h);
@@ -388,9 +367,8 @@
   .desk .transfer span:first-child {
     display: none;
   }
-  .desk .task-row .clip-sub .site {
-    font-size: 0;
-    gap: 0;
+  .desk .task-row .clip-sub .site-label {
+    display: none;
   }
 }
 @container split-pane (max-width:25em) {
@@ -443,13 +421,8 @@
   }
 }
 @container (width < 820px) {
-  .source-heading .sites .site {
-    font-size: 0;
-    gap: 0;
-  }
-  .source-heading .sites .site.web {
-    font-size: 0.75rem;
-    gap: 5px;
+  .source-heading .sites .site:not(.web) .site-label {
+    display: none;
   }
   .source-heading .sites .ic {
     height: 17px;

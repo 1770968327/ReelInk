@@ -474,6 +474,40 @@ class AIHub:
             self._index_note(item, content or self._content(key))
         self._update(item)
 
+    def phone(self, action, payload):
+        """Run companion-only operations under the same lock as desktop edits."""
+        with self.lock:
+            self._check()
+            if action == "_phone.image":
+                key = identifier(payload.get("id"))
+                name = payload.get("file")
+                if not isinstance(name, str) or not re.fullmatch(r"frame-\d{2}\.jpg", name):
+                    raise ValueError("画面编号无效。")
+                row = self.db.execute("SELECT jpeg FROM pictures WHERE id=? AND name=?", (key, name)).fetchone()
+                return "data:image/jpeg;base64," + base64.b64encode(row[0]).decode("ascii") if row else ""
+            with self.db:
+                if action == "_phone.edit":
+                    key = identifier(payload.get("id"))
+                    current = self._get(key)["updatedAt"]
+                    version = payload.get("updatedAt")
+                    if type(version) not in (float, int) or not abs(current - version) < 1e-6:
+                        raise ValueError("电脑笔记已有更新，本次未覆盖。请重新打开或另存副本。")
+                    patch = {k: payload[k] for k in ("title", "favorite", "memo") if k in payload}
+                    if not patch:
+                        raise ValueError("没有可同步的修改。")
+                    self._edit(key, patch)
+                    return {"id": key, "updatedAt": self._get(key)["updatedAt"]}
+                if action == "_phone.import":
+                    from .phone_notes import normalize
+
+                    meta, content = normalize(payload)
+                    key = meta["id"]
+                    self.db.execute("INSERT INTO jobs VALUES(?,?,?)", (key, "completed", encode(meta)))
+                    self.db.execute("INSERT INTO notes VALUES(?,?)", (key, encode(content)))
+                    self._index_note(meta, content)
+                    return {"id": key, "updatedAt": meta["updatedAt"]}
+        raise ValueError("无法识别此同步操作。")
+
     def _ask(self, payload):
         ids = payload.get("ids")
         if not isinstance(ids, list) or not 1 <= len(ids) <= 8:
@@ -548,6 +582,7 @@ class AIHub:
                     ]
                     with self.db:
                         self.db.execute("UPDATE notes SET content=? WHERE id=?", (encode(content), ids[0]))
+                        self._update(self._get(ids[0]))
             return result
         finally:
             run.finish()

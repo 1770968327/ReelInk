@@ -1,0 +1,176 @@
+.rail-settings[data-connected='true'] {
+  position: relative;
+}
+.rail-settings[data-connected='true']::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 22px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--raised);
+  background: var(--action);
+  border-radius: 100%;
+}
+.phone-panel {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.phone-panel > * {
+  flex: none;
+}
+.phone-panel .setting-line {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.phone-panel strong {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.phone-panel p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  margin: 5px 0;
+}
+.phone-panel .error-line {
+  color: var(--danger, #ba3041);
+}
+.phone-inputs {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) 92px auto;
+  gap: 12px;
+  align-items: end;
+  margin: 8px 0 13px;
+}
+.phone-port {
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.phone-port input {
+  font: inherit;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: 9px;
+  padding: 0 10px;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+}
+.phone-port input:focus {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+.phone-inputs > .btn {
+  min-height: 44px;
+}
+.phone-address,
+.pair-check,
+.pair-grid,
+.phone-registered {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.phone-registered > .setting-line:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.phone-panel .phone-detail {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.phone-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.phone-options .text-button {
+  min-height: 36px;
+}
+.phone-panel .btn,
+.phone-panel .text-button {
+  flex: none;
+  white-space: nowrap;
+}
+.pair-grid {
+  display: grid;
+  grid-template-columns: minmax(170px, 214px) 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.pair-grid > svg {
+  background: white;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.pair-grid p {
+  margin: 9px 0;
+}
+.pair-grid .btn {
+  margin: 3px 10px 3px 0;
+}
+.pair-check {
+  text-align: center;
+}
+.pair-check span,
+.pair-check .inline {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  align-items: center;
+}
+.pair-check .inline {
+  margin-top: 14px;
+}
+.pair-check b {
+  display: block;
+  color: var(--action);
+  letter-spacing: 0.19em;
+  font-size: 2.45rem;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width:450px) {
+  .pair-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .pair-grid > svg {
+    max-width: 206px;
+  }
+  .phone-inputs {
+    grid-template-columns: minmax(0, 1fr) 76px;
+  }
+  .phone-inputs > .btn {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 700px) {
+  .prefs-tabs button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 560px) {
+  .prefs-tabs button svg {
+    display: none;
+  }
+  .prefs-tabs button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .prefs-tabs {
+    margin-left: 0;
+    gap: 1px;
+  }
+  .prefs-tabs button {
+    padding-inline: 5px;
+  }
+}

@@ -28,6 +28,12 @@ def directory() -> Path:
 def available() -> bool:
     folder = directory()
     try:
+        if os.name == "posix" and os.environ.get("REELINK_ANDROID_BIN"):
+            return (
+                (Path(os.environ["REELINK_ANDROID_BIN"]) / "whisper").is_file()
+                and (folder / MODEL).stat().st_size == 190085487
+                and (folder / VAD).stat().st_size == 885098
+            )
         return (
             os.name == "nt"
             and (folder / EXE).is_file()
@@ -108,6 +114,9 @@ def transcribe(audio: Path) -> list[dict]:
     ]
     env = {key: os.environ[key] for key in ("SYSTEMROOT", "WINDIR", "TEMP", "TMP") if key in os.environ}
     env["PATH"] = os.pathsep.join([str(folder), str(Path(env.get("SYSTEMROOT", r"C:\Windows")) / "System32")])
+    if os.name == "posix" and (tools := os.environ.get("REELINK_ANDROID_BIN")):
+        args[0] = str(Path(tools) / "whisper")
+        env = {"PATH": tools + ":/system/bin", "TMPDIR": str(audio.parent)}
     try:
         result = subprocess.run(
             args,
@@ -120,7 +129,7 @@ def transcribe(audio: Path) -> list[dict]:
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         if result.returncode & 0xFFFFFFFF in (0xC0000135, 0xC0000139, 0xC0000142):
-            raise MediaError(_RUNTIME)
+            raise MediaError("无法启动本机转写，请检查组件。" if os.environ.get("REELINK_ANDROID_BIN") else _RUNTIME)
         if (
             result.returncode
             or not output.is_file()
@@ -132,6 +141,6 @@ def transcribe(audio: Path) -> list[dict]:
     except subprocess.TimeoutExpired:
         raise MediaError("本机转写超时，请缩短素材或改用在线转写。") from None
     except OSError:
-        raise MediaError(_RUNTIME) from None
+        raise MediaError("无法启动本机转写，请检查组件。" if os.environ.get("REELINK_ANDROID_BIN") else _RUNTIME) from None
     finally:
         output.unlink(missing_ok=True)

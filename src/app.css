@@ -87,7 +87,7 @@ main#top {
   min-height: 0;
   outline: none;
   overflow: clip;
-  container-type: inline-size;
+  container: workspace / inline-size;
 }
 .workspace,
 .studio,
